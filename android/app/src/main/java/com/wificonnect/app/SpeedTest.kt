@@ -132,8 +132,12 @@ class SpeedTestViewModel(application: Application) : AndroidViewModel(applicatio
                         size = minOf(size * 2, LARGEST_CHUNK)
                     } catch (e: IOException) {
                         if (!running.get()) break
+                        // A busy server ("too many requests") or a timeout while the network checks a
+                        // download: wait a moment and ask for a smaller piece, rather than hammering
+                        // it and showing 0 for the rest of the test.
                         failures.incrementAndGet()
-                        delay(200)
+                        size = maxOf(size / 2, SMALLEST_CHUNK)
+                        delay(500)
                     }
                 }
             }
@@ -144,12 +148,17 @@ class SpeedTestViewModel(application: Application) : AndroidViewModel(applicatio
             var lastBytes = 0L
             var warmTime = 0L
             var warmBytes = 0L
+            // The gauge shows the speed over the last couple of seconds, so a short pause between
+            // pieces doesn't drop it to 0 and back.
+            val recent = ArrayDeque<Pair<Long, Long>>().apply { add(start to 0L) }
             while (true) {
                 delay(250)
                 val now = System.nanoTime()
                 val total = bytes.get()
-                val instant = (total - lastBytes) * 8 / ((now - lastTime) / 1e9) / 1e6
-                liveMbps = if (liveMbps == 0.0) instant else liveMbps * 0.6 + instant * 0.4
+                recent.addLast(now to total)
+                while (recent.size > 2 && (now - recent[1].first) / 1e9 >= GAUGE_WINDOW) recent.removeFirst()
+                val (oldTime, oldBytes) = recent.first()
+                if (now > oldTime) liveMbps = (total - oldBytes) * 8 / ((now - oldTime) / 1e9) / 1e6
                 lastTime = now
                 lastBytes = total
                 val elapsed = (now - start) / 1e9
@@ -159,7 +168,7 @@ class SpeedTestViewModel(application: Application) : AndroidViewModel(applicatio
                     warmTime = now
                     warmBytes = total
                 }
-                if (total == 0L && failures.get() >= STREAMS) throw IOException("Test server unreachable")
+                if (total == 0L && failures.get() >= STREAMS * 2) throw IOException("Test server unreachable")
                 if (elapsed >= STAGE_SECONDS) break
             }
             // Nothing at all came through: say so, rather than show 0.
@@ -177,7 +186,9 @@ class SpeedTestViewModel(application: Application) : AndroidViewModel(applicatio
         private val PING_URL = URL("$SERVER/__down?bytes=0")
         private val UPLOAD_URL = URL("$SERVER/__up")
         private const val FIRST_CHUNK = 1_000_000
-        private const val LARGEST_CHUNK = 25_000_000
+        private const val LARGEST_CHUNK = 10_000_000
+        private const val SMALLEST_CHUNK = 250_000
+        private const val GAUGE_WINDOW = 2.0
         private const val STAGE_SECONDS = 8.0
         private const val STREAMS = 4
 
@@ -188,7 +199,7 @@ class SpeedTestViewModel(application: Application) : AndroidViewModel(applicatio
         private fun open(wifi: Network, url: URL): HttpURLConnection =
             (wifi.openConnection(url) as HttpURLConnection).apply {
                 connectTimeout = 10_000
-                readTimeout = 10_000
+                readTimeout = 15_000
                 useCaches = false
             }
 

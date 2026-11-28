@@ -80,7 +80,7 @@ final class SpeedTest {
     private static func session(delegate: URLSessionDelegate? = nil) -> URLSession {
         let config = URLSessionConfiguration.ephemeral
         config.allowsCellularAccess = false // Measure the Wi-Fi, not mobile data.
-        config.timeoutIntervalForRequest = 10
+        config.timeoutIntervalForRequest = 15
         config.requestCachePolicy = .reloadIgnoringLocalAndRemoteCacheData
         config.httpMaximumConnectionsPerHost = streams
         return URLSession(configuration: config, delegate: delegate, delegateQueue: nil)
@@ -114,11 +114,21 @@ final class SpeedTest {
             session.invalidateAndCancel()
         }
         counter.onTaskFinished = { [weak counter] task, error in
-            // Keep the pipes full until the stage ends (checked under the lock, so never after stop()),
-            // each stream asking for a bigger piece than last time.
-            guard error == nil else { return }
-            let size = min((Int(task.taskDescription ?? "") ?? Self.firstChunk) * 2, Self.largestChunk)
-            counter?.ifRunning { Self.startStream(session, upload: upload, size: size) }
+            // Keep the pipes full until the stage ends (checked under the lock, so never after stop()).
+            // After a piece arrives, ask for a bigger one. After a failure (a busy server answering
+            // "too many requests", a timeout while the network checks a download), wait a moment and
+            // ask for a smaller one, rather than letting the stream stop: four stopped streams made the
+            // gauge fall to 0 halfway through.
+            let last = Int(task.taskDescription ?? "") ?? Self.firstChunk
+            if error == nil {
+                let size = min(last * 2, Self.largestChunk)
+                counter?.ifRunning { Self.startStream(session, upload: upload, size: size) }
+            } else {
+                let size = max(last / 2, Self.smallestChunk)
+                DispatchQueue.global().asyncAfter(deadline: .now() + 0.5) {
+                    counter?.ifRunning { Self.startStream(session, upload: upload, size: size) }
+                }
+            }
         }
         for _ in 0..<Self.streams { Self.startStream(session, upload: upload, size: Self.firstChunk) }
 
@@ -126,6 +136,9 @@ final class SpeedTest {
         progress = 0
         let start = Date()
         var last = (time: start, bytes: Int64(0))
+        // The gauge shows the speed over the last couple of seconds, so a short pause between
+        // pieces doesn't drop it to 0 and back.
+        var recent = [last]
         // The first second ramps up, so the average counts from then.
         var warm: (time: Date, bytes: Int64)?
         while true {
@@ -133,12 +146,17 @@ final class SpeedTest {
             let now = Date()
             let bytes = counter.total
             let elapsed = now.timeIntervalSince(start)
-            let instant = Double(bytes - last.bytes) * 8 / now.timeIntervalSince(last.time) / 1_000_000
-            liveMbps = liveMbps == 0 ? instant : liveMbps * 0.6 + instant * 0.4
             last = (now, bytes)
+            recent.append(last)
+            // Keep just enough to cover the window.
+            while recent.count > 2, now.timeIntervalSince(recent[1].time) >= Self.gaugeWindow { recent.removeFirst() }
+            if let oldest = recent.first, now > oldest.time {
+                liveMbps = Double(bytes - oldest.bytes) * 8 / now.timeIntervalSince(oldest.time) / 1_000_000
+            }
             progress = min(elapsed / Self.stageSeconds, 1)
             if warm == nil, elapsed >= 1 { warm = (now, bytes) }
-            if counter.failed, bytes == 0 { throw URLError(.cannotConnectToHost) }
+            // Every attempt failing and nothing arriving means the server can't be reached.
+            if bytes == 0, counter.failures >= Self.streams * 2 { throw URLError(.cannotConnectToHost) }
             if elapsed >= Self.stageSeconds { break }
         }
         // Nothing at all came through: say so, rather than show 0.
@@ -150,7 +168,9 @@ final class SpeedTest {
     /// Each transfer starts small and doubles. Many campus networks hold a download back until all
     /// of it has arrived (to check it), so one huge download showed nothing within the test time.
     nonisolated private static let firstChunk = 1_000_000
-    nonisolated private static let largestChunk = 25_000_000
+    nonisolated private static let largestChunk = 10_000_000
+    nonisolated private static let smallestChunk = 250_000
+    private static let gaugeWindow = 2.0
 
     nonisolated private static func startStream(_ session: URLSession, upload: Bool, size: Int) {
         let task: URLSessionTask
@@ -183,12 +203,12 @@ private struct NoDataError: Error {}
 private final class TransferCounter: NSObject, URLSessionDataDelegate {
     private let lock = NSLock()
     private var bytes: Int64 = 0
-    private var anyFailed = false
+    private var failedCount = 0
     private var stopped = false
     var onTaskFinished: ((URLSessionTask, Error?) -> Void)?
 
     var total: Int64 { lock.withLock { bytes } }
-    var failed: Bool { lock.withLock { anyFailed } }
+    var failures: Int { lock.withLock { failedCount } }
     var isStopped: Bool { lock.withLock { stopped } }
 
     func stop() {
@@ -207,7 +227,7 @@ private final class TransferCounter: NSObject, URLSessionDataDelegate {
         if (200..<300).contains(status) {
             completionHandler(.allow)
         } else {
-            lock.withLock { anyFailed = true }
+            lock.withLock { failedCount += 1 }
             completionHandler(.cancel)
         }
     }
@@ -222,8 +242,9 @@ private final class TransferCounter: NSObject, URLSessionDataDelegate {
     }
 
     func urlSession(_ session: URLSession, task: URLSessionTask, didCompleteWithError error: Error?) {
+        // A refused response was counted above, when it was cancelled.
         if let error, (error as? URLError)?.code != .cancelled {
-            lock.withLock { anyFailed = true }
+            lock.withLock { failedCount += 1 }
         }
         onTaskFinished?(task, error)
     }
