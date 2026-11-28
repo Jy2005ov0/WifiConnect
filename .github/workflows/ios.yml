@@ -34,8 +34,19 @@ jobs:
       - name: Package IPA
         working-directory: ios
         run: |
+          APP=build/Release-iphoneos/WifiConnect.app
+          # Sign every part with a placeholder signature, the widget first, so the .ipa is complete
+          # and consistent. Sideloadly and AltStore replace it with your Apple ID's signature; a fully
+          # unsigned app with a widget inside made some installs fail ("integrity could not be verified").
+          for part in "$APP"/PlugIns/*.appex; do codesign --force --sign - --timestamp=none "$part"; done
+          codesign --force --sign - --timestamp=none "$APP"
+          codesign --verify --deep --strict --verbose=2 "$APP"
+          # Show what the iPad checks: device families (1 = iPhone, 2 = iPad) and the minimum version.
+          for plist in "$APP/Info.plist" "$APP"/PlugIns/*.appex/Info.plist; do
+            echo "$plist: devices $(plutil -extract UIDeviceFamily json -o - "$plist"), minimum $(plutil -extract MinimumOSVersion raw "$plist")"
+          done
           mkdir Payload
-          cp -R build/Release-iphoneos/WifiConnect.app Payload/
+          cp -R "$APP" Payload/
           zip -qry WifiConnect.ipa Payload
 
       - uses: actions/upload-artifact@v4

@@ -207,6 +207,7 @@ The same 7-day limit applies with a free Apple ID. Press **Run** again to renew.
 | "Maximum number of apps" or "You have reached the limit" | Free Apple IDs allow 3 sideloaded apps. Delete one you don't use, or use another Apple ID. |
 | "Untrusted Developer" when opening the app | Do [step 4](#4-allow-the-app-on-your-iphone-first-time-only), part 2. |
 | "Developer Mode required" | Do [step 4](#4-allow-the-app-on-your-iphone-first-time-only), part 1. |
+| "This app cannot be installed because its integrity could not be verified" (often on a second device such as an iPad) | The app wasn't signed for **this** device. Delete any old WiFi Connect from it, download the newest `WifiConnect.ipa` again, plug **this** iPad or iPhone into the PC and install with Sideloadly (or AltStore › My Apps › **+** on the device). Don't copy the app, or a signed `.ipa`, from another device, and don't open the `.ipa` on the iPad directly. Check that the date and time are set automatically. |
 | "WiFi Connect is no longer available" | The 7 days are up. [Renew it](#5-renew-it-every-7-days-free-apple-id). |
 | The Shortcuts action is missing | Open WiFi Connect once after installing, then search Shortcuts for "WiFi Connect". |
 
