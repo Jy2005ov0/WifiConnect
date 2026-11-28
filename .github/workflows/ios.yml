@@ -48,11 +48,20 @@ jobs:
           mkdir Payload
           cp -R "$APP" Payload/
           zip -qry WifiConnect.ipa Payload
+          # A second copy without the home-screen widget. Signing with a free Apple ID (爱思助手's
+          # IPA签名, Sideloadly) then needs one App ID instead of two, which avoids the most common
+          # signing failures. Everything else in the app is the same.
+          rm -rf Payload/WifiConnect.app/PlugIns
+          codesign --force --sign - --timestamp=none Payload/WifiConnect.app
+          codesign --verify --strict Payload/WifiConnect.app
+          zip -qry WifiConnect-NoWidget.ipa Payload
 
       - uses: actions/upload-artifact@v4
         with:
           name: WifiConnect-ipa
-          path: ios/WifiConnect.ipa
+          path: |
+            ios/WifiConnect.ipa
+            ios/WifiConnect-NoWidget.ipa
 
       # Also put it on the "Latest build" release, so anyone can download it without a GitHub
       # account, and it doesn't expire like the artifact above (90 days).
@@ -63,4 +72,4 @@ jobs:
           gh release view latest > /dev/null 2>&1 ||
             gh release create latest --title "Latest build" --notes "Download WifiConnect.ipa (iPhone, install with Sideloadly or AltStore from a Windows PC: no Mac needed) or WifiConnect.apk (Android). Step-by-step guide: docs/INSTALL.md" ||
             sleep 10 # The other platform's build may have just created it.
-          gh release upload latest ios/WifiConnect.ipa --clobber
+          gh release upload latest ios/WifiConnect.ipa ios/WifiConnect-NoWidget.ipa --clobber
