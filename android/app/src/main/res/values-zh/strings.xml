@@ -112,6 +112,15 @@
     <string name="notify_connected_title">已连接到 %1$s</string>
     <string name="notify_connected_body">你已登录并在线。</string>
     <string name="notify_failed_title">无法登录校园 Wi-Fi</string>
+    <string name="stat_online_for">已在线</string>
+    <string name="stat_this_week">本周登录次数</string>
+    <string name="stat_time_saved">节省的时间</string>
+    <string name="minutes_short">%1$d 分钟</string>
+    <string name="hours_minutes_short">%1$d 小时 %2$d 分钟</string>
+    <string name="tile_history">记录</string>
+    <string name="tile_share_detail">二维码和链接</string>
+    <string name="none_yet">暂无</string>
+    <string name="ip_address">IP 地址</string>
     <string name="speed_title">速度</string>
     <string name="speed_test">测试</string>
     <string name="speed_testing">正在测试…</string>

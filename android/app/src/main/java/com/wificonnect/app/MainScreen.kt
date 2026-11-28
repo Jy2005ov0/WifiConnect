@@ -1,6 +1,24 @@
 package com.wificonnect.app
 
 import android.os.Build
+import android.content.Context
+import android.net.ConnectivityManager
+import android.text.format.DateUtils
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.IntrinsicSize
+import androidx.compose.foundation.layout.fillMaxHeight
+import androidx.compose.foundation.layout.widthIn
+import androidx.compose.material.icons.rounded.CalendarToday
+import androidx.compose.material.icons.rounded.ContentCopy
+import androidx.compose.material.icons.rounded.History as HistoryIcon
+import androidx.compose.material.icons.rounded.HourglassBottom
+import androidx.compose.material.icons.rounded.QrCode2
+import androidx.compose.material.icons.rounded.Timer
+import androidx.compose.runtime.mutableLongStateOf
+import androidx.compose.ui.platform.LocalClipboardManager
+import androidx.compose.ui.text.AnnotatedString
+import kotlinx.coroutines.delay
+import java.net.Inet4Address
 import android.view.HapticFeedbackConstants
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.animateColorAsState
@@ -105,6 +123,8 @@ fun MainScreen(
     speedSummary: String? = null,
     onOpenSpeedTest: () -> Unit = {},
     onOpenHelp: () -> Unit = {},
+    onOpenHistory: () -> Unit = {},
+    onOpenShare: () -> Unit = {},
 ) {
     val context = LocalContext.current
     val view = LocalView.current
@@ -206,16 +226,30 @@ fun MainScreen(
     ) { padding ->
         // Scrolls only when it doesn't fit (small phones, split screen, large text); otherwise
         // the spacers spread it over the screen as before.
-        BoxWithConstraints(Modifier.fillMaxSize().padding(padding)) {
+        BoxWithConstraints(Modifier.fillMaxSize().padding(padding), contentAlignment = Alignment.TopCenter) {
+        // Refreshed every 15 seconds and on every state change: the online time, this week's
+        // sign-ins and the Wi-Fi's IP address.
+        var now by remember { mutableLongStateOf(System.currentTimeMillis()) }
+        LaunchedEffect(Unit) {
+            while (true) {
+                delay(15_000)
+                now = System.currentTimeMillis()
+            }
+        }
+        val history = remember(state, now) { History.load(context) }
+        val ip = remember(state, now) { wifiIpAddress(context) }
+        val settings = PortalSettings.load(context)
+
         Column(
             modifier = Modifier
                 .verticalScroll(rememberScrollState())
                 .heightIn(min = maxHeight)
+                // A phone-like width on tablets, centred.
+                .widthIn(max = 520.dp)
                 .padding(horizontal = 20.dp),
             horizontalAlignment = Alignment.CenterHorizontally,
+            verticalArrangement = Arrangement.spacedBy(12.dp),
         ) {
-            Spacer(Modifier.weight(1f))
-
             // The big circle is the button: Connect, or Disconnect once connected.
             val connected = hasCredentials && state is ConnectionState.Connected
             val hint = when {
@@ -225,80 +259,288 @@ fun MainScreen(
                 state is ConnectionState.Failed -> stringResource(R.string.hint_tap_try_again)
                 else -> stringResource(R.string.hint_tap_connect)
             }
-            StatusBadge(
-                state, tint,
-                enabled = state != ConnectionState.Working,
-                description = hint ?: title(state, hasCredentials),
-                // Disconnect, or try disconnecting again after it failed.
-                onClick = if (connected || (state as? ConnectionState.Failed)?.signingOut == true) onSignOut else onConnect,
-            )
 
-            Text(
-                text = hint ?: " ",
-                style = MaterialTheme.typography.titleSmall,
-                fontWeight = FontWeight.SemiBold,
-                // Green and orange are too light to read on the pale pill in light mode; darken them.
-                color = if (MaterialTheme.colorScheme.background.luminance() > 0.5f) lerp(tint, Color.Black, 0.35f) else tint,
-                modifier = Modifier
-                    .padding(top = 6.dp)
-                    .alpha(if (hint == null) 0f else 1f)
-                    // Rounded rather than a full circle, so wrapped words aren't cut at the ends.
-                    .clip(RoundedCornerShape(20.dp))
-                    .background(tint.copy(alpha = 0.12f))
-                    .padding(horizontal = 14.dp, vertical = 6.dp),
-                textAlign = TextAlign.Center,
-            )
-
-            Spacer(Modifier.height(14.dp))
-            Text(
-                text = title(state, hasCredentials),
-                style = MaterialTheme.typography.headlineMedium,
-                fontWeight = FontWeight.ExtraBold,
-                letterSpacing = (-0.02).em,
-                textAlign = TextAlign.Center,
-            )
-            Spacer(Modifier.height(6.dp))
-            Text(
-                text = subtitle(state, hasCredentials),
-                style = MaterialTheme.typography.bodyMedium,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
-                textAlign = TextAlign.Center,
-                modifier = Modifier.padding(horizontal = 12.dp),
-            )
-
-            Spacer(Modifier.weight(1f))
-
+            // The status card: a soft wash of the state's colour from the top.
             Surface(
-                shape = RoundedCornerShape(26.dp),
-                // Solid white (dark gray in dark mode).
+                shape = RoundedCornerShape(32.dp),
                 color = MaterialTheme.colorScheme.surfaceContainer,
                 modifier = Modifier.fillMaxWidth(),
             ) {
-                Column {
-                    val settings = PortalSettings.load(context)
-                    DetailRow(Icons.Rounded.Wifi, Blue, stringResource(R.string.row_network), settings.wifiName.ifEmpty { stringResource(R.string.not_set) })
-                    RowDivider()
-                    DetailRow(
-                        Icons.Rounded.Badge, Indigo, stringResource(R.string.row_student_id),
-                        Credentials.studentId(context).ifEmpty { stringResource(R.string.not_set) },
+                Column(
+                    horizontalAlignment = Alignment.CenterHorizontally,
+                    modifier = Modifier
+                        .background(Brush.verticalGradient(listOf(tint.copy(alpha = 0.16f), Color.Transparent)))
+                        .padding(horizontal = 16.dp, vertical = 18.dp),
+                ) {
+                    Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                        InfoChip(
+                            Icons.Rounded.Wifi, settings.wifiName.ifEmpty { stringResource(R.string.not_set) },
+                            stringResource(R.string.row_network), Modifier.weight(1f, fill = false),
+                        )
+                        InfoChip(
+                            Icons.Rounded.Badge, Credentials.studentId(context).ifEmpty { stringResource(R.string.not_set) },
+                            stringResource(R.string.row_student_id), Modifier.weight(1f, fill = false),
+                        )
+                    }
+                    Spacer(Modifier.height(8.dp))
+                    StatusBadge(
+                        state, tint,
+                        enabled = state != ConnectionState.Working,
+                        description = hint ?: title(state, hasCredentials),
+                        // Disconnect, or try disconnecting again after it failed.
+                        onClick = if (connected || (state as? ConnectionState.Failed)?.signingOut == true) onSignOut else onConnect,
                     )
-                    RowDivider()
-                    DetailRow(
-                        Icons.Rounded.Bolt, Green, stringResource(R.string.row_auto_sign_in),
-                        stringResource(if (settings.autoLogin) R.string.on else R.string.off),
-                        onClick = onOpenSettings,
+                    Text(
+                        text = hint ?: " ",
+                        style = MaterialTheme.typography.titleSmall,
+                        fontWeight = FontWeight.SemiBold,
+                        // Green and orange are too light to read on the pale pill in light mode; darken them.
+                        color = if (MaterialTheme.colorScheme.background.luminance() > 0.5f) lerp(tint, Color.Black, 0.35f) else tint,
+                        modifier = Modifier
+                            .alpha(if (hint == null) 0f else 1f)
+                            // Rounded rather than a full circle, so wrapped words aren't cut at the ends.
+                            .clip(RoundedCornerShape(20.dp))
+                            .background(tint.copy(alpha = 0.14f))
+                            .padding(horizontal = 14.dp, vertical = 6.dp),
+                        textAlign = TextAlign.Center,
                     )
-                    RowDivider()
-                    DetailRow(
-                        Icons.Rounded.Speed, Orange, stringResource(R.string.speed_title),
-                        speedSummary ?: stringResource(R.string.speed_test),
-                        onClick = onOpenSpeedTest,
+                    Spacer(Modifier.height(12.dp))
+                    Text(
+                        text = title(state, hasCredentials),
+                        style = MaterialTheme.typography.headlineMedium,
+                        fontWeight = FontWeight.ExtraBold,
+                        letterSpacing = (-0.02).em,
+                        textAlign = TextAlign.Center,
                     )
+                    Spacer(Modifier.height(4.dp))
+                    Text(
+                        text = subtitle(state, hasCredentials),
+                        style = MaterialTheme.typography.bodyMedium,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        textAlign = TextAlign.Center,
+                        modifier = Modifier.padding(horizontal = 8.dp),
+                    )
+                    if (ip != null) {
+                        Spacer(Modifier.height(12.dp))
+                        IpChip(ip)
+                    }
                 }
             }
 
-            Spacer(Modifier.height(16.dp))
+            // Three numbers at a glance.
+            val since = if (connected) {
+                history.firstOrNull { it.result == HistoryEntry.Result.SIGNED_IN || it.result == HistoryEntry.Result.ALREADY_ONLINE }?.time
+            } else null
+            val week = history.count { it.result == HistoryEntry.Result.SIGNED_IN && it.time > now - WEEK_MS }
+            val signIns = history.count { it.result == HistoryEntry.Result.SIGNED_IN }
+            Row(
+                horizontalArrangement = Arrangement.spacedBy(10.dp),
+                modifier = Modifier.fillMaxWidth().height(IntrinsicSize.Min),
+            ) {
+                StatCard(
+                    Icons.Rounded.Timer, Green,
+                    since?.let { formatMinutes((now - it).coerceAtLeast(0) / 60_000) } ?: "–",
+                    stringResource(R.string.stat_online_for), Modifier.weight(1f),
+                )
+                StatCard(Icons.Rounded.CalendarToday, Blue, week.toString(), stringResource(R.string.stat_this_week), Modifier.weight(1f))
+                // About half a minute each time you'd otherwise type your ID and password on the login page.
+                StatCard(
+                    Icons.Rounded.HourglassBottom, Orange,
+                    formatMinutes((signIns * SECONDS_SAVED_PER_SIGN_IN + 59) / 60),
+                    stringResource(R.string.stat_time_saved), Modifier.weight(1f),
+                )
+            }
+
+            // Everything else, one tap away.
+            Row(horizontalArrangement = Arrangement.spacedBy(10.dp), modifier = Modifier.fillMaxWidth().height(IntrinsicSize.Min)) {
+                Tile(
+                    Icons.Rounded.Speed, Orange, stringResource(R.string.speed_title),
+                    speedSummary ?: stringResource(R.string.speed_test), onOpenSpeedTest, Modifier.weight(1f),
+                )
+                Tile(
+                    Icons.Rounded.Bolt, Green, stringResource(R.string.row_auto_sign_in),
+                    stringResource(if (settings.autoLogin) R.string.on else R.string.off), onOpenSettings, Modifier.weight(1f),
+                )
+            }
+            Row(horizontalArrangement = Arrangement.spacedBy(10.dp), modifier = Modifier.fillMaxWidth().height(IntrinsicSize.Min)) {
+                Tile(
+                    Icons.Rounded.HistoryIcon, Indigo, stringResource(R.string.tile_history),
+                    history.firstOrNull()?.let {
+                        DateUtils.getRelativeTimeSpanString(it.time, maxOf(now, it.time), DateUtils.MINUTE_IN_MILLIS, DateUtils.FORMAT_ABBREV_RELATIVE).toString()
+                    } ?: stringResource(R.string.none_yet),
+                    onOpenHistory, Modifier.weight(1f),
+                )
+                Tile(
+                    Icons.Rounded.QrCode2, Teal, stringResource(R.string.share_title),
+                    stringResource(R.string.tile_share_detail), onOpenShare, Modifier.weight(1f),
+                )
+            }
+
+            Spacer(Modifier.height(8.dp))
         }
+        }
+    }
+}
+
+private const val WEEK_MS = 7 * 24 * 60 * 60 * 1000L
+private const val SECONDS_SAVED_PER_SIGN_IN = 30L
+private val Teal = Color(0xFF30B0C7)
+
+/** "5 min" or "2 h 05 min". */
+@Composable
+private fun formatMinutes(minutes: Long): String =
+    if (minutes < 60) stringResource(R.string.minutes_short, minutes.toInt())
+    else stringResource(R.string.hours_minutes_short, (minutes / 60).toInt(), (minutes % 60).toInt())
+
+/** The phone's address on the Wi-Fi, e.g. 10.5.32.11, or null when not on Wi-Fi. */
+private fun wifiIpAddress(context: Context): String? {
+    val network = PortalLogin.wifiNetwork(context) ?: return null
+    val cm = context.getSystemService(ConnectivityManager::class.java)
+    return cm.getLinkProperties(network)?.linkAddresses
+        ?.map { it.address }
+        ?.firstOrNull { it is Inet4Address && !it.isLoopbackAddress }
+        ?.hostAddress
+}
+
+/** A small rounded label with an icon, e.g. the Wi-Fi name. */
+@Composable
+private fun InfoChip(icon: ImageVector, text: String, label: String, modifier: Modifier = Modifier) {
+    Row(
+        verticalAlignment = Alignment.CenterVertically,
+        modifier = modifier
+            .clip(RoundedCornerShape(50))
+            .background(MaterialTheme.colorScheme.onSurface.copy(alpha = 0.06f))
+            .padding(horizontal = 10.dp, vertical = 5.dp),
+    ) {
+        Icon(icon, contentDescription = label, tint = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.size(15.dp))
+        Spacer(Modifier.width(5.dp))
+        Text(
+            text,
+            style = MaterialTheme.typography.labelLarge,
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
+            maxLines = 1,
+            overflow = TextOverflow.Ellipsis,
+        )
+    }
+}
+
+/** The IP address; tap to copy it. */
+@Composable
+private fun IpChip(ip: String) {
+    val clipboard = LocalClipboardManager.current
+    var copied by remember { mutableStateOf(false) }
+    LaunchedEffect(copied) {
+        if (copied) {
+            delay(1500)
+            copied = false
+        }
+    }
+    val label = stringResource(R.string.ip_address)
+    Row(
+        verticalAlignment = Alignment.CenterVertically,
+        modifier = Modifier
+            .clip(RoundedCornerShape(50))
+            .clickable {
+                clipboard.setText(AnnotatedString(ip))
+                copied = true
+            }
+            .background(MaterialTheme.colorScheme.onSurface.copy(alpha = 0.06f))
+            .padding(horizontal = 12.dp, vertical = 6.dp)
+            .semantics(mergeDescendants = true) { contentDescription = "$label $ip" },
+    ) {
+        Text("IP", style = MaterialTheme.typography.labelMedium, fontWeight = FontWeight.Bold, color = MaterialTheme.colorScheme.primary)
+        Spacer(Modifier.width(6.dp))
+        AnimatedContent(copied, label = "ip") { done ->
+            Text(
+                if (done) stringResource(R.string.history_copied) else ip,
+                style = MaterialTheme.typography.labelLarge,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
+        }
+        Spacer(Modifier.width(6.dp))
+        Icon(
+            if (copied) Icons.Rounded.Check else Icons.Rounded.ContentCopy,
+            contentDescription = null,
+            tint = MaterialTheme.colorScheme.onSurfaceVariant,
+            modifier = Modifier.size(14.dp),
+        )
+    }
+}
+
+/** A number with what it means underneath. */
+@Composable
+private fun StatCard(icon: ImageVector, color: Color, value: String, label: String, modifier: Modifier = Modifier) {
+    Surface(
+        shape = RoundedCornerShape(22.dp),
+        color = MaterialTheme.colorScheme.surfaceContainer,
+        modifier = modifier.fillMaxHeight(),
+    ) {
+        Column(Modifier.padding(12.dp).semantics(mergeDescendants = true) {}) {
+            Icon(icon, contentDescription = null, tint = color, modifier = Modifier.size(18.dp))
+            Spacer(Modifier.height(8.dp))
+            Text(
+                value,
+                style = MaterialTheme.typography.titleLarge,
+                fontWeight = FontWeight.ExtraBold,
+                letterSpacing = (-0.02).em,
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis,
+            )
+            Text(
+                label,
+                style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                maxLines = 2,
+                overflow = TextOverflow.Ellipsis,
+            )
+        }
+    }
+}
+
+/** A square-ish button with a coloured icon, a name and a short value. */
+@Composable
+private fun Tile(
+    icon: ImageVector,
+    color: Color,
+    title: String,
+    value: String,
+    onClick: () -> Unit,
+    modifier: Modifier = Modifier,
+) {
+    Surface(
+        onClick = onClick,
+        shape = RoundedCornerShape(22.dp),
+        color = MaterialTheme.colorScheme.surfaceContainer,
+        modifier = modifier.fillMaxHeight(),
+    ) {
+        Column(Modifier.padding(14.dp)) {
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                Box(
+                    contentAlignment = Alignment.Center,
+                    modifier = Modifier
+                        .size(34.dp)
+                        .clip(RoundedCornerShape(10.dp))
+                        .background(Brush.verticalGradient(listOf(lighten(color), color))),
+                ) {
+                    Icon(icon, contentDescription = null, tint = Color.White, modifier = Modifier.size(20.dp))
+                }
+                Spacer(Modifier.weight(1f))
+                Icon(
+                    Icons.AutoMirrored.Rounded.KeyboardArrowRight,
+                    contentDescription = null,
+                    tint = MaterialTheme.colorScheme.outline,
+                    modifier = Modifier.size(20.dp),
+                )
+            }
+            Spacer(Modifier.height(10.dp))
+            Text(title, style = MaterialTheme.typography.bodyLarge, fontWeight = FontWeight.SemiBold, maxLines = 2, overflow = TextOverflow.Ellipsis)
+            Text(
+                value,
+                style = MaterialTheme.typography.bodyMedium,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis,
+            )
         }
     }
 }
@@ -424,61 +666,6 @@ private fun StatusBadge(
             )
         }
     }
-}
-
-@Composable
-private fun DetailRow(
-    icon: ImageVector,
-    color: Color,
-    title: String,
-    value: String,
-    onClick: (() -> Unit)? = null,
-) {
-    Row(
-        verticalAlignment = Alignment.CenterVertically,
-        modifier = Modifier
-            .fillMaxWidth()
-            .then(if (onClick != null) Modifier.clickable(onClick = onClick) else Modifier)
-            .heightIn(min = 52.dp)
-            .padding(horizontal = 14.dp),
-    ) {
-        Box(
-            contentAlignment = Alignment.Center,
-            modifier = Modifier
-                .size(30.dp)
-                .clip(RoundedCornerShape(9.dp))
-                .background(Brush.verticalGradient(listOf(lighten(color), color))),
-        ) {
-            Icon(icon, contentDescription = null, tint = Color.White, modifier = Modifier.size(18.dp))
-        }
-        Spacer(Modifier.width(14.dp))
-        Text(title, style = MaterialTheme.typography.bodyLarge, modifier = Modifier.weight(1f))
-        Spacer(Modifier.width(8.dp))
-        // Shares the row with the title instead of taking a fixed width, so neither is squeezed
-        // out; right-aligned like the iPhone.
-        Text(
-            value,
-            style = MaterialTheme.typography.bodyLarge,
-            color = MaterialTheme.colorScheme.onSurfaceVariant,
-            maxLines = 1,
-            overflow = TextOverflow.Ellipsis,
-            textAlign = TextAlign.End,
-            modifier = Modifier.weight(1f),
-        )
-        if (onClick != null) {
-            Icon(
-                Icons.AutoMirrored.Rounded.KeyboardArrowRight,
-                contentDescription = null,
-                tint = MaterialTheme.colorScheme.outline,
-                modifier = Modifier.padding(start = 4.dp).size(20.dp),
-            )
-        }
-    }
-}
-
-@Composable
-private fun RowDivider() {
-    HorizontalDivider(Modifier.padding(start = 58.dp), color = MaterialTheme.colorScheme.outlineVariant)
 }
 
 private fun lighten(color: Color) = lerp(color, Color.White, 0.18f)

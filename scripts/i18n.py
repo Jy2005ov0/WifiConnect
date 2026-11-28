@@ -202,6 +202,15 @@ TABLE = [
     ("notify_connected_body", "You're signed in and online.", "Anda telah log masuk dan dalam talian.", "你已登录并在线。"),
     ("notify_failed_title", "Couldn't sign in to campus Wi-Fi", "Tidak dapat log masuk ke Wi-Fi kampus", "无法登录校园 Wi-Fi"),
 
+    ("stat_online_for", "Online For", "Dalam Talian", "已在线"),
+    ("stat_this_week", "Sign-Ins This Week", "Log Masuk Minggu Ini", "本周登录次数"),
+    ("stat_time_saved", "Time Saved", "Masa Dijimatkan", "节省的时间"),
+    ("minutes_short", "{0:d} min", "{0:d} min", "{0:d} 分钟"),
+    ("hours_minutes_short", "{0:d} h {1:d} min", "{0:d} j {1:d} min", "{0:d} 小时 {1:d} 分钟"),
+    ("tile_history", "History", "Sejarah", "记录"),
+    ("tile_share_detail", "QR Code & Link", "Kod QR & Pautan", "二维码和链接"),
+    ("none_yet", "None Yet", "Belum Ada", "暂无"),
+    ("ip_address", "IP Address", "Alamat IP", "IP 地址"),
     ("speed_title", "Speed", "Kelajuan", "速度"),
     ("speed_test", "Test", "Uji", "测试"),
     ("speed_testing", "Testing…", "Menguji…", "正在测试…"),
@@ -402,9 +411,9 @@ IOS_PATTERN = re.compile(
     r'(?:String\(localized:|Text\(|Button\(|Toggle\(|Label\(|Section\(|navigationTitle\(|Picker\('
     r'|ContentUnavailableView\(|LabeledField\(|title: |text: |TextField\(|SecureField\(|confirmationDialog\('
     r'|IntentDescription\(|LocalizedStringResource = |dialog: |configurationDisplayName\(|\.description\('
-    r'|displayName\(|shortTitle: |accessibilityLabel\(|\.alert\()\s*"((?:[^"\\]|\\.)*)"'
+    r'|displayName\(|shortTitle: |label: |accessibilityLabel\(|\.alert\()\s*"((?:[^"\\]|\\.)*)"'
 )
-INT_INTERPOLATIONS = {"pingMilliseconds", "number", "total"}
+INT_INTERPOLATIONS = {"pingMilliseconds", "number", "total", "hours", "minutes"}
 
 
 def ios_key(literal: str) -> str:

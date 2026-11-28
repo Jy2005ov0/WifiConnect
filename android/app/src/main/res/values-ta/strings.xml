@@ -112,6 +112,15 @@
     <string name="notify_connected_title">%1$s உடன் இணைந்தது</string>
     <string name="notify_connected_body">நீங்கள் உள்நுழைந்து இணையத்தில் உள்ளீர்கள்.</string>
     <string name="notify_failed_title">வளாக Wi-Fi-இல் உள்நுழைய முடியவில்லை</string>
+    <string name="stat_online_for">இணைப்பு நேரம்</string>
+    <string name="stat_this_week">இந்த வார உள்நுழைவுகள்</string>
+    <string name="stat_time_saved">சேமித்த நேரம்</string>
+    <string name="minutes_short">%1$d நிமி</string>
+    <string name="hours_minutes_short">%1$d மணி %2$d நிமி</string>
+    <string name="tile_history">வரலாறு</string>
+    <string name="tile_share_detail">QR குறியீடு &amp; இணைப்பு</string>
+    <string name="none_yet">இன்னும் இல்லை</string>
+    <string name="ip_address">IP முகவரி</string>
     <string name="speed_title">வேகம்</string>
     <string name="speed_test">சோதி</string>
     <string name="speed_testing">சோதிக்கிறது…</string>

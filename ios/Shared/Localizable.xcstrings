@@ -1,6 +1,62 @@
 {
   "sourceLanguage": "en",
   "strings": {
+    "%lld h %lld min": {
+      "localizations": {
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld j %lld min"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld 小时 %lld 分钟"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld 時間 %lld 分"
+          }
+        },
+        "ta": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld மணி %lld நிமி"
+          }
+        }
+      }
+    },
+    "%lld min": {
+      "localizations": {
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld min"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld 分钟"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld 分"
+          }
+        },
+        "ta": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld நிமி"
+          }
+        }
+      }
+    },
     "Account": {
       "localizations": {
         "ms": {
@@ -1261,6 +1317,34 @@
         }
       }
     },
+    "History": {
+      "localizations": {
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sejarah"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "记录"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "履歴"
+          }
+        },
+        "ta": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "வரலாறு"
+          }
+        }
+      }
+    },
     "How to Use": {
       "localizations": {
         "ms": {
@@ -1313,6 +1397,34 @@
           "stringUnit": {
             "state": "translated",
             "value": "ID புலம்"
+          }
+        }
+      }
+    },
+    "IP Address": {
+      "localizations": {
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Alamat IP"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "IP 地址"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "IPアドレス"
+          }
+        },
+        "ta": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "IP முகவரி"
           }
         }
       }
@@ -1905,6 +2017,34 @@
         }
       }
     },
+    "None Yet": {
+      "localizations": {
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Belum Ada"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "暂无"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "まだありません"
+          }
+        },
+        "ta": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "இன்னும் இல்லை"
+          }
+        }
+      }
+    },
     "Not Set": {
       "localizations": {
         "ms": {
@@ -1985,6 +2125,34 @@
           "stringUnit": {
             "state": "translated",
             "value": "சரி"
+          }
+        }
+      }
+    },
+    "Online For": {
+      "localizations": {
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dalam Talian"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "已在线"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "接続時間"
+          }
+        },
+        "ta": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "இணைப்பு நேரம்"
           }
         }
       }
@@ -2321,6 +2489,34 @@
           "stringUnit": {
             "state": "translated",
             "value": "பிங்"
+          }
+        }
+      }
+    },
+    "QR Code & Link": {
+      "localizations": {
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kod QR & Pautan"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "二维码和链接"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "QRコードとリンク"
+          }
+        },
+        "ta": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "QR குறியீடு & இணைப்பு"
           }
         }
       }
@@ -3133,6 +3329,34 @@
           "stringUnit": {
             "state": "translated",
             "value": "உள்நுழைவு வரலாறு"
+          }
+        }
+      }
+    },
+    "Sign-Ins This Week": {
+      "localizations": {
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Log Masuk Minggu Ini"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "本周登录次数"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "今週のサインイン"
+          }
+        },
+        "ta": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "இந்த வார உள்நுழைவுகள்"
           }
         }
       }
@@ -4197,6 +4421,34 @@
           "stringUnit": {
             "state": "translated",
             "value": "இந்த Wi-Fi-இன் உள்நுழைவுப் பக்கம் உங்கள் பள்ளியுடையது போலத் தெரியவில்லை, அதனால் செயலி தானாக உள்நுழையவில்லை. இருந்தாலும் உள்நுழைய வட்டத்தைத் தட்டவும்."
+          }
+        }
+      }
+    },
+    "Time Saved": {
+      "localizations": {
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Masa Dijimatkan"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "节省的时间"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "節約した時間"
+          }
+        },
+        "ta": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "சேமித்த நேரம்"
           }
         }
       }

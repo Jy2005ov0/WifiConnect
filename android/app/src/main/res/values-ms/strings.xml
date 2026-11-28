@@ -112,6 +112,15 @@
     <string name="notify_connected_title">Bersambung ke %1$s</string>
     <string name="notify_connected_body">Anda telah log masuk dan dalam talian.</string>
     <string name="notify_failed_title">Tidak dapat log masuk ke Wi-Fi kampus</string>
+    <string name="stat_online_for">Dalam Talian</string>
+    <string name="stat_this_week">Log Masuk Minggu Ini</string>
+    <string name="stat_time_saved">Masa Dijimatkan</string>
+    <string name="minutes_short">%1$d min</string>
+    <string name="hours_minutes_short">%1$d j %2$d min</string>
+    <string name="tile_history">Sejarah</string>
+    <string name="tile_share_detail">Kod QR &amp; Pautan</string>
+    <string name="none_yet">Belum Ada</string>
+    <string name="ip_address">Alamat IP</string>
     <string name="speed_title">Kelajuan</string>
     <string name="speed_test">Uji</string>
     <string name="speed_testing">Menguji…</string>

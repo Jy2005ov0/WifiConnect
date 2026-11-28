@@ -112,6 +112,15 @@
     <string name="notify_connected_title">%1$s に接続しました</string>
     <string name="notify_connected_body">サインインしてオンラインです。</string>
     <string name="notify_failed_title">キャンパス Wi-Fi にサインインできませんでした</string>
+    <string name="stat_online_for">接続時間</string>
+    <string name="stat_this_week">今週のサインイン</string>
+    <string name="stat_time_saved">節約した時間</string>
+    <string name="minutes_short">%1$d 分</string>
+    <string name="hours_minutes_short">%1$d 時間 %2$d 分</string>
+    <string name="tile_history">履歴</string>
+    <string name="tile_share_detail">QRコードとリンク</string>
+    <string name="none_yet">まだありません</string>
+    <string name="ip_address">IPアドレス</string>
     <string name="speed_title">速度</string>
     <string name="speed_test">測定</string>
     <string name="speed_testing">測定中…</string>

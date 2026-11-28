@@ -10,8 +10,8 @@ struct ContentView: View {
     @State private var showHowTo = false
     /// Where a How to Use step's button goes, once the guide has closed.
     @State private var afterHowTo: HowToView.Destination?
-    @State private var showDemoHistory = false
-    @State private var showDemoShare = false
+    @State private var showHistory = false
+    @State private var showShare = false
     @State private var pendingSetup: SharedSetup?
     @State private var speedTest = SpeedTest()
     @State private var showSpeedTest = false
@@ -60,83 +60,26 @@ struct ContentView: View {
     private var main: some View {
         NavigationStack {
             // Scrolls only when it doesn't fit: a small iPhone (SE), large text or a long translation.
-            GeometryReader { proxy in
-                ScrollView {
-                    VStack(spacing: 0) {
-                        Spacer(minLength: 8)
-
-                        // The big circle is the button: Connect, or Disconnect once connected.
-                        Button(action: primaryAction) {
-                            StatusBadge(state: model.state)
+            ScrollView {
+                VStack(spacing: 12) {
+                    statusCard
+                    // Refreshed every 15 seconds: the online time and this week's sign-ins.
+                    TimelineView(.periodic(from: .now, by: 15)) { context in
+                        let history = History.load()
+                        VStack(spacing: 12) {
+                            stats(history: history, now: context.date)
+                            tiles(history: history, now: context.date)
                         }
-                        .buttonStyle(PressableStyle())
-                        .disabled(model.state == .working)
-                        .accessibilityLabel(hint ?? title)
-
-                        Text(hint ?? " ")
-                            .font(.subheadline.weight(.semibold))
-                            .foregroundStyle(model.state.tint)
-                            .padding(.horizontal, 14)
-                            .padding(.vertical, 6)
-                            .background(model.state.tint.opacity(0.12), in: Capsule())
-                            .background(.ultraThinMaterial, in: Capsule())
-                            .padding(.top, 6)
-                            .opacity(hint == nil ? 0 : 1)
-                            .contentTransition(.opacity)
-                            .animation(.default, value: hint)
-                            .accessibilityHidden(true)
-
-                        VStack(spacing: 6) {
-                            Text(title)
-                                // Big type a little heavier and tighter, like the page title.
-                                .font(.title.weight(.heavy))
-                                .tracking(-0.5)
-                                .multilineTextAlignment(.center)
-                            Text(subtitle)
-                                .font(.subheadline)
-                                .foregroundStyle(.secondary)
-                                .multilineTextAlignment(.center)
-                                .fixedSize(horizontal: false, vertical: true)
-                        }
-                        .padding(.top, 14)
-                        .padding(.horizontal, 32)
-                        .animation(.default, value: model.state)
-
-                        Spacer(minLength: 24)
-
-                        DetailsCard {
-                            DetailRow(symbol: "wifi", color: .blue, title: "Network",
-                                      value: wifiName.isEmpty ? String(localized: "Not Set") : wifiName)
-                            Divider().padding(.leading, 58)
-                            DetailRow(symbol: "person.text.rectangle.fill", color: .indigo, title: "Student ID",
-                                      value: studentID.isEmpty ? String(localized: "Not Set") : studentID)
-                            Divider().padding(.leading, 58)
-                            Button {
-                                showAutomationGuide = true
-                            } label: {
-                                DetailRow(symbol: "bolt.fill", color: .green, title: "Auto Sign-In",
-                                          value: String(localized: "Set Up"), showsChevron: true)
-                            }
-                            .buttonStyle(.plain)
-                            Divider().padding(.leading, 58)
-                            Button {
-                                showSpeedTest = true
-                            } label: {
-                                DetailRow(symbol: "speedometer", color: .orange, title: "Speed",
-                                          value: speedTest.summary ?? String(localized: "Test"),
-                                          showsChevron: true)
-                            }
-                            .buttonStyle(.plain)
-                        }
-                        .padding(.horizontal, 20)
-                        .padding(.bottom, 16)
                     }
-                    // A phone-like width on iPad, centered, so the card doesn't stretch across the screen.
-                    .frame(maxWidth: 520)
-                    .frame(maxWidth: .infinity, minHeight: proxy.size.height)
                 }
-                .scrollBounceBehavior(.basedOnSize)
+                .padding(.horizontal, 20)
+                .padding(.top, 4)
+                .padding(.bottom, 16)
+                // A phone-like width on iPad, centered, so the cards don't stretch across the screen.
+                .frame(maxWidth: 520)
+                .frame(maxWidth: .infinity)
             }
+            .scrollBounceBehavior(.basedOnSize)
             .animation(.default, value: isConnected)
             .background(Color(.systemGroupedBackground).ignoresSafeArea())
             .navigationTitle("Campus Wi-Fi")
@@ -193,7 +136,7 @@ struct ContentView: View {
                     .presentationCornerRadius(36)
                     .presentationBackground(.regularMaterial)
             }
-            .sheet(isPresented: $showDemoHistory) {
+            .sheet(isPresented: $showHistory) {
                 NavigationStack { HistoryView() }
                     .presentationCornerRadius(36)
                     .presentationBackground(.regularMaterial)
@@ -203,7 +146,7 @@ struct ContentView: View {
                     .presentationCornerRadius(36)
                     .presentationBackground(.regularMaterial)
             }
-            .sheet(isPresented: $showDemoShare) {
+            .sheet(isPresented: $showShare) {
                 NavigationStack { ShareSetupView() }
                     .presentationCornerRadius(36)
                     .presentationBackground(.regularMaterial)
@@ -256,6 +199,8 @@ struct ContentView: View {
                     showSettings = false
                     showAutomationGuide = false
                     showSpeedTest = false
+                    showHistory = false
+                    showShare = false
                     showHowTo = false
                     afterHowTo = nil
                     pendingSetup = setup
@@ -282,6 +227,115 @@ struct ContentView: View {
                 }
             }
         }
+    }
+
+    /// The status card: a soft wash of the state's color from the top, the big circle and what's happening.
+    private var statusCard: some View {
+        VStack(spacing: 0) {
+            HStack(spacing: 8) {
+                InfoChip(symbol: "wifi", text: wifiName.isEmpty ? String(localized: "Not Set") : wifiName, label: "Network")
+                InfoChip(symbol: "person.text.rectangle", text: studentID.isEmpty ? String(localized: "Not Set") : studentID,
+                         label: "Student ID")
+            }
+            .padding(.bottom, 4)
+
+            // The big circle is the button: Connect, or Disconnect once connected.
+            Button(action: primaryAction) {
+                StatusBadge(state: model.state)
+            }
+            .buttonStyle(PressableStyle())
+            .disabled(model.state == .working)
+            .accessibilityLabel(hint ?? title)
+
+            Text(hint ?? " ")
+                .font(.subheadline.weight(.semibold))
+                .foregroundStyle(model.state.tint)
+                .padding(.horizontal, 14)
+                .padding(.vertical, 6)
+                .background(model.state.tint.opacity(0.14), in: Capsule())
+                .opacity(hint == nil ? 0 : 1)
+                .contentTransition(.opacity)
+                .animation(.default, value: hint)
+                .accessibilityHidden(true)
+
+            VStack(spacing: 4) {
+                Text(title)
+                    // Big type a little heavier and tighter, like the page title.
+                    .font(.title.weight(.heavy))
+                    .tracking(-0.5)
+                    .multilineTextAlignment(.center)
+                Text(subtitle)
+                    .font(.subheadline)
+                    .foregroundStyle(.secondary)
+                    .multilineTextAlignment(.center)
+                    .fixedSize(horizontal: false, vertical: true)
+            }
+            .padding(.top, 12)
+            .padding(.horizontal, 8)
+            .animation(.default, value: model.state)
+
+            TimelineView(.periodic(from: .now, by: 15)) { _ in
+                if let ip = NetworkInfo.wifiIPAddress() {
+                    IPChip(ip: ip).padding(.top, 12)
+                }
+            }
+        }
+        .padding(.horizontal, 16)
+        .padding(.vertical, 18)
+        .frame(maxWidth: .infinity)
+        .background {
+            ZStack {
+                Color(.secondarySystemGroupedBackground)
+                LinearGradient(colors: [model.state.tint.opacity(0.16), .clear], startPoint: .top, endPoint: .bottom)
+            }
+            .animation(.easeInOut(duration: 0.6), value: model.state)
+        }
+        .clipShape(RoundedRectangle(cornerRadius: 32, style: .continuous))
+    }
+
+    /// Three numbers at a glance.
+    private func stats(history: [HistoryEntry], now: Date) -> some View {
+        let since = isConnected ? history.first { $0.result == .signedIn || $0.result == .alreadyOnline }?.date : nil
+        let week = history.filter { $0.result == .signedIn && now.timeIntervalSince($0.date) < 7 * 24 * 3600 }.count
+        let signIns = history.filter { $0.result == .signedIn }.count
+        return HStack(spacing: 10) {
+            StatCard(symbol: "timer", color: .green,
+                     value: since.map { Self.minutes(Int(max(0, now.timeIntervalSince($0)) / 60)) } ?? "–",
+                     label: "Online For")
+            StatCard(symbol: "calendar", color: .blue, value: "\(week)", label: "Sign-Ins This Week")
+            // About half a minute each time you'd otherwise type your ID and password on the login page.
+            StatCard(symbol: "hourglass", color: .orange, value: Self.minutes((signIns * 30 + 59) / 60), label: "Time Saved")
+        }
+        .fixedSize(horizontal: false, vertical: true)
+    }
+
+    /// Everything else, one tap away.
+    private func tiles(history: [HistoryEntry], now: Date) -> some View {
+        let lastSignIn = history.first.map { entry in
+            let formatter = RelativeDateTimeFormatter()
+            formatter.unitsStyle = .short
+            return formatter.localizedString(for: entry.date, relativeTo: max(now, entry.date))
+        }
+        return Grid(horizontalSpacing: 10, verticalSpacing: 10) {
+            GridRow {
+                Tile(symbol: "speedometer", color: .orange, title: "Speed",
+                     value: speedTest.summary ?? String(localized: "Test")) { showSpeedTest = true }
+                Tile(symbol: "bolt.fill", color: .green, title: "Auto Sign-In",
+                     value: String(localized: "Set Up")) { showAutomationGuide = true }
+            }
+            GridRow {
+                Tile(symbol: "clock.arrow.circlepath", color: .indigo, title: "History",
+                     value: lastSignIn ?? String(localized: "None Yet")) { showHistory = true }
+                Tile(symbol: "qrcode", color: .teal, title: "Share Setup",
+                     value: String(localized: "QR Code & Link")) { showShare = true }
+            }
+        }
+    }
+
+    /// "5 min" or "2 h 5 min".
+    private static func minutes(_ total: Int) -> String {
+        let hours = total / 60, minutes = total % 60
+        return hours == 0 ? String(localized: "\(minutes) min") : String(localized: "\(hours) h \(minutes) min")
     }
 
     private func connectRequestedElsewhere() {
@@ -335,6 +389,8 @@ struct ContentView: View {
         hasCredentials = Credentials.isConfigured
         studentID = Credentials.studentID
         if defaults.string(forKey: "demoSpeed") != nil { speedTest.showDemoResult() }
+        // Sign-ins to fill the history and the main page's numbers in screenshots.
+        History.seedDemo()
         if defaults.bool(forKey: "demoNotify") { Task { await Notifier.signedIn(delay: 5) } }
         switch demoState {
         case "working": model.state = .working
@@ -347,10 +403,9 @@ struct ContentView: View {
         case "guide": showAutomationGuide = true
         case "howto": showHowTo = true
         case "history":
-            History.seedDemo()
-            showDemoHistory = true
+            showHistory = true
         case "share":
-            showDemoShare = true
+            showShare = true
         case "speed":
             speedTest.showDemoResult()
             showSpeedTest = true
@@ -451,57 +506,148 @@ private struct StatusBadge: View {
 
 /// Shrinks a little while pressed, like a physical button.
 private struct PressableStyle: ButtonStyle {
+    var scale = 0.92
+
     func makeBody(configuration: Configuration) -> some View {
         configuration.label
-            .scaleEffect(configuration.isPressed ? 0.92 : 1)
+            .scaleEffect(configuration.isPressed ? scale : 1)
             .animation(.spring(duration: 0.3), value: configuration.isPressed)
     }
 }
 
-/// An inset, rounded group like the rows in the Settings app.
-private struct DetailsCard<Content: View>: View {
-    @ViewBuilder let content: Content
+/// A small rounded label with an icon, e.g. the Wi-Fi name.
+private struct InfoChip: View {
+    let symbol: String
+    let text: String
+    let label: LocalizedStringKey
 
     var body: some View {
-        VStack(spacing: 0) {
-            content
+        HStack(spacing: 5) {
+            Image(systemName: symbol)
+                .font(.caption.weight(.semibold))
+                .accessibilityLabel(Text(label))
+            Text(text)
+                .font(.footnote.weight(.medium))
+                .lineLimit(1)
+                .truncationMode(.middle)
         }
-        // Solid white (dark gray in Dark Mode), like the groups in the Settings app.
-        .background(Color(.secondarySystemGroupedBackground),
-                    in: RoundedRectangle(cornerRadius: 26, style: .continuous))
+        .foregroundStyle(.secondary)
+        .padding(.horizontal, 10)
+        .padding(.vertical, 5)
+        .background(Color.primary.opacity(0.06), in: Capsule())
     }
 }
 
-private struct DetailRow: View {
+/// The phone's address on the Wi-Fi; tap to copy it.
+private struct IPChip: View {
+    let ip: String
+    @State private var copied = false
+
+    var body: some View {
+        Button {
+            UIPasteboard.general.string = ip
+            copied = true
+            Task {
+                try? await Task.sleep(for: .seconds(1.5))
+                copied = false
+            }
+        } label: {
+            HStack(spacing: 6) {
+                Text(verbatim: "IP")
+                    .font(.caption.weight(.bold))
+                    .foregroundStyle(.tint)
+                Text(copied ? String(localized: "Copied") : ip)
+                    .font(.footnote.weight(.medium).monospacedDigit())
+                    .foregroundStyle(.secondary)
+                    .contentTransition(.opacity)
+                Image(systemName: copied ? "checkmark" : "doc.on.doc")
+                    .font(.caption2.weight(.semibold))
+                    .foregroundStyle(.secondary)
+                    .contentTransition(.symbolEffect(.replace))
+            }
+            .padding(.horizontal, 12)
+            .padding(.vertical, 6)
+            .background(Color.primary.opacity(0.06), in: Capsule())
+            .animation(.default, value: copied)
+        }
+        .buttonStyle(.plain)
+        .sensoryFeedback(.success, trigger: copied) { _, new in new }
+        .accessibilityLabel(Text("IP Address") + Text(verbatim: " \(ip)"))
+    }
+}
+
+/// A number with what it means underneath.
+private struct StatCard: View {
+    let symbol: String
+    let color: Color
+    let value: String
+    let label: LocalizedStringKey
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 2) {
+            Image(systemName: symbol)
+                .font(.subheadline.weight(.semibold))
+                .foregroundStyle(color)
+                .padding(.bottom, 6)
+            Text(value)
+                .font(.title3.weight(.heavy))
+                .tracking(-0.4)
+                .lineLimit(1)
+                .minimumScaleFactor(0.7)
+            Text(label)
+                .font(.caption)
+                .foregroundStyle(.secondary)
+                .lineLimit(2)
+                .fixedSize(horizontal: false, vertical: true)
+            Spacer(minLength: 0)
+        }
+        .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .leading)
+        .padding(12)
+        .background(Color(.secondarySystemGroupedBackground), in: RoundedRectangle(cornerRadius: 22, style: .continuous))
+        .accessibilityElement(children: .combine)
+    }
+}
+
+/// A button with a colored icon, a name and a short value.
+private struct Tile: View {
     let symbol: String
     let color: Color
     let title: LocalizedStringKey
     let value: String
-    var showsChevron = false
+    let action: () -> Void
 
     var body: some View {
-        HStack(spacing: 14) {
-            Image(systemName: symbol)
-                .font(.system(size: 15, weight: .semibold))
-                .foregroundStyle(.white)
-                .frame(width: 30, height: 30)
-                .background(color.gradient, in: RoundedRectangle(cornerRadius: 9, style: .continuous))
-            Text(title)
-            Spacer(minLength: 8)
-            Text(value)
-                .foregroundStyle(.secondary)
-                .lineLimit(1)
-                .minimumScaleFactor(0.7)
-                .layoutPriority(1)
-            if showsChevron {
-                Image(systemName: "chevron.right")
-                    .font(.footnote.weight(.semibold))
-                    .foregroundStyle(.tertiary)
+        Button(action: action) {
+            VStack(alignment: .leading, spacing: 2) {
+                HStack {
+                    Image(systemName: symbol)
+                        .font(.system(size: 16, weight: .semibold))
+                        .foregroundStyle(.white)
+                        .frame(width: 34, height: 34)
+                        .background(color.gradient, in: RoundedRectangle(cornerRadius: 10, style: .continuous))
+                    Spacer()
+                    Image(systemName: "chevron.right")
+                        .font(.footnote.weight(.semibold))
+                        .foregroundStyle(.tertiary)
+                }
+                .padding(.bottom, 8)
+                Text(title)
+                    .font(.body.weight(.semibold))
+                    .foregroundStyle(.primary)
+                    .lineLimit(2)
+                Text(value)
+                    .font(.subheadline)
+                    .foregroundStyle(.secondary)
+                    .lineLimit(1)
+                    .minimumScaleFactor(0.8)
+                Spacer(minLength: 0)
             }
+            .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .leading)
+            .padding(14)
+            .background(Color(.secondarySystemGroupedBackground), in: RoundedRectangle(cornerRadius: 22, style: .continuous))
+            .contentShape(RoundedRectangle(cornerRadius: 22, style: .continuous))
         }
-        .padding(.horizontal, 14)
-        .frame(minHeight: 50)
-        .contentShape(Rectangle())
+        .buttonStyle(PressableStyle(scale: 0.96))
     }
 }
 

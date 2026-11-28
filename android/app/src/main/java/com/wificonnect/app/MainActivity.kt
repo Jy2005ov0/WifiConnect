@@ -207,8 +207,9 @@ class MainActivity : FragmentActivity() {
                     targetState = when {
                         showHelp -> 5
                         showSpeed -> 4
-                        showSettings && showShare -> 3
-                        showSettings && showHistory -> 2
+                        // From Settings or straight from the main page's tiles.
+                        showShare -> 3
+                        showHistory -> 2
                         showSettings -> 1
                         else -> 0
                     },
@@ -282,6 +283,8 @@ class MainActivity : FragmentActivity() {
                             speedSummary = speedTest.summary,
                             onOpenSpeedTest = { showSpeed = true },
                             onOpenHelp = { showHelp = true },
+                            onOpenHistory = { showHistory = true },
+                            onOpenShare = { showShare = true },
                         )
                         }
                     }
@@ -326,7 +329,8 @@ private class Demo(
                 else -> ConnectionState.Idle
             }
             val screen = intent.getStringExtra("demoScreen")
-            if (screen == "history") History.seedDemo(context)
+            // Sign-ins to fill the history and the main page's numbers in screenshots.
+            History.seedDemo(context)
             if (intent.getBooleanExtra("demoNotify", false)) AutoLogin.notifySignedIn(context)
             return Demo(
                 state,
