@@ -1,4 +1,5 @@
 import Foundation
+import Network
 
 enum LoginOutcome {
     case alreadyOnline
@@ -7,7 +8,8 @@ enum LoginOutcome {
 
 enum LoginError: LocalizedError {
     case missingCredentials
-    case notOnWiFi
+    /// With what went wrong underneath, for the diagnostics.
+    case notOnWiFi(String? = nil)
     case formNotFound
     case invalidURL
     case network(String)
@@ -23,8 +25,9 @@ enum LoginError: LocalizedError {
         switch self {
         case .missingCredentials:
             return String(localized: "Add your student ID and password in Settings first.")
-        case .notOnWiFi:
-            return String(localized: "Couldn't reach the Wi-Fi. Make sure you're connected to your school's network.")
+        case .notOnWiFi(let detail):
+            let text = String(localized: "Couldn't reach the Wi-Fi. Make sure you're connected to your school's network.")
+            return detail.map { "\(text) (\($0))" } ?? text
         case .formNotFound:
             return String(localized: "Couldn't find a login form on your school's page. Set the login page manually in Settings.")
         case .invalidURL:
@@ -168,12 +171,63 @@ struct PortalLogin {
     /// connection can carry anything: keep trying for a few seconds before giving up.
     /// (Only for sign-ins you didn't start yourself: a tap with no Wi-Fi says so straight away.)
     private func probeWhenWiFiIsReady(waiting: Bool) async throws -> ProbeResult {
-        for attempt in 0..<(waiting ? 8 : 1) {
+        var lastError: Error?
+        // About 20 seconds: joining a busy campus Wi-Fi can take a while.
+        for attempt in 0..<(waiting ? 14 : 1) {
             if attempt > 0 { try? await Task.sleep(nanoseconds: 1_500_000_000) }
             if Task.isCancelled { break }
-            if let result = try? await probe() { return result }
+            do {
+                return try await probe()
+            } catch {
+                lastError = error
+            }
         }
-        throw LoginError.notOnWiFi
+        throw LoginError.notOnWiFi(lastError.map(Self.describe))
+    }
+
+    /// A short technical description of a connection error, e.g. "URLError -1009", for the diagnostics.
+    static func describe(_ error: Error) -> String {
+        if let error = error as? ReachError { return error.detail }
+        if let error = error as? URLError { return "URLError \(error.code.rawValue)" }
+        if let error = error as? NWError { return "Wi-Fi: \(error.debugDescription)" }
+        let error = error as NSError
+        return "\(error.domain) \(error.code)"
+    }
+
+    /// Neither the usual way nor pinned to the Wi-Fi reached the page.
+    struct ReachError: Error {
+        var detail: String
+    }
+
+    /// Errors that mean the request never got onto the Wi-Fi.
+    private static let notReached: Set<URLError.Code> = [
+        .notConnectedToInternet, .networkConnectionLost, .cannotFindHost, .cannotConnectToHost,
+        .dnsLookupFailed, .dataNotAllowed, .internationalRoamingOff, .callIsActive,
+    ]
+
+    /// Loads a page. If iOS won't put the request on the Wi-Fi (as it does while the Wi-Fi's login
+    /// page isn't signed in yet), asks again over a connection pinned to the Wi-Fi.
+    private func load(_ request: URLRequest) async throws -> (data: Data, url: URL, status: Int) {
+        let url = request.url!
+        let plain = url.scheme?.lowercased() == "http"
+        #if DEBUG
+        // The end-to-end test uses the pinned connection for everything, to check it works.
+        if plain, UserDefaults.standard.bool(forKey: "testWiFiHTTP") {
+            let response = try await WiFiHTTP.send(request)
+            return (response.body, response.url, response.status)
+        }
+        #endif
+        do {
+            let (data, response) = try await session.data(for: request)
+            return (data, response.url ?? url, (response as? HTTPURLResponse)?.statusCode ?? 200)
+        } catch let first as URLError where plain && Self.notReached.contains(first.code) {
+            do {
+                let response = try await WiFiHTTP.send(request)
+                return (response.body, response.url, response.status)
+            } catch {
+                throw ReachError(detail: "URLError \(first.code.rawValue); \(Self.describe(error))")
+            }
+        }
     }
 
     /// Signs in to a Sangfor login page with its background request. Tries the scrambled password
@@ -205,7 +259,7 @@ struct PortalLogin {
         do {
             result = try await probe()
         } catch {
-            throw LoginError.notOnWiFi
+            throw LoginError.notOnWiFi(Self.describe(error))
         }
         guard case .portal(let page) = result else { return nil }
         guard let form = HTMLForm.loginForm(in: page.html, baseURL: page.url) else {
@@ -230,9 +284,9 @@ struct PortalLogin {
     }
 
     private func fetch(_ url: URL) async throws -> Page {
-        let (data, response) = try await session.data(from: url)
+        let (data, finalURL, _) = try await load(URLRequest(url: url))
         let html = String(data: data, encoding: .utf8) ?? String(data: data, encoding: .isoLatin1) ?? ""
-        return Page(url: response.url ?? url, html: html)
+        return Page(url: finalURL, html: html)
     }
 
     /// Signs out using the link found after signing in, or the one set in Settings.
@@ -250,12 +304,12 @@ struct PortalLogin {
                 // Sangfor signs out with a background request, like signing in.
                 _ = try await submit(FormSubmission(url: url, method: "POST", fields: SangforPortal.signOutFields), referer: url)
             } else {
-                let (_, response) = try await session.data(from: url)
+                let (_, _, status) = try await load(URLRequest(url: url))
                 // Some sign-out links are forms that only accept POST.
-                if (response as? HTTPURLResponse)?.statusCode == 405 {
+                if status == 405 {
                     var request = URLRequest(url: url)
                     request.httpMethod = "POST"
-                    _ = try await session.data(for: request)
+                    _ = try await load(request)
                 }
             }
         } catch {
@@ -300,9 +354,9 @@ struct PortalLogin {
         request.setValue(referer.absoluteString, forHTTPHeaderField: "Referer")
 
         do {
-            let (data, response) = try await session.data(for: request)
+            let (data, finalURL, _) = try await load(request)
             let html = String(data: data, encoding: .utf8) ?? String(data: data, encoding: .isoLatin1) ?? ""
-            return Page(url: response.url ?? submission.url, html: html)
+            return Page(url: finalURL, html: html)
         } catch {
             throw LoginError.network(error.localizedDescription)
         }

@@ -62,7 +62,7 @@ final class ConnectionModel {
             case .alreadyOnline: state = .connected(String(localized: "You're already online."))
             case .loggedIn: state = .connected(String(localized: "You're signed in and ready to go."))
             }
-        } catch LoginError.notOnWiFi where automatic {
+        } catch LoginError.notOnWiFi(_) where automatic {
             state = .idle
         } catch LoginError.notSchoolPortal {
             state = .idle

@@ -96,6 +96,15 @@ for building in A B C D E F; do
   run_case "campus-$building-sign-out" utar-test "signedOut" false -testAction signOut
 done
 
+# Every building again, through the connection pinned to the Wi-Fi that the app falls back to
+# when iOS keeps its requests off a Wi-Fi that isn't signed in yet.
+curl -s -X POST "$PORTAL/reset" > /dev/null
+for building in A B C D E F; do
+  curl -s -X POST "$PORTAL/move?to=$building" > /dev/null
+  run_case "pinned-$building" utar-test "signed in" true -testWiFiHTTP YES
+  run_case "pinned-$building-sign-out" utar-test "signedOut" false -testAction signOut -testWiFiHTTP YES
+done
+
 echo "===== Summary ($failures failed) ====="
 printf "%s" "$summary"
 exit $failures
