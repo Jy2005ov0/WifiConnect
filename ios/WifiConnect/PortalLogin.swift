@@ -199,6 +199,9 @@ struct PortalLogin {
         var detail: String
     }
 
+    /// Cookies for requests pinned to the Wi-Fi, kept for the app's lifetime like the session's.
+    private static let wifiCookies = WiFiHTTP.CookieJar()
+
     /// Errors that mean the request never got onto the Wi-Fi.
     private static let notReached: Set<URLError.Code> = [
         .notConnectedToInternet, .networkConnectionLost, .cannotFindHost, .cannotConnectToHost,
@@ -213,7 +216,7 @@ struct PortalLogin {
         #if DEBUG
         // The end-to-end test uses the pinned connection for everything, to check it works.
         if plain, UserDefaults.standard.bool(forKey: "testWiFiHTTP") {
-            let response = try await WiFiHTTP.send(request)
+            let response = try await WiFiHTTP.send(request, cookies: Self.wifiCookies)
             return (response.body, response.url, response.status)
         }
         #endif
@@ -222,7 +225,7 @@ struct PortalLogin {
             return (data, response.url ?? url, (response as? HTTPURLResponse)?.statusCode ?? 200)
         } catch let first as URLError where plain && Self.notReached.contains(first.code) {
             do {
-                let response = try await WiFiHTTP.send(request)
+                let response = try await WiFiHTTP.send(request, cookies: Self.wifiCookies)
                 return (response.body, response.url, response.status)
             } catch {
                 throw ReachError(detail: "URLError \(first.code.rawValue); \(Self.describe(error))")

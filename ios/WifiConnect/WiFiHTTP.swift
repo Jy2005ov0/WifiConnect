@@ -15,12 +15,21 @@ enum WiFiHTTP {
         var body: Data
     }
 
-    /// Sends the request, following up to 5 redirects like a browser.
-    static func send(_ request: URLRequest, timeout: TimeInterval = 10) async throws -> Response {
+    /// Sends the request, following up to 5 redirects like a browser, and keeping the login
+    /// page's cookies in `cookies` (many login pages check them).
+    static func send(_ request: URLRequest, cookies: CookieJar? = nil, timeout: TimeInterval = 10) async throws -> Response {
         var request = request
         for _ in 0..<6 {
             guard let url = request.url else { throw URLError(.badURL) }
+            if let saved = cookies?.cookies(for: url), !saved.isEmpty {
+                for (name, value) in HTTPCookie.requestHeaderFields(with: saved) {
+                    request.setValue(value, forHTTPHeaderField: name)
+                }
+            }
             let (status, headers, body) = try await exchange(request, timeout: timeout)
+            if let cookies, let setCookie = headers["set-cookie"] {
+                cookies.save(HTTPCookie.cookies(withResponseHeaderFields: ["Set-Cookie": setCookie], for: url))
+            }
             if [301, 302, 303, 307, 308].contains(status),
                let location = headers["location"],
                let next = URL(string: location, relativeTo: url)?.absoluteURL {
@@ -39,6 +48,34 @@ enum WiFiHTTP {
             return Response(url: url, status: status, body: body)
         }
         throw URLError(.httpTooManyRedirects)
+    }
+
+    /// The login page's cookies, kept between requests.
+    final class CookieJar: @unchecked Sendable {
+        private let lock = NSLock()
+        private var cookies: [HTTPCookie] = []
+
+        func save(_ new: [HTTPCookie]) {
+            lock.withLock {
+                for cookie in new {
+                    cookies.removeAll { $0.name == cookie.name && $0.domain == cookie.domain && $0.path == cookie.path }
+                    if (cookie.expiresDate ?? .distantFuture) > Date() { cookies.append(cookie) }
+                }
+            }
+        }
+
+        func cookies(for url: URL) -> [HTTPCookie] {
+            guard let host = url.host?.lowercased() else { return [] }
+            let path = url.path.isEmpty ? "/" : url.path
+            return lock.withLock {
+                cookies.filter { cookie in
+                    let domain = cookie.domain.lowercased()
+                    let bare = domain.hasPrefix(".") ? String(domain.dropFirst()) : domain
+                    let hostMatches = host == bare || host.hasSuffix("." + bare)
+                    return hostMatches && path.hasPrefix(cookie.path) && (cookie.expiresDate ?? .distantFuture) > Date()
+                }
+            }
+        }
     }
 
     #if DEBUG
@@ -176,7 +213,14 @@ enum WiFiHTTP {
             for line in lines {
                 guard let colon = line.firstIndex(of: ":") else { continue }
                 let name = line[..<colon].trimmingCharacters(in: .whitespaces).lowercased()
-                headers[name] = line[line.index(after: colon)...].trimmingCharacters(in: .whitespaces)
+                let value = line[line.index(after: colon)...].trimmingCharacters(in: .whitespaces)
+                // Several cookies come as several Set-Cookie lines: keep them all, joined the way
+                // HTTPCookie reads them.
+                if let earlier = headers[name], name == "set-cookie" {
+                    headers[name] = earlier + ", " + value
+                } else {
+                    headers[name] = value
+                }
             }
             let body = Data(data[split.upperBound...])
             if headers["transfer-encoding"]?.lowercased().contains("chunked") == true {
