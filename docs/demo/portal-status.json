@@ -1,0 +1,1 @@
+{"authorized": true, "building": "F", "attempts": [{"building": "F", "server": "F", "fields": ["auth_tag", "opr", "pwd", "rememberPwd", "userName"], "problems": []}, {"building": "F", "server": "F", "fields": ["auth_tag", "opr", "pwd", "rememberPwd", "userName"], "problems": []}], "signed_out": 1}
