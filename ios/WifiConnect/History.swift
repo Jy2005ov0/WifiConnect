@@ -26,10 +26,10 @@ struct HistoryEntry: Codable, Identifiable {
     var duration: Double
 }
 
-/// The last 50 sign-ins, newest first.
+/// The last 500 sign-ins, newest first.
 enum History {
     private static let key = "signInHistory"
-    private static let limit = 50
+    private static let limit = 500
 
     static func load() -> [HistoryEntry] {
         guard let data = UserDefaults.standard.data(forKey: key) else { return [] }

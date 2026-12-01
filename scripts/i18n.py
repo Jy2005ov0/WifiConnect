@@ -211,6 +211,53 @@ TABLE = [
     ("tile_share_detail", "QR Code & Link", "Kod QR & Pautan", "二维码和链接"),
     ("none_yet", "None Yet", "Belum Ada", "暂无"),
     ("ip_address", "IP Address", "Alamat IP", "IP 地址"),
+    ("svc_ms", "{0:d} ms", "{0:d} ms", "{0:d} 毫秒"),
+    ("svc_some_work", "{0:d} of {1:d} Work", "{0:d} daripada {1:d} Berfungsi", "{0:d}/{1:d} 可用"),
+    ("stats_avg_time", "Average Sign-In Time", "Purata Masa Log Masuk", "平均登录时间"),
+    ("spots_footer", "Average download speed in Mbps at each place you named.", "Purata kelajuan muat turun dalam Mbps di setiap tempat yang anda namakan.", "你命名的每个地点的平均下载速度（Mbps）。"),
+    ("spots_title", "Best Spots", "Tempat Terbaik", "最佳地点"),
+    ("accent_blue", "Blue", "Biru", "蓝色"),
+    ("stats_hours", "Busiest Times of Day", "Waktu Paling Sibuk", "一天中最忙的时段"),
+    ("place_cafeteria", "Cafeteria", "Kafeteria", "食堂"),
+    ("tile_stats_detail", "Charts & Numbers", "Carta & Angka", "图表和数据"),
+    ("svc_again", "Check Again", "Semak Semula", "重新检查"),
+    ("svc_title", "Check Services", "Semak Perkhidmatan", "检查服务"),
+    ("svc_footer", "Checked over the Wi-Fi only. A site that's down for everyone shows as not reachable too.", "Disemak melalui Wi-Fi sahaja. Laman yang tergendala untuk semua orang juga ditunjukkan sebagai tidak dapat dicapai.", "仅通过 Wi-Fi 检查。所有人都无法访问的网站也会显示为无法连接。"),
+    ("svc_checking", "Checking…", "Menyemak…", "正在检查…"),
+    ("speed_clear_confirm", "Clear speed history?", "Kosongkan sejarah kelajuan?", "清除测速记录？"),
+    ("svc_all_ok", "Everything Works", "Semua Berfungsi", "全部正常"),
+    ("stats_footer", "From your last {0:d} sign-ins on this phone.", "Daripada {0:d} log masuk terakhir anda pada telefon ini.", "来自你在此手机上最近 {0:d} 次登录。"),
+    ("accent_green", "Green", "Hijau", "绿色"),
+    ("place_hostel", "Hostel", "Asrama", "宿舍"),
+    ("tile_services_detail", "Is It Just Me?", "Saya Seorang Saja?", "只有我这样吗？"),
+    ("place_lecture_hall", "Lecture Hall", "Dewan Kuliah", "讲堂"),
+    ("place_library", "Library", "Perpustakaan", "图书馆"),
+    ("place_name_title", "Name This Place", "Namakan Tempat Ini", "为此地点命名"),
+    ("speed_history_empty", "No speed tests yet. Run one, then pick where you are.", "Belum ada ujian kelajuan. Jalankan satu, kemudian pilih lokasi anda.", "还没有测速记录。测一次，然后选择你所在的位置。"),
+    ("svc_failed", "Not Reachable", "Tidak Dapat Dicapai", "无法连接"),
+    ("svc_none_ok", "Nothing Works", "Tiada Yang Berfungsi", "全部无法使用"),
+    ("accent_orange", "Orange", "Jingga", "橙色"),
+    ("place_other", "Other", "Lain", "其他"),
+    ("accent_pink", "Pink", "Merah Jambu", "粉色"),
+    ("accent_purple", "Purple", "Ungu", "紫色"),
+    ("speed_recent", "Recent Tests", "Ujian Terkini", "最近的测试"),
+    ("save", "Save", "Simpan", "保存"),
+    ("stats_weeks", "Sign-Ins per Week", "Log Masuk Seminggu", "每周登录次数"),
+    ("stats_automatic", "Signed In Automatically", "Log Masuk Secara Automatik", "自动登录占比"),
+    ("speed_history_title", "Speed History", "Sejarah Kelajuan", "测速记录"),
+    ("stats_title", "Stats", "Statistik", "统计"),
+    ("stats_success", "Success Rate", "Kadar Kejayaan", "成功率"),
+    ("svc_checking_detail", "Testing the sites students use most.", "Menguji laman yang paling kerap digunakan pelajar.", "正在测试学生最常用的网站。"),
+    ("svc_all_ok_detail", "The Wi-Fi is fine. If one app is slow, it's that app.", "Wi-Fi tiada masalah. Jika satu aplikasi perlahan, masalahnya pada aplikasi itu.", "Wi-Fi 正常。如果某个应用很慢，是那个应用的问题。"),
+    ("svc_none_ok_detail", "The Wi-Fi isn't letting anything through. Try signing in again.", "Wi-Fi tidak membenarkan apa-apa melalui. Cuba log masuk semula.", "Wi-Fi 不允许任何连接。请尝试重新登录。"),
+    ("svc_some_detail", "The Wi-Fi works, but some sites are blocked or down.", "Wi-Fi berfungsi, tetapi sesetengah laman disekat atau tergendala.", "Wi-Fi 可用，但有些网站被屏蔽或无法访问。"),
+    ("accent_footer", "The app's main colour: buttons, the Ready circle and charts.", "Warna utama aplikasi: butang, bulatan Sedia dan carta.", "应用的主色：按钮、就绪圆圈和图表。"),
+    ("stats_total", "Total Sign-Ins", "Jumlah Log Masuk", "登录总次数"),
+    ("place_unnamed", "Unnamed Place", "Tempat Tanpa Nama", "未命名地点"),
+    ("place_where", "Where Are You?", "Anda Di Mana?", "你在哪里？"),
+    ("place_hint", "e.g. Block D, level 2", "cth. Blok D, aras 2", "例如：D 栋 2 楼"),
+    ("svc_login_page", "Login Page", "Halaman Log Masuk", "登录页面"),
+    ("accent_title", "Colour", "Warna", "颜色"),
     ("speed_title", "Speed", "Kelajuan", "速度"),
     ("speed_test", "Test", "Uji", "测试"),
     ("speed_testing", "Testing…", "Menguji…", "正在测试…"),
@@ -413,7 +460,7 @@ IOS_PATTERN = re.compile(
     r'|IntentDescription\(|LocalizedStringResource = |dialog: |configurationDisplayName\(|\.description\('
     r'|displayName\(|shortTitle: |label: |accessibilityLabel\(|\.alert\()\s*"((?:[^"\\]|\\.)*)"'
 )
-INT_INTERPOLATIONS = {"pingMilliseconds", "number", "total", "hours", "minutes"}
+INT_INTERPOLATIONS = {"pingMilliseconds", "number", "total", "hours", "minutes", "milliseconds"}
 
 
 def ios_key(literal: str) -> str:
@@ -435,12 +482,23 @@ def ios_keys():
 
 
 def table_by_english():
-    def ios_format(text):
+    def ios_format(text, positional=False):
+        if positional:
+            # A translation that puts the numbers in another order says which is which.
+            text = re.sub(r"\{(\d+):d\}", lambda m: f"%{int(m.group(1)) + 1}$lld", text)
+            return re.sub(r"\{(\d+)\}", lambda m: f"%{int(m.group(1)) + 1}$@", text)
         text = re.sub(r"\{\d+:d\}", "%lld", text)
         return re.sub(r"\{\d+\}", "%@", text)
+
+    def in_order(text):
+        found = [int(n) for n in re.findall(r"\{(\d+)(?::d)?\}", text)]
+        return found == sorted(found)
+
     result = {}
     for row in TABLE + IOS_ONLY:
-        result[ios_format(row[1])] = {lang: ios_format(row[col]) for lang, col in LANGUAGES.items()}
+        result[ios_format(row[1])] = {
+            lang: ios_format(row[col], positional=not in_order(row[col])) for lang, col in LANGUAGES.items()
+        }
     return result
 
 

@@ -4,6 +4,7 @@ import SwiftUI
 struct SpeedTestView: View {
     let test: SpeedTest
     @Environment(\.dismiss) private var dismiss
+    @AppStorage(AccentChoice.storageKey) private var accent: AccentChoice = .blue
 
     var body: some View {
         ScrollView {
@@ -33,6 +34,12 @@ struct SpeedTestView: View {
                         .multilineTextAlignment(.center)
                 }
 
+                if test.phase == .done, let id = test.lastRecordID {
+                    PlacePicker(recordID: id)
+                        .id(id)
+                        .transition(.move(edge: .bottom).combined(with: .opacity))
+                }
+
                 Button {
                     if test.isRunning { test.stop() } else { test.start() }
                 } label: {
@@ -44,7 +51,7 @@ struct SpeedTestView: View {
                 .buttonStyle(.borderedProminent)
                 .buttonBorderShape(.capsule)
                 .controlSize(.large)
-                .tint(test.isRunning ? .red : .blue)
+                .tint(test.isRunning ? .red : accent.color)
 
                 Text("Tested over the Wi-Fi only, using Cloudflare's speed test servers. On fast Wi-Fi a test can use over 100 MB of data.")
                     .font(.footnote)
@@ -67,6 +74,14 @@ struct SpeedTestView: View {
         .navigationTitle("Speed Test")
         .navigationBarTitleDisplayMode(.inline)
         .toolbar {
+            ToolbarItem(placement: .topBarLeading) {
+                NavigationLink {
+                    SpeedHistoryView()
+                } label: {
+                    Image(systemName: "clock.arrow.circlepath")
+                }
+                .accessibilityLabel("Speed History")
+            }
             ToolbarItem(placement: .confirmationAction) {
                 Button("Done") {
                     test.stop()

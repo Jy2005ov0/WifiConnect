@@ -129,7 +129,8 @@ enum WiFiHTTP {
     private final class Exchange: @unchecked Sendable {
         private let connection: NWConnection
         private let request: Data
-        private let queue = DispatchQueue(label: "WiFiHTTP")
+        private let queue = DispatchQueue(label: Exchange.queueName)
+        private static let queueName = "com.wificonnect.wifihttp"
         private let lock = NSLock()
         private var continuation: CheckedContinuation<(Int, [String: String], Data), Error>?
         private var finished = false

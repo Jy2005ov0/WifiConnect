@@ -3,6 +3,7 @@ import SwiftUI
 @main
 struct WifiConnectApp: App {
     @AppStorage(Appearance.storageKey) private var appearance: Appearance = .system
+    @AppStorage(AccentChoice.storageKey) private var accent: AccentChoice = .blue
     @Environment(\.scenePhase) private var scenePhase
 
     init() {
@@ -12,6 +13,7 @@ struct WifiConnectApp: App {
     var body: some Scene {
         WindowGroup {
             ContentView()
+                .tint(accent.color)
                 .onAppear { appearance.apply() }
                 .onChange(of: appearance) { appearance.apply(animated: true) }
         }

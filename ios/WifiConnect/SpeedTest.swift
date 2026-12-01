@@ -20,6 +20,8 @@ final class SpeedTest {
     var jitter: Double?
     var download: Double?
     var upload: Double?
+    /// The finished test just saved to the speed history, to name where you were.
+    var lastRecordID: UUID?
 
     var isRunning: Bool {
         switch phase {
@@ -47,6 +49,7 @@ final class SpeedTest {
         task?.cancel()
         ping = nil; jitter = nil; download = nil; upload = nil
         liveMbps = 0; progress = 0
+        lastRecordID = nil
         task = Task { await run() }
     }
 
@@ -66,6 +69,9 @@ final class SpeedTest {
             phase = .upload
             upload = try await measureTransfer(upload: true)
             liveMbps = 0
+            let record = SpeedRecord(date: .now, download: download ?? 0, upload: upload ?? 0, ping: ping ?? 0)
+            SpeedHistory.add(record)
+            lastRecordID = record.id
             phase = .done
         } catch {
             // Stopping cancels the requests too, which isn't a failure.
@@ -191,6 +197,7 @@ final class SpeedTest {
     func showDemoResult() {
         ping = 18; jitter = 3; download = 92.4; upload = 41.7
         progress = 1
+        lastRecordID = UUID()
         phase = .done
     }
     #endif

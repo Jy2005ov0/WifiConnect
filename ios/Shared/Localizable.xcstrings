@@ -57,6 +57,62 @@
         }
       }
     },
+    "%lld ms": {
+      "localizations": {
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld ms"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld 毫秒"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld ms"
+          }
+        },
+        "ta": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld மி.வி"
+          }
+        }
+      }
+    },
+    "%lld of %lld Work": {
+      "localizations": {
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld daripada %lld Berfungsi"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld/%lld 可用"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%2$lld 件中 %1$lld 件が使用可能"
+          }
+        },
+        "ta": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%2$lld இல் %1$lld வேலை செய்கின்றன"
+          }
+        }
+      }
+    },
     "Account": {
       "localizations": {
         "ms": {
@@ -365,6 +421,62 @@
         }
       }
     },
+    "Average Sign-In Time": {
+      "localizations": {
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Purata Masa Log Masuk"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "平均登录时间"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "平均サインイン時間"
+          }
+        },
+        "ta": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "சராசரி உள்நுழைவு நேரம்"
+          }
+        }
+      }
+    },
+    "Average download speed in Mbps at each place you named.": {
+      "localizations": {
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Purata kelajuan muat turun dalam Mbps di setiap tempat yang anda namakan."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "你命名的每个地点的平均下载速度（Mbps）。"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "名前を付けた場所ごとの平均ダウンロード速度（Mbps）。"
+          }
+        },
+        "ta": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "நீங்கள் பெயரிட்ட ஒவ்வொரு இடத்திலும் சராசரி பதிவிறக்க வேகம் (Mbps)."
+          }
+        }
+      }
+    },
     "Back": {
       "localizations": {
         "ms": {
@@ -389,6 +501,118 @@
           "stringUnit": {
             "state": "translated",
             "value": "பின்செல்"
+          }
+        }
+      }
+    },
+    "Best Spots": {
+      "localizations": {
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tempat Terbaik"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "最佳地点"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ベストスポット"
+          }
+        },
+        "ta": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "சிறந்த இடங்கள்"
+          }
+        }
+      }
+    },
+    "Blue": {
+      "localizations": {
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Biru"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "蓝色"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ブルー"
+          }
+        },
+        "ta": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "நீலம்"
+          }
+        }
+      }
+    },
+    "Busiest Times of Day": {
+      "localizations": {
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Waktu Paling Sibuk"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "一天中最忙的时段"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "最も多い時間帯"
+          }
+        },
+        "ta": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "அதிக பயன்பாட்டு நேரங்கள்"
+          }
+        }
+      }
+    },
+    "Cafeteria": {
+      "localizations": {
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kafeteria"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "食堂"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "食堂"
+          }
+        },
+        "ta": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "உணவகம்"
           }
         }
       }
@@ -445,6 +669,146 @@
           "stringUnit": {
             "state": "translated",
             "value": "ரத்துசெய்"
+          }
+        }
+      }
+    },
+    "Charts & Numbers": {
+      "localizations": {
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Carta & Angka"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "图表和数据"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "グラフと数値"
+          }
+        },
+        "ta": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "வரைபடங்கள் & எண்கள்"
+          }
+        }
+      }
+    },
+    "Check Again": {
+      "localizations": {
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Semak Semula"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "重新检查"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "もう一度確認"
+          }
+        },
+        "ta": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "மீண்டும் சரிபார்"
+          }
+        }
+      }
+    },
+    "Check Services": {
+      "localizations": {
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Semak Perkhidmatan"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "检查服务"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "サービスを確認"
+          }
+        },
+        "ta": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "சேவைகளைச் சரிபார்"
+          }
+        }
+      }
+    },
+    "Checked over the Wi-Fi only. A site that's down for everyone shows as not reachable too.": {
+      "localizations": {
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Disemak melalui Wi-Fi sahaja. Laman yang tergendala untuk semua orang juga ditunjukkan sebagai tidak dapat dicapai."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "仅通过 Wi-Fi 检查。所有人都无法访问的网站也会显示为无法连接。"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wi-Fi のみで確認します。全員が使えないサイトも「接続できません」と表示されます。"
+          }
+        },
+        "ta": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wi-Fi மூலம் மட்டுமே சரிபார்க்கப்பட்டது. அனைவருக்கும் செயலிழந்த தளமும் அணுக முடியாதது எனக் காட்டப்படும்."
+          }
+        }
+      }
+    },
+    "Checking…": {
+      "localizations": {
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Menyemak…"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "正在检查…"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "確認中…"
+          }
+        },
+        "ta": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "சரிபார்க்கிறது…"
           }
         }
       }
@@ -557,6 +921,34 @@
           "stringUnit": {
             "state": "translated",
             "value": "உள்நுழைவு வரலாற்றை அழிக்கவா?"
+          }
+        }
+      }
+    },
+    "Clear speed history?": {
+      "localizations": {
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kosongkan sejarah kelajuan?"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "清除测速记录？"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "速度の履歴を消去しますか？"
+          }
+        },
+        "ta": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "வேக வரலாற்றை அழிக்கவா?"
           }
         }
       }
@@ -1065,6 +1457,34 @@
         }
       }
     },
+    "Everything Works": {
+      "localizations": {
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Semua Berfungsi"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "全部正常"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "すべて使えます"
+          }
+        },
+        "ta": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "அனைத்தும் வேலை செய்கின்றன"
+          }
+        }
+      }
+    },
     "Extra fields, one name=value per line": {
       "localizations": {
         "ms": {
@@ -1177,6 +1597,34 @@
         }
       }
     },
+    "From your last %lld sign-ins on this phone.": {
+      "localizations": {
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Daripada %lld log masuk terakhir anda pada telefon ini."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "来自你在此手机上最近 %lld 次登录。"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "このスマホでの直近 %lld 回のサインインから。"
+          }
+        },
+        "ta": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "இந்த தொலைபேசியில் உங்கள் கடைசி %lld உள்நுழைவுகளிலிருந்து."
+          }
+        }
+      }
+    },
     "GET": {
       "localizations": {
         "ms": {
@@ -1229,6 +1677,34 @@
           "stringUnit": {
             "state": "translated",
             "value": "புரிந்தது"
+          }
+        }
+      }
+    },
+    "Green": {
+      "localizations": {
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hijau"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "绿色"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "グリーン"
+          }
+        },
+        "ta": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "பச்சை"
           }
         }
       }
@@ -1341,6 +1817,34 @@
           "stringUnit": {
             "state": "translated",
             "value": "வரலாறு"
+          }
+        }
+      }
+    },
+    "Hostel": {
+      "localizations": {
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Asrama"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "宿舍"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "寮"
+          }
+        },
+        "ta": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "விடுதி"
           }
         }
       }
@@ -1513,6 +2017,34 @@
         }
       }
     },
+    "Is It Just Me?": {
+      "localizations": {
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Saya Seorang Saja?"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "只有我这样吗？"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "自分だけ？"
+          }
+        },
+        "ta": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "எனக்கு மட்டுமா?"
+          }
+        }
+      }
+    },
     "Jitter": {
       "localizations": {
         "ms": {
@@ -1653,6 +2185,34 @@
         }
       }
     },
+    "Lecture Hall": {
+      "localizations": {
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dewan Kuliah"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "讲堂"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "講義室"
+          }
+        },
+        "ta": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "விரிவுரை அரங்கம்"
+          }
+        }
+      }
+    },
     "Let your iPhone sign in for you every time you arrive on campus.": {
       "localizations": {
         "ms": {
@@ -1677,6 +2237,34 @@
           "stringUnit": {
             "state": "translated",
             "value": "ஒவ்வொரு முறை வளாகத்துக்கு வரும்போதும் உங்கள் iPhone உங்களுக்காக உள்நுழையும்."
+          }
+        }
+      }
+    },
+    "Library": {
+      "localizations": {
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Perpustakaan"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "图书馆"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "図書館"
+          }
+        },
+        "ta": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "நூலகம்"
           }
         }
       }
@@ -1849,6 +2437,34 @@
         }
       }
     },
+    "Name This Place": {
+      "localizations": {
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Namakan Tempat Ini"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "为此地点命名"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "この場所に名前を付ける"
+          }
+        },
+        "ta": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "இந்த இடத்திற்குப் பெயரிடு"
+          }
+        }
+      }
+    },
     "Network": {
       "localizations": {
         "ms": {
@@ -1989,6 +2605,34 @@
         }
       }
     },
+    "No speed tests yet. Run one, then pick where you are.": {
+      "localizations": {
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Belum ada ujian kelajuan. Jalankan satu, kemudian pilih lokasi anda."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "还没有测速记录。测一次，然后选择你所在的位置。"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "速度テストはまだありません。テストしてから、今いる場所を選んでください。"
+          }
+        },
+        "ta": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "இன்னும் வேகச் சோதனைகள் இல்லை. ஒன்றை இயக்கி, நீங்கள் இருக்கும் இடத்தைத் தேர்ந்தெடுக்கவும்."
+          }
+        }
+      }
+    },
     "No test data came through. This network may block or hold back speed tests, so try again later or on another Wi-Fi.": {
       "localizations": {
         "ms": {
@@ -2045,6 +2689,34 @@
         }
       }
     },
+    "Not Reachable": {
+      "localizations": {
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tidak Dapat Dicapai"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "无法连接"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "接続できません"
+          }
+        },
+        "ta": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "அணுக முடியவில்லை"
+          }
+        }
+      }
+    },
     "Not Set": {
       "localizations": {
         "ms": {
@@ -2069,6 +2741,34 @@
           "stringUnit": {
             "state": "translated",
             "value": "அமைக்கப்படவில்லை"
+          }
+        }
+      }
+    },
+    "Nothing Works": {
+      "localizations": {
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tiada Yang Berfungsi"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "全部无法使用"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "何も使えません"
+          }
+        },
+        "ta": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "எதுவும் வேலை செய்யவில்லை"
           }
         }
       }
@@ -2353,6 +3053,62 @@
         }
       }
     },
+    "Orange": {
+      "localizations": {
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Jingga"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "橙色"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "オレンジ"
+          }
+        },
+        "ta": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ஆரஞ்சு"
+          }
+        }
+      }
+    },
+    "Other": {
+      "localizations": {
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lain"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "其他"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "その他"
+          }
+        },
+        "ta": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "மற்றவை"
+          }
+        }
+      }
+    },
     "POST": {
       "localizations": {
         "ms": {
@@ -2489,6 +3245,62 @@
           "stringUnit": {
             "state": "translated",
             "value": "பிங்"
+          }
+        }
+      }
+    },
+    "Pink": {
+      "localizations": {
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Merah Jambu"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "粉色"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ピンク"
+          }
+        },
+        "ta": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "இளஞ்சிவப்பு"
+          }
+        }
+      }
+    },
+    "Purple": {
+      "localizations": {
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ungu"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "紫色"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "パープル"
+          }
+        },
+        "ta": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ஊதா"
           }
         }
       }
@@ -2633,6 +3445,34 @@
         }
       }
     },
+    "Recent Tests": {
+      "localizations": {
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ujian Terkini"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "最近的测试"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "最近のテスト"
+          }
+        },
+        "ta": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "சமீபத்திய சோதனைகள்"
+          }
+        }
+      }
+    },
     "Require %@": {
       "localizations": {
         "ms": {
@@ -2685,6 +3525,34 @@
           "stringUnit": {
             "state": "translated",
             "value": "தொலைபேசியைப் போலவே"
+          }
+        }
+      }
+    },
+    "Save": {
+      "localizations": {
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Simpan"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "保存"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "保存"
+          }
+        },
+        "ta": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "சேமி"
           }
         }
       }
@@ -3361,6 +4229,34 @@
         }
       }
     },
+    "Sign-Ins per Week": {
+      "localizations": {
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Log Masuk Seminggu"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "每周登录次数"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "週ごとのサインイン"
+          }
+        },
+        "ta": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "வாரத்திற்கான உள்நுழைவுகள்"
+          }
+        }
+      }
+    },
     "Sign-Out URL": {
       "localizations": {
         "ms": {
@@ -3441,6 +4337,34 @@
           "stringUnit": {
             "state": "translated",
             "value": "உள்நுழைந்தது"
+          }
+        }
+      }
+    },
+    "Signed In Automatically": {
+      "localizations": {
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Log Masuk Secara Automatik"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "自动登录占比"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "自動でサインイン"
+          }
+        },
+        "ta": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "தானாக உள்நுழைந்தவை"
           }
         }
       }
@@ -3585,6 +4509,34 @@
         }
       }
     },
+    "Speed History": {
+      "localizations": {
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sejarah Kelajuan"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "测速记录"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "速度の履歴"
+          }
+        },
+        "ta": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "வேக வரலாறு"
+          }
+        }
+      }
+    },
     "Speed Test": {
       "localizations": {
         "ms": {
@@ -3637,6 +4589,34 @@
           "stringUnit": {
             "state": "translated",
             "value": "தொடங்கு"
+          }
+        }
+      }
+    },
+    "Stats": {
+      "localizations": {
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Statistik"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "统计"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "統計"
+          }
+        },
+        "ta": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "புள்ளிவிவரங்கள்"
           }
         }
       }
@@ -3777,6 +4757,34 @@
           "stringUnit": {
             "state": "translated",
             "value": "மாணவர் எண்"
+          }
+        }
+      }
+    },
+    "Success Rate": {
+      "localizations": {
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kadar Kejayaan"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "成功率"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "成功率"
+          }
+        },
+        "ta": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "வெற்றி விகிதம்"
           }
         }
       }
@@ -4201,6 +5209,90 @@
         }
       }
     },
+    "Testing the sites students use most.": {
+      "localizations": {
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Menguji laman yang paling kerap digunakan pelajar."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "正在测试学生最常用的网站。"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "学生がよく使うサイトをテストしています。"
+          }
+        },
+        "ta": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "மாணவர்கள் அதிகம் பயன்படுத்தும் தளங்களைச் சோதிக்கிறது."
+          }
+        }
+      }
+    },
+    "The Wi-Fi is fine. If one app is slow, it's that app.": {
+      "localizations": {
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wi-Fi tiada masalah. Jika satu aplikasi perlahan, masalahnya pada aplikasi itu."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wi-Fi 正常。如果某个应用很慢，是那个应用的问题。"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wi-Fi は正常です。1 つのアプリだけ遅いなら、そのアプリの問題です。"
+          }
+        },
+        "ta": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wi-Fi சரியாக உள்ளது. ஒரு செயலி மட்டும் மெதுவாக இருந்தால், அது அந்தச் செயலியின் பிரச்சனை."
+          }
+        }
+      }
+    },
+    "The Wi-Fi isn't letting anything through. Try signing in again.": {
+      "localizations": {
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wi-Fi tidak membenarkan apa-apa melalui. Cuba log masuk semula."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wi-Fi 不允许任何连接。请尝试重新登录。"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wi-Fi が何も通していません。もう一度サインインしてください。"
+          }
+        },
+        "ta": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wi-Fi எதையும் அனுமதிக்கவில்லை. மீண்டும் உள்நுழைய முயற்சிக்கவும்."
+          }
+        }
+      }
+    },
     "The Wi-Fi name you join on campus. Used in the auto-connect guide.": {
       "localizations": {
         "ms": {
@@ -4225,6 +5317,62 @@
           "stringUnit": {
             "state": "translated",
             "value": "வளாகத்தில் நீங்கள் சேரும் Wi-Fi-இன் பெயர். தானியங்கு இணைப்பு வழிகாட்டியில் பயன்படுத்தப்படும்."
+          }
+        }
+      }
+    },
+    "The Wi-Fi works, but some sites are blocked or down.": {
+      "localizations": {
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wi-Fi berfungsi, tetapi sesetengah laman disekat atau tergendala."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wi-Fi 可用，但有些网站被屏蔽或无法访问。"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wi-Fi は使えますが、一部のサイトはブロックまたはダウンしています。"
+          }
+        },
+        "ta": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wi-Fi வேலை செய்கிறது, ஆனால் சில தளங்கள் தடுக்கப்பட்டுள்ளன அல்லது செயலிழந்துள்ளன."
+          }
+        }
+      }
+    },
+    "The app's main colour: buttons, the Ready circle and charts.": {
+      "localizations": {
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Warna utama aplikasi: butang, bulatan Sedia dan carta."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "应用的主色：按钮、就绪圆圈和图表。"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "アプリのメインカラー：ボタン、準備完了の円、グラフ。"
+          }
+        },
+        "ta": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "செயலியின் முதன்மை நிறம்: பொத்தான்கள், தயார் வட்டம் மற்றும் வரைபடங்கள்."
           }
         }
       }
@@ -4509,6 +5657,34 @@
         }
       }
     },
+    "Total Sign-Ins": {
+      "localizations": {
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Jumlah Log Masuk"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "登录总次数"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "サインイン合計"
+          }
+        },
+        "ta": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "மொத்த உள்நுழைவுகள்"
+          }
+        }
+      }
+    },
     "URL or Path": {
       "localizations": {
         "ms": {
@@ -4561,6 +5737,34 @@
           "stringUnit": {
             "state": "translated",
             "value": "மாணவர் எண்ணையும் கடவுச்சொல்லையும் பார்க்கத் திறக்கவும்."
+          }
+        }
+      }
+    },
+    "Unnamed Place": {
+      "localizations": {
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tempat Tanpa Nama"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "未命名地点"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "名前のない場所"
+          }
+        },
+        "ta": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "பெயரிடப்படாத இடம்"
           }
         }
       }
@@ -4757,6 +5961,34 @@
           "stringUnit": {
             "state": "translated",
             "value": "நீங்கள் செயலியைத் திறந்தபோது"
+          }
+        }
+      }
+    },
+    "Where Are You?": {
+      "localizations": {
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Anda Di Mana?"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "你在哪里？"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "今どこにいますか？"
+          }
+        },
+        "ta": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "நீங்கள் எங்கே இருக்கிறீர்கள்?"
           }
         }
       }
@@ -5037,6 +6269,34 @@
           "stringUnit": {
             "state": "translated",
             "value": "தானியங்கு"
+          }
+        }
+      }
+    },
+    "e.g. Block D, level 2": {
+      "localizations": {
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "cth. Blok D, aras 2"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "例如：D 栋 2 楼"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "例：D 棟 2 階"
+          }
+        },
+        "ta": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "எ.கா. D தொகுதி, தளம் 2"
           }
         }
       }

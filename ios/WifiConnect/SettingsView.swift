@@ -13,6 +13,7 @@ struct SettingsView: View {
 
     @AppStorage(SettingsKey.wifiName) private var wifiName = SettingsKey.defaultWifiName
     @AppStorage(Appearance.storageKey) private var appearance: Appearance = .system
+    @AppStorage(AccentChoice.storageKey) private var accent: AccentChoice = .blue
     @AppStorage(SettingsKey.showWelcome) private var showWelcome = true
     @AppStorage(SettingsKey.staySignedIn) private var staySignedIn = true
     @AppStorage(SettingsKey.notifyOnConnect) private var notifyOnConnect = true
@@ -124,8 +125,13 @@ struct SettingsView: View {
                     AppearancePicker(selection: $appearance)
                         .listRowBackground(Color.clear)
                         .listRowInsets(EdgeInsets())
+                    AccentPicker(selection: $accent)
+                        .listRowBackground(Color.clear)
+                        .listRowInsets(EdgeInsets(top: 8, leading: 0, bottom: 0, trailing: 0))
                 } header: {
                     Text("Appearance")
+                } footer: {
+                    Text("The app's main colour: buttons, the Ready circle and charts.")
                 }
 
                 Section {

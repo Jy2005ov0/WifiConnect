@@ -12,6 +12,10 @@ struct ContentView: View {
     @State private var afterHowTo: HowToView.Destination?
     @State private var showHistory = false
     @State private var showShare = false
+    @State private var showServices = false
+    @State private var showStats = false
+    @State private var showDemoSpeedHistory = false
+    @AppStorage(AccentChoice.storageKey) private var accent: AccentChoice = .blue
     @State private var pendingSetup: SharedSetup?
     @State private var speedTest = SpeedTest()
     @State private var showSpeedTest = false
@@ -146,6 +150,19 @@ struct ContentView: View {
                     .presentationCornerRadius(36)
                     .presentationBackground(.regularMaterial)
             }
+            .sheet(isPresented: $showServices) {
+                NavigationStack { ServiceCheckView() }
+                    .presentationCornerRadius(36)
+                    .presentationBackground(.regularMaterial)
+            }
+            .sheet(isPresented: $showDemoSpeedHistory) {
+                NavigationStack { SpeedHistoryView() }
+                    .presentationCornerRadius(36)
+            }
+            .sheet(isPresented: $showStats) {
+                NavigationStack { StatsView() }
+                    .presentationCornerRadius(36)
+            }
             .sheet(isPresented: $showShare) {
                 NavigationStack { ShareSetupView() }
                     .presentationCornerRadius(36)
@@ -201,6 +218,8 @@ struct ContentView: View {
                     showSpeedTest = false
                     showHistory = false
                     showShare = false
+                    showServices = false
+                    showStats = false
                     showHowTo = false
                     afterHowTo = nil
                     pendingSetup = setup
@@ -249,10 +268,10 @@ struct ContentView: View {
 
             Text(hint ?? " ")
                 .font(.subheadline.weight(.semibold))
-                .foregroundStyle(model.state.tint)
+                .foregroundStyle(model.state.tint(accent.color))
                 .padding(.horizontal, 14)
                 .padding(.vertical, 6)
-                .background(model.state.tint.opacity(0.14), in: Capsule())
+                .background(model.state.tint(accent.color).opacity(0.14), in: Capsule())
                 .opacity(hint == nil ? 0 : 1)
                 .contentTransition(.opacity)
                 .animation(.default, value: hint)
@@ -286,7 +305,7 @@ struct ContentView: View {
         .background {
             ZStack {
                 Color(.secondarySystemGroupedBackground)
-                LinearGradient(colors: [model.state.tint.opacity(0.16), .clear], startPoint: .top, endPoint: .bottom)
+                LinearGradient(colors: [model.state.tint(accent.color).opacity(0.16), .clear], startPoint: .top, endPoint: .bottom)
             }
             .animation(.easeInOut(duration: 0.6), value: model.state)
         }
@@ -320,8 +339,14 @@ struct ContentView: View {
             GridRow {
                 Tile(symbol: "speedometer", color: .orange, title: "Speed",
                      value: speedTest.summary ?? String(localized: "Test")) { showSpeedTest = true }
+                Tile(symbol: "checklist", color: .blue, title: "Check Services",
+                     value: String(localized: "Is It Just Me?")) { showServices = true }
+            }
+            GridRow {
                 Tile(symbol: "bolt.fill", color: .green, title: "Auto Sign-In",
                      value: String(localized: "Set Up")) { showAutomationGuide = true }
+                Tile(symbol: "chart.bar.fill", color: .pink, title: "Stats",
+                     value: String(localized: "Charts & Numbers")) { showStats = true }
             }
             GridRow {
                 Tile(symbol: "clock.arrow.circlepath", color: .indigo, title: "History",
@@ -406,6 +431,13 @@ struct ContentView: View {
             showHistory = true
         case "share":
             showShare = true
+        case "services":
+            showServices = true
+        case "stats":
+            showStats = true
+        case "speedHistory":
+            SpeedHistory.seedDemo()
+            showDemoSpeedHistory = true
         case "speed":
             speedTest.showDemoResult()
             showSpeedTest = true
@@ -467,6 +499,7 @@ struct ContentView: View {
 private struct StatusBadge: View {
     let state: ConnectionModel.State
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    @AppStorage(AccentChoice.storageKey) private var accent: AccentChoice = .blue
 
     var body: some View {
         ZStack {
@@ -476,16 +509,16 @@ private struct StatusBadge: View {
             TimelineView(.animation(paused: reduceMotion)) { context in
                 let phase = context.date.timeIntervalSinceReferenceDate.truncatingRemainder(dividingBy: 4) / 4
                 Circle()
-                    .fill(state.tint.opacity(0.10))
+                    .fill(state.tint(accent.color).opacity(0.10))
                     .frame(width: 188, height: 188)
                     // Still with Reduce Motion: a slow loop like this bothers people sensitive to motion.
                     .scaleEffect(reduceMotion ? 1 : 1 - 0.04 * cos(phase * 2 * .pi))
             }
             Circle()
-                .fill(state.tint.opacity(0.14))
+                .fill(state.tint(accent.color).opacity(0.14))
                 .frame(width: 148, height: 148)
             Circle()
-                .fill(state.tint.gradient)
+                .fill(state.tint(accent.color).gradient)
                 .overlay {
                     // A gentle highlight so the disc reads like glass.
                     Circle().fill(
@@ -493,7 +526,7 @@ private struct StatusBadge: View {
                     )
                 }
                 .frame(width: 108, height: 108)
-                .shadow(color: state.tint.opacity(0.45), radius: 18, y: 10)
+                .shadow(color: state.tint(accent.color).opacity(0.45), radius: 18, y: 10)
             Image(systemName: state.symbol)
                 .font(.system(size: 44, weight: .semibold))
                 .foregroundStyle(.white)
@@ -661,9 +694,9 @@ private extension ConnectionModel.State {
         }
     }
 
-    var tint: Color {
+    func tint(_ accent: Color) -> Color {
         switch self {
-        case .idle, .working: return .blue
+        case .idle, .working: return accent
         case .connected: return .green
         case .failed: return .orange
         case .signedOut: return .gray
