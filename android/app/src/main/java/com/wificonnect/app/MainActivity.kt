@@ -32,6 +32,11 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.draw.blur
 import androidx.compose.animation.core.animateDpAsState
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxHeight
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.widthIn
+import androidx.compose.ui.Alignment
+import android.content.pm.ActivityInfo
 import androidx.compose.ui.Modifier
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
@@ -75,6 +80,10 @@ class MainActivity : FragmentActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        // Phones stay upright; tablets turn with the screen.
+        if (resources.configuration.smallestScreenWidthDp < 600) {
+            requestedOrientation = ActivityInfo.SCREEN_ORIENTATION_PORTRAIT
+        }
         incomingSetup.value = SharedSetup.fromUrl(
             // Keep a classmate's setup waiting for confirmation when the screen is recreated (e.g. dark mode).
             if (savedInstanceState == null) intent?.dataString else savedInstanceState.getString(PENDING_SETUP)
@@ -90,6 +99,7 @@ class MainActivity : FragmentActivity() {
         setContent {
             val context = LocalContext.current
             var appearance by remember { mutableStateOf(Appearance.load(context)) }
+            var accent by remember { mutableStateOf(Accent.load(context)) }
             val dark = appearance.isDark(isSystemInDarkTheme())
 
             // Match the status and navigation bar icons to the chosen appearance.
@@ -104,7 +114,7 @@ class MainActivity : FragmentActivity() {
                 it.save(context)
             }
 
-            WifiConnectTheme(dark = dark) {
+            WifiConnectTheme(dark = dark, accent = accent) {
                 val model: ConnectionViewModel = viewModel()
                 val speedTest: SpeedTestViewModel = viewModel()
                 var hasCredentials by remember { mutableStateOf(Credentials.isConfigured(context)) }
@@ -113,6 +123,9 @@ class MainActivity : FragmentActivity() {
                 var showShare by rememberSaveable { mutableStateOf(demo?.showShare ?: false) }
                 var showSpeed by rememberSaveable { mutableStateOf(demo?.showSpeed ?: false) }
                 var showHelp by rememberSaveable { mutableStateOf(demo?.showHelp ?: false) }
+                var showServices by rememberSaveable { mutableStateOf(demo?.screen == "services") }
+                var showStats by rememberSaveable { mutableStateOf(demo?.screen == "stats") }
+                var showSpeedHistory by rememberSaveable { mutableStateOf(demo?.screen == "speedHistory") }
                 // Bumped when settings change outside the main screen, so it shows the new Wi-Fi name.
                 var settingsVersion by remember { mutableStateOf(0) }
                 // The welcome page shows each time the app opens, unless turned off in Settings (and not in
@@ -205,6 +218,9 @@ class MainActivity : FragmentActivity() {
                         .blur(blur)
                         .then(if (showWelcome) Modifier.clearAndSetSemantics {} else Modifier),
                     targetState = when {
+                        showSpeedHistory -> 8
+                        showStats -> 7
+                        showServices -> 6
                         showHelp -> 5
                         showSpeed -> 4
                         // From Settings or straight from the main page's tiles.
@@ -226,6 +242,9 @@ class MainActivity : FragmentActivity() {
                     },
                     label = "screen",
                 ) { screen ->
+                    // On a tablet, pages other than the main one keep a readable width, centred.
+                    Box(Modifier.fillMaxSize(), contentAlignment = Alignment.TopCenter) {
+                    Box(if (screen == 0) Modifier.fillMaxSize() else Modifier.fillMaxHeight().widthIn(max = 720.dp).fillMaxWidth()) {
                     // Ask for a fingerprint first when the app lock is on. `then` runs only once
                     // Settings really opens, so cancelling the prompt leaves you where you were.
                     val openSettings: (then: () -> Unit) -> Unit = { then ->
@@ -241,14 +260,20 @@ class MainActivity : FragmentActivity() {
                             showSettings = true
                         }
                     }
-                    if (screen == 5) {
+                    if (screen == 8) {
+                        SpeedHistoryScreen(onBack = { showSpeedHistory = false })
+                    } else if (screen == 7) {
+                        StatsScreen(onBack = { showStats = false })
+                    } else if (screen == 6) {
+                        ServiceCheckScreen(onBack = { showServices = false }, demo = demo != null)
+                    } else if (screen == 5) {
                         HowToScreen(
                             hasCredentials = hasCredentials,
                             onBack = { showHelp = false },
                             onOpenSettings = { openSettings { showHelp = false } },
                         )
                     } else if (screen == 4) {
-                        SpeedTestScreen(speedTest, onBack = { showSpeed = false })
+                        SpeedTestScreen(speedTest, onBack = { showSpeed = false }, onOpenHistory = { showSpeedHistory = true })
                     } else if (screen == 3) {
                         ShareSetupScreen(
                             onBack = { showShare = false },
@@ -260,6 +285,11 @@ class MainActivity : FragmentActivity() {
                         SettingsScreen(
                             appearance = appearance,
                             onAppearanceChange = changeAppearance,
+                            accent = accent,
+                            onAccentChange = {
+                                accent = it
+                                it.save(context)
+                            },
                             onLanguageChange = { AppLanguage.set(this@MainActivity, it) },
                             onOpenHistory = { showHistory = true },
                             onOpenShare = { showShare = true },
@@ -285,8 +315,12 @@ class MainActivity : FragmentActivity() {
                             onOpenHelp = { showHelp = true },
                             onOpenHistory = { showHistory = true },
                             onOpenShare = { showShare = true },
+                            onOpenServices = { showServices = true },
+                            onOpenStats = { showStats = true },
                         )
                         }
+                    }
+                    }
                     }
                 }
                 if (showWelcome) WelcomeScreen(onFinish = { showWelcome = false })
@@ -313,6 +347,7 @@ private class Demo(
     val showHelp: Boolean,
     val speedResult: Boolean,
     val showWelcome: Boolean,
+    val screen: String?,
 ) {
     companion object {
         fun from(intent: android.content.Intent, context: android.content.Context): Demo? {
@@ -331,6 +366,7 @@ private class Demo(
             val screen = intent.getStringExtra("demoScreen")
             // Sign-ins to fill the history and the main page's numbers in screenshots.
             History.seedDemo(context)
+            if (screen == "speedHistory") SpeedHistory.seedDemo(context)
             if (intent.getBooleanExtra("demoNotify", false)) AutoLogin.notifySignedIn(context)
             return Demo(
                 state,
@@ -341,6 +377,7 @@ private class Demo(
                 showHelp = screen == "howto",
                 speedResult = intent.hasExtra("demoSpeed") || screen == "speed",
                 showWelcome = screen == "welcome",
+                screen = screen,
             )
         }
     }
@@ -351,5 +388,6 @@ private fun depth(screen: Int) = when (screen) {
     0 -> 0 // Main
     5 -> 1 // How to Use, which can lead on to Settings
     1 -> 2 // Settings
-    else -> 3 // History, Share Setup, Speed Test
+    8 -> 4 // Speed History, from the Speed Test
+    else -> 3 // History, Share Setup, Speed Test, Check Services, Stats
 }

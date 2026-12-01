@@ -55,8 +55,8 @@ val Orange = Color(0xFFFF9500)
 
 /** Switching between light and dark fades every colour across, like iOS does. */
 @Composable
-fun WifiConnectTheme(dark: Boolean = isSystemInDarkTheme(), content: @Composable () -> Unit) {
-    val target = if (dark) Dark else Light
+fun WifiConnectTheme(dark: Boolean = isSystemInDarkTheme(), accent: Accent = Accent.BLUE, content: @Composable () -> Unit) {
+    val target = (if (dark) Dark else Light).copy(primary = if (dark) accent.dark else accent.light)
     val scheme = target.copy(
         primary = animated(target.primary),
         onPrimary = animated(target.onPrimary),

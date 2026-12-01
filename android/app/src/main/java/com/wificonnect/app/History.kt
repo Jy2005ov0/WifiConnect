@@ -61,9 +61,9 @@ data class HistoryEntry(
     }
 }
 
-/** The last 50 sign-ins, newest first. */
+/** The last 500 sign-ins, newest first. */
 object History {
-    private const val LIMIT = 50
+    private const val LIMIT = 500
 
     private fun prefs(context: Context) = context.getSharedPreferences("history", Context.MODE_PRIVATE)
 

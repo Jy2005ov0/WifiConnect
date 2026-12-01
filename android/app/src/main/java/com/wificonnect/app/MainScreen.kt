@@ -1,6 +1,8 @@
 package com.wificonnect.app
 
 import android.os.Build
+import androidx.compose.material.icons.rounded.Checklist
+import androidx.compose.material.icons.rounded.BarChart
 import android.content.Context
 import android.net.ConnectivityManager
 import android.text.format.DateUtils
@@ -125,6 +127,8 @@ fun MainScreen(
     onOpenHelp: () -> Unit = {},
     onOpenHistory: () -> Unit = {},
     onOpenShare: () -> Unit = {},
+    onOpenServices: () -> Unit = {},
+    onOpenStats: () -> Unit = {},
 ) {
     val context = LocalContext.current
     val view = LocalView.current
@@ -358,8 +362,18 @@ fun MainScreen(
                     speedSummary ?: stringResource(R.string.speed_test), onOpenSpeedTest, Modifier.weight(1f),
                 )
                 Tile(
+                    Icons.Rounded.Checklist, Blue, stringResource(R.string.svc_title),
+                    stringResource(R.string.tile_services_detail), onOpenServices, Modifier.weight(1f),
+                )
+            }
+            Row(horizontalArrangement = Arrangement.spacedBy(10.dp), modifier = Modifier.fillMaxWidth().height(IntrinsicSize.Min)) {
+                Tile(
                     Icons.Rounded.Bolt, Green, stringResource(R.string.row_auto_sign_in),
                     stringResource(if (settings.autoLogin) R.string.on else R.string.off), onOpenSettings, Modifier.weight(1f),
+                )
+                Tile(
+                    Icons.Rounded.BarChart, Color(0xFFFF2D55), stringResource(R.string.stats_title),
+                    stringResource(R.string.tile_stats_detail), onOpenStats, Modifier.weight(1f),
                 )
             }
             Row(horizontalArrangement = Arrangement.spacedBy(10.dp), modifier = Modifier.fillMaxWidth().height(IntrinsicSize.Min)) {

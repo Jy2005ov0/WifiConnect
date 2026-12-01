@@ -62,6 +62,8 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.compose.ui.unit.em
 import java.util.Locale
+import androidx.compose.material.icons.rounded.History
+import androidx.compose.runtime.key
 import androidx.compose.ui.draw.drawBehind
 import kotlin.math.log10
 import kotlin.math.min
@@ -69,7 +71,7 @@ import kotlin.math.min
 /** The speed test page: a live gauge, then ping, jitter, download and upload results. */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun SpeedTestScreen(test: SpeedTestViewModel, onBack: () -> Unit) {
+fun SpeedTestScreen(test: SpeedTestViewModel, onBack: () -> Unit, onOpenHistory: () -> Unit = {}) {
     val close = {
         test.stop()
         onBack()
@@ -108,6 +110,11 @@ fun SpeedTestScreen(test: SpeedTestViewModel, onBack: () -> Unit) {
                 navigationIcon = {
                     IconButton(onClick = close) {
                         Icon(Icons.AutoMirrored.Rounded.ArrowBack, contentDescription = stringResource(R.string.back))
+                    }
+                },
+                actions = {
+                    IconButton(onClick = onOpenHistory) {
+                        Icon(Icons.Rounded.History, contentDescription = stringResource(R.string.speed_history_title))
                     }
                 },
                 colors = TopAppBarDefaults.centerAlignedTopAppBarColors(containerColor = Color.Transparent),
@@ -152,6 +159,11 @@ fun SpeedTestScreen(test: SpeedTestViewModel, onBack: () -> Unit) {
                         color = Orange, style = MaterialTheme.typography.bodyMedium,
                     )
                 }
+            }
+
+            val recordId = test.lastRecordId
+            if (phase == SpeedTestViewModel.Phase.DONE && recordId != null) {
+                key(recordId) { PlacePicker(recordId) }
             }
 
             Button(

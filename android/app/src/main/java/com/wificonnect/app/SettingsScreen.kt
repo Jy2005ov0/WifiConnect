@@ -1,5 +1,13 @@
 package com.wificonnect.app
 
+import androidx.compose.ui.graphics.luminance
+import androidx.compose.foundation.selection.selectable
+import androidx.compose.foundation.border
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.foundation.background
+import androidx.compose.ui.draw.clip
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.ui.semantics.Role
 import androidx.compose.foundation.selection.toggleable
@@ -84,6 +92,8 @@ import kotlinx.coroutines.launch
 fun SettingsScreen(
     appearance: Appearance,
     onAppearanceChange: (Appearance) -> Unit,
+    accent: Accent,
+    onAccentChange: (Accent) -> Unit,
     onLanguageChange: (AppLanguage) -> Unit,
     onOpenHistory: () -> Unit,
     onOpenShare: () -> Unit,
@@ -243,7 +253,7 @@ fun SettingsScreen(
                 }
             }
 
-            Section(header = stringResource(R.string.appearance), footer = null, card = false) {
+            Section(header = stringResource(R.string.appearance), footer = stringResource(R.string.accent_footer), card = false) {
                 SingleChoiceSegmentedButtonRow(Modifier.fillMaxWidth()) {
                     Appearance.entries.forEachIndexed { index, option ->
                         SegmentedButton(
@@ -254,6 +264,7 @@ fun SettingsScreen(
                         ) { Icon(option.icon, contentDescription = stringResource(option.title), modifier = Modifier.size(20.dp)) }
                     }
                 }
+                AccentRow(accent, onAccentChange)
             }
 
             Section(header = stringResource(R.string.welcome_page), footer = stringResource(R.string.welcome_show_footer)) {
@@ -626,4 +637,33 @@ private fun PlainField(
         ),
         modifier = modifier,
     )
+}
+
+/** A row of colour dots; the chosen one has a ring and a tick. */
+@Composable
+private fun AccentRow(selected: Accent, onChange: (Accent) -> Unit) {
+    val dark = MaterialTheme.colorScheme.background.luminance() < 0.5f
+    Row(Modifier.fillMaxWidth().padding(top = 12.dp)) {
+        Accent.entries.forEach { option ->
+            val color = if (dark) option.dark else option.light
+            val isSelected = option == selected
+            val name = stringResource(option.title)
+            Box(
+                contentAlignment = Alignment.Center,
+                modifier = Modifier
+                    .weight(1f)
+                    .height(48.dp)
+                    .selectable(selected = isSelected, role = Role.RadioButton) { onChange(option) }
+                    .semantics { contentDescription = name },
+            ) {
+                if (isSelected) {
+                    Box(Modifier.size(40.dp).border(2.5.dp, color, CircleShape))
+                }
+                Box(Modifier.size(30.dp).clip(CircleShape).background(color))
+                if (isSelected) {
+                    Icon(Icons.Rounded.Check, contentDescription = null, tint = Color.White, modifier = Modifier.size(16.dp))
+                }
+            }
+        }
+    }
 }

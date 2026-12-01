@@ -50,6 +50,9 @@ class SpeedTestViewModel(application: Application) : AndroidViewModel(applicatio
     /** The last test failed because nothing came through (rather than no connection at all). */
     var noData by mutableStateOf(false)
         private set
+    /** The finished test just saved to the speed history, to name where you were. */
+    var lastRecordId by mutableStateOf<String?>(null)
+        private set
 
     val isRunning: Boolean get() = phase == Phase.PING || phase == Phase.DOWNLOAD || phase == Phase.UPLOAD
 
@@ -66,7 +69,7 @@ class SpeedTestViewModel(application: Application) : AndroidViewModel(applicatio
     fun start() {
         job?.cancel()
         ping = null; jitter = null; download = null; upload = null
-        liveMbps = 0.0; progress = 0f; noData = false
+        liveMbps = 0.0; progress = 0f; noData = false; lastRecordId = null
         job = viewModelScope.launch {
             try {
                 val wifi = PortalLogin.wifiNetwork(getApplication()) ?: throw IOException("Not on Wi-Fi")
@@ -77,6 +80,11 @@ class SpeedTestViewModel(application: Application) : AndroidViewModel(applicatio
                 phase = Phase.UPLOAD
                 upload = measureTransfer(wifi, upload = true)
                 liveMbps = 0.0
+                val record = SpeedRecord(
+                    time = System.currentTimeMillis(), download = download ?: 0.0, upload = upload ?: 0.0, ping = ping ?: 0.0,
+                )
+                SpeedHistory.add(getApplication(), record)
+                lastRecordId = record.id
                 phase = Phase.DONE
             } catch (e: CancellationException) {
                 throw e
@@ -99,6 +107,7 @@ class SpeedTestViewModel(application: Application) : AndroidViewModel(applicatio
     fun showDemoResult() {
         ping = 18.0; jitter = 3.0; download = 92.4; upload = 41.7
         progress = 1f
+        lastRecordId = "demo"
         phase = Phase.DONE
     }
 
