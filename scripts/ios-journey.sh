@@ -7,12 +7,15 @@
 # Needs idb (https://fbidb.io) to tap and type, and applesimutils to answer the
 # notifications question the way a user tapping Allow would.
 # Usage: ios-journey.sh path/to/WifiConnect.app
+# Optional: PORTAL (the mock's address), EXTRA_ARGS (more launch arguments for the app) and
+# BUILDING (a mock campus building, e.g. F) and RECORD=1 (save a video of the whole journey as journey/ios-journey.mp4).
 set -euo pipefail
 
 APP="$1"
 BUNDLE_ID=$(/usr/libexec/PlistBuddy -c "Print CFBundleIdentifier" "$APP/Info.plist")
-PORTAL=http://127.0.0.1:8080
-OUT=journey
+PORTAL=${PORTAL:-http://127.0.0.1:8080}
+read -r -a EXTRA <<< "${EXTRA_ARGS:-}"
+OUT=${OUT:-journey}
 mkdir -p "$OUT"
 HERE=$(cd "$(dirname "$0")" && pwd)
 
@@ -27,6 +30,12 @@ xcrun simctl bootstatus "$UDID" -b > /dev/null
 if ! idb connect "$UDID" > /tmp/idb-connect.log 2>&1; then
   echo "::error::idb couldn't connect to the simulator: $(tail -5 /tmp/idb-connect.log | tr '\n' ' ')"
   exit 1
+fi
+
+if [[ "${RECORD:-}" == 1 ]]; then
+  xcrun simctl io "$UDID" recordVideo --codec h264 --force "$OUT/ios-journey.mp4" > /dev/null 2>&1 &
+  recorder=$!
+  sleep 2
 fi
 
 step=0
@@ -52,6 +61,11 @@ print(" | ".join(str(e.get("AXLabel")) + " (" + str(e.get("type")) + ")" for e i
   finish 1
 }
 finish() {
+  if [[ -n "${recorder:-}" ]]; then
+    sleep 2
+    kill -INT "$recorder" 2>/dev/null || true
+    wait "$recorder" 2>/dev/null || true
+  fi
   echo "===== User journey on iPhone ====="
   printf "%s" "$results"
   echo "::notice title=iPhone user journey::$(printf "%s" "$results" | sed -e ':a' -e 'N' -e '$!ba' -e 's/\n/%0A/g')"
@@ -95,6 +109,8 @@ internet_works() { [[ "$(curl -s -o /dev/null -w '%{http_code}' "$PORTAL/hotspot
 # The mock login page starts in the step before; wait until it answers.
 for _ in $(seq 1 30); do curl -s "$PORTAL/status" > /dev/null && break; sleep 1; done
 curl -s -X POST "$PORTAL/reset" > /dev/null || fail "The mock login page is running"
+# On the mock campus, which building's login page to use (F is like UTAR's).
+[[ -n "${BUILDING:-}" ]] && curl -s -X POST "$PORTAL/move?to=$BUILDING" > /dev/null
 internet_works && fail "The mock campus should start signed out"
 
 # 1. Install, as if from the download.
@@ -104,7 +120,7 @@ xcrun simctl install "$UDID" "$APP" && pass "Install the app" || fail "Install t
 applesimutils --byId "$UDID" --bundle "$BUNDLE_ID" --setPermissions notifications=YES > /dev/null 2>&1 || true
 
 # 2. Open it from the Home Screen.
-xcrun simctl launch "$UDID" "$BUNDLE_ID" -testProbeURL "$PORTAL/hotspot-detect.html" > /dev/null
+xcrun simctl launch "$UDID" "$BUNDLE_ID" -testProbeURL "$PORTAL/hotspot-detect.html" ${EXTRA[@]+"${EXTRA[@]}"} > /dev/null
 wait_for "Swipe up to start" 60 || fail "Welcome page shows when the app opens"
 shot welcome
 pass "Welcome page shows when the app opens"
@@ -225,7 +241,7 @@ tap "Done"
 wait_for "Tap to Disconnect" 20 || fail "Done goes back to the main page"
 sleep 3
 xcrun simctl terminate "$UDID" "$BUNDLE_ID"
-xcrun simctl launch "$UDID" "$BUNDLE_ID" -testProbeURL "$PORTAL/hotspot-detect.html" > /dev/null
+xcrun simctl launch "$UDID" "$BUNDLE_ID" -testProbeURL "$PORTAL/hotspot-detect.html" ${EXTRA[@]+"${EXTRA[@]}"} > /dev/null
 sleep 3
 # Still signed in from step 8, so the app should open straight to the green Connected page.
 wait_for "Tap to Disconnect" 30 || fail "Reopening the app while signed in shows Connected, with the welcome page off"

@@ -13,6 +13,7 @@ on:
       - scripts/*journey*
       - scripts/ui_find.py
       - scripts/mock_portal.py
+      - scripts/mock_campus.py
       - .github/workflows/journey.yml
 
 jobs:
@@ -65,13 +66,34 @@ jobs:
       - name: Use the app like a student
         run: bash scripts/ios-journey.sh ios/build/Debug-iphonesimulator/WifiConnect.app
 
+      # The same journey against a copy of UTAR's own kind of login page (a Sangfor access
+      # controller at /ac_portal/, signing in with a scrambled password in the background), at
+      # its own address like 203.0.144.1, through the connection pinned to the Wi-Fi that the
+      # app uses when iOS keeps it off a Wi-Fi that isn't signed in yet. Recorded as a video.
+      - name: Same journey on a UTAR-style login page, recorded
+        if: always()
+        env:
+          PORTAL: http://127.0.0.1:18000
+          EXTRA_ARGS: -testWiFiHTTP YES
+          RECORD: "1"
+          BUILDING: F
+          OUT: journey-utar
+        run: |
+          sudo ifconfig lo0 alias 127.0.0.8 up
+          CAMPUS_HOSTS="F=127.0.0.8" nohup python3 -u scripts/mock_campus.py 18000 > campus.log 2>&1 &
+          for _ in $(seq 1 60); do curl -s "$PORTAL/status" > /dev/null && break; sleep 1; done
+          bash scripts/ios-journey.sh ios/build/Debug-iphonesimulator/WifiConnect.app
+          echo "Sign-ins the UTAR-style page saw:"; curl -s "$PORTAL/status"; echo
+
       - uses: actions/upload-artifact@v4
         if: always()
         with:
           name: journey-ios
           path: |
             journey/
+            journey-utar/
             portal.log
+            campus.log
 
   android:
     runs-on: ubuntu-latest
