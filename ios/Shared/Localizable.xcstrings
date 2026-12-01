@@ -141,6 +141,34 @@
         }
       }
     },
+    "Add Another Account": {
+      "localizations": {
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tambah Akaun Lain"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "添加另一个账户"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "別のアカウントを追加"
+          }
+        },
+        "ta": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "மற்றொரு கணக்கைச் சேர்"
+          }
+        }
+      }
+    },
     "Add Student ID": {
       "localizations": {
         "ms": {
@@ -249,6 +277,90 @@
           "stringUnit": {
             "state": "translated",
             "value": "தொடங்க உங்கள் மாணவர் எண்ணையும் கடவுச்சொல்லையும் சேர்க்கவும்."
+          }
+        }
+      }
+    },
+    "Alert When Logged Out": {
+      "localizations": {
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Maklumkan Apabila Dilog Keluar"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "被登出时提醒"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ログアウト時に通知"
+          }
+        },
+        "ta": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "வெளியேற்றப்படும்போது எச்சரி"
+          }
+        }
+      }
+    },
+    "Alert When Logged Out tells you when the campus Wi-Fi signs you out and the app couldn't sign you back in. The online timer shows how long you've been connected on the Lock Screen and in the Dynamic Island.": {
+      "localizations": {
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Maklumkan Apabila Dilog Keluar memberitahu anda apabila Wi-Fi kampus melog keluar anda dan aplikasi tidak dapat log masuk semula. Pemasa dalam talian menunjukkan tempoh anda bersambung pada Skrin Kunci dan di Dynamic Island."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "“被登出时提醒”会在校园 Wi-Fi 将你登出且应用无法帮你重新登录时通知你。在线计时器会在锁定屏幕和灵动岛上显示你已连接多久。"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "「ログアウト時に通知」は、キャンパスの Wi-Fi からサインアウトされ、アプリが再サインインできなかったときに知らせます。オンラインタイマーは、接続している時間をロック画面と Dynamic Island に表示します。"
+          }
+        },
+        "ta": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "வளாக Wi-Fi உங்களை வெளியேற்றி, செயலியால் மீண்டும் உள்நுழைய முடியாதபோது \"வெளியேற்றப்படும்போது எச்சரி\" தெரிவிக்கும். நீங்கள் எவ்வளவு நேரம் இணைந்திருக்கிறீர்கள் என்பதை ஆன்லைன் டைமர் பூட்டுத் திரையிலும் Dynamic Island இலும் காட்டும்."
+          }
+        }
+      }
+    },
+    "Alerts": {
+      "localizations": {
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Amaran"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "提醒"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "通知"
+          }
+        },
+        "ta": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "எச்சரிக்கைகள்"
           }
         }
       }
@@ -1457,6 +1569,62 @@
         }
       }
     },
+    "Every 3 Months": {
+      "localizations": {
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Setiap 3 Bulan"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "每 3 个月"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "3 か月ごと"
+          }
+        },
+        "ta": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ஒவ்வொரு 3 மாதமும்"
+          }
+        }
+      }
+    },
+    "Every 6 Months": {
+      "localizations": {
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Setiap 6 Bulan"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "每 6 个月"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "6 か月ごと"
+          }
+        },
+        "ta": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ஒவ்வொரு 6 மாதமும்"
+          }
+        }
+      }
+    },
     "Everything Works": {
       "localizations": {
         "ms": {
@@ -1989,6 +2157,34 @@
         }
       }
     },
+    "If your school asks you to change your password regularly, get a reminder, and a nudge to update it here too.": {
+      "localizations": {
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Jika universiti anda meminta anda menukar kata laluan secara berkala, dapatkan peringatan, serta peringatan untuk mengemas kininya di sini juga."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "如果学校要求你定期更改密码，可以收到提醒，并提示你在这里也更新密码。"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "学校から定期的にパスワードの変更を求められる場合、リマインダーを受け取り、ここでも更新するよう知らせます。"
+          }
+        },
+        "ta": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "உங்கள் பள்ளி கடவுச்சொல்லைத் தொடர்ந்து மாற்றச் சொன்னால், நினைவூட்டலையும், இங்கேயும் புதுப்பிக்கும் குறிப்பையும் பெறுங்கள்."
+          }
+        }
+      }
+    },
     "In the Shortcuts app": {
       "localizations": {
         "ms": {
@@ -2041,6 +2237,34 @@
           "stringUnit": {
             "state": "translated",
             "value": "எனக்கு மட்டுமா?"
+          }
+        }
+      }
+    },
+    "It's been %lld days. After you change it, update it in WiFi Connect too, so signing in keeps working.": {
+      "localizations": {
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sudah %lld hari. Selepas menukarnya, kemas kini juga dalam WiFi Connect supaya log masuk terus berfungsi."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "已经 %lld 天了。更改后，也请在 WiFi Connect 中更新，以便继续正常登录。"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld 日が経ちました。変更したら WiFi Connect でも更新して、サインインが使えるようにしてください。"
+          }
+        },
+        "ta": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld நாட்கள் ஆகிவிட்டன. மாற்றிய பிறகு, உள்நுழைவு தொடர்ந்து வேலை செய்ய WiFi Connect இலும் புதுப்பிக்கவும்."
           }
         }
       }
@@ -2381,6 +2605,34 @@
         }
       }
     },
+    "Logged out of %@": {
+      "localizations": {
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dilog keluar daripada %@"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "已从 %@ 登出"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ からログアウトされました"
+          }
+        },
+        "ta": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ இலிருந்து வெளியேற்றப்பட்டீர்கள்"
+          }
+        }
+      }
+    },
     "Login Page": {
       "localizations": {
         "ms": {
@@ -2517,6 +2769,34 @@
           "stringUnit": {
             "state": "translated",
             "value": "நெட்வொர்க் பெயர்"
+          }
+        }
+      }
+    },
+    "Never": {
+      "localizations": {
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tidak Sekali-kali"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "从不"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "しない"
+          }
+        },
+        "ta": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ஒருபோதும் இல்லை"
           }
         }
       }
@@ -2853,6 +3133,34 @@
           "stringUnit": {
             "state": "translated",
             "value": "இணைப்பு நேரம்"
+          }
+        }
+      }
+    },
+    "Online Timer on Lock Screen": {
+      "localizations": {
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pemasa Dalam Talian pada Skrin Kunci"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "锁定屏幕上的在线计时"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ロック画面のオンラインタイマー"
+          }
+        },
+        "ta": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "பூட்டுத் திரையில் ஆன்லைன் டைமர்"
           }
         }
       }
@@ -3221,6 +3529,34 @@
         }
       }
     },
+    "Password Reminder": {
+      "localizations": {
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Peringatan Kata Laluan"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "密码提醒"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "パスワードのリマインダー"
+          }
+        },
+        "ta": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "கடவுச்சொல் நினைவூட்டல்"
+          }
+        }
+      }
+    },
     "Ping": {
       "localizations": {
         "ms": {
@@ -3473,6 +3809,34 @@
         }
       }
     },
+    "Remind Me to Change It": {
+      "localizations": {
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ingatkan Saya untuk Menukarnya"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "提醒我更改"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "変更をリマインド"
+          }
+        },
+        "ta": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "மாற்ற எனக்கு நினைவூட்டு"
+          }
+        }
+      }
+    },
     "Require %@": {
       "localizations": {
         "ms": {
@@ -3557,30 +3921,30 @@
         }
       }
     },
-    "Saved in your iPhone's Keychain and only sent to your school's login page.": {
+    "Saved in your iPhone's Keychain and only sent to your school's login page. Add another account to switch between them; swipe left on one to remove it.": {
       "localizations": {
         "ms": {
           "stringUnit": {
             "state": "translated",
-            "value": "Disimpan dalam Rantai Kunci iPhone anda dan hanya dihantar ke halaman log masuk universiti anda."
+            "value": "Disimpan dalam Rantai Kunci iPhone anda dan hanya dihantar ke halaman log masuk universiti anda. Tambah akaun lain untuk bertukar antara akaun; leret ke kiri pada akaun untuk membuangnya."
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "保存在 iPhone 的钥匙串中，只会发送到学校的登录页面。"
+            "value": "保存在 iPhone 的钥匙串中，只会发送到学校的登录页面。添加另一个账户即可在账户间切换；在账户上向左轻扫可将其移除。"
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "iPhone のキーチェーンに保存され、学校のログインページにのみ送信されます。"
+            "value": "iPhone のキーチェーンに保存され、学校のログインページにだけ送信されます。別のアカウントを追加すると切り替えられます。左にスワイプすると削除できます。"
           }
         },
         "ta": {
           "stringUnit": {
             "state": "translated",
-            "value": "உங்கள் iPhone Keychain-இல் சேமிக்கப்பட்டு, உங்கள் பள்ளியின் உள்நுழைவுப் பக்கத்துக்கு மட்டுமே அனுப்பப்படும்."
+            "value": "உங்கள் iPhone இன் Keychain இல் சேமிக்கப்பட்டு, உங்கள் பள்ளியின் உள்நுழைவுப் பக்கத்திற்கு மட்டுமே அனுப்பப்படும். கணக்குகளுக்கு இடையே மாற மற்றொரு கணக்கைச் சேர்க்கவும்; நீக்க ஒரு கணக்கில் இடப்புறம் ஸ்வைப் செய்யவும்."
           }
         }
       }
@@ -4817,6 +5181,62 @@
         }
       }
     },
+    "Switch": {
+      "localizations": {
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tukar"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "切换"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "切り替え"
+          }
+        },
+        "ta": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "மாற்று"
+          }
+        }
+      }
+    },
+    "Switch Account": {
+      "localizations": {
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tukar Akaun"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "切换账户"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "アカウントを切り替え"
+          }
+        },
+        "ta": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "கணக்கை மாற்று"
+          }
+        }
+      }
+    },
     "System": {
       "localizations": {
         "ms": {
@@ -5377,6 +5797,34 @@
         }
       }
     },
+    "The campus Wi-Fi signed you out. Tap to sign in again.": {
+      "localizations": {
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wi-Fi kampus telah melog keluar anda. Ketik untuk log masuk semula."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "校园 Wi-Fi 已将你登出。点按以重新登录。"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "キャンパスの Wi-Fi からサインアウトされました。タップして再サインインします。"
+          }
+        },
+        "ta": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "வளாக Wi-Fi உங்களை வெளியேற்றியது. மீண்டும் உள்நுழைய தட்டவும்."
+          }
+        }
+      }
+    },
     "The custom login URL in Settings isn't valid.": {
       "localizations": {
         "ms": {
@@ -5597,6 +6045,34 @@
           "stringUnit": {
             "state": "translated",
             "value": "சேமித்த நேரம்"
+          }
+        }
+      }
+    },
+    "Time to change your password?": {
+      "localizations": {
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Masa untuk menukar kata laluan?"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "该更改密码了吗？"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "パスワードを変更する時期ですか？"
+          }
+        },
+        "ta": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "கடவுச்சொல்லை மாற்ற வேண்டிய நேரமா?"
           }
         }
       }

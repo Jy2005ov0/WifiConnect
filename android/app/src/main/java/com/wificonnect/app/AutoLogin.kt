@@ -42,7 +42,7 @@ object AutoLogin {
                 .build()
             cm.registerNetworkCallback(request, intent)
         }
-        KeepAliveWorker.sync(context, settings.staySignedIn)
+        KeepAliveWorker.sync(context, settings.staySignedIn || settings.alertLoggedOut)
     }
 
     private fun callbackIntent(context: Context): PendingIntent =
@@ -62,7 +62,10 @@ object AutoLogin {
         val before = SignInStatus.load(context)
         try {
             val outcome = PortalLogin.logIn(context, wifi, trigger)
-            if (outcome == LoginOutcome.LOGGED_IN) notifySignedIn(context)
+            if (outcome == LoginOutcome.LOGGED_IN) {
+                notifySignedIn(context)
+                OnlineTimer.show(context)
+            }
         } catch (e: LoginError.OtherNetwork) {
             // Not the school Wi-Fi: nothing to do, and nothing to tell you.
         } catch (e: LoginError.NotSchoolPortal) {
@@ -87,6 +90,48 @@ object AutoLogin {
             context.getString(R.string.notify_connected_title, network),
             context.getString(R.string.notify_connected_body),
         )
+    }
+
+    /**
+     * "Logged out of utarwifi": the campus Wi-Fi signed you out and the app didn't sign you back in.
+     * At most once an hour. Tapping it opens the app and signs in.
+     */
+    fun notifyLoggedOut(context: Context) {
+        val prefs = context.getSharedPreferences("alerts", Context.MODE_PRIVATE)
+        val now = System.currentTimeMillis()
+        if (now - prefs.getLong("loggedOutAt", 0) < 60 * 60 * 1000L) return
+        prefs.edit().putLong("loggedOutAt", now).apply()
+        val network = PortalSettings.load(context).wifiName.ifEmpty { PortalSettings.DEFAULT_WIFI_NAME }
+        val connect = Intent(context, MainActivity::class.java)
+            .putExtra(MainActivity.CONNECT_NOW, true)
+            .addFlags(Intent.FLAG_ACTIVITY_SINGLE_TOP)
+        notifyAlways(
+            context,
+            context.getString(R.string.logged_out_title, network),
+            context.getString(R.string.logged_out_body),
+            open = PendingIntent.getActivity(context, 4, connect, PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT),
+        )
+    }
+
+    /** Posts a notification whatever the Notify When Connected setting says (it has its own setting). */
+    fun notifyAlways(context: Context, title: String, message: String, id: Int = NOTIFICATION_ID, open: PendingIntent? = null) {
+        if (Build.VERSION.SDK_INT >= 33 &&
+            ContextCompat.checkSelfPermission(context, Manifest.permission.POST_NOTIFICATIONS) !=
+            PackageManager.PERMISSION_GRANTED
+        ) return
+        val manager = context.getSystemService(NotificationManager::class.java)
+        manager.createNotificationChannel(
+            NotificationChannel(CHANNEL_ID, context.getString(R.string.notify_channel), NotificationManager.IMPORTANCE_DEFAULT)
+        )
+        val notification = NotificationCompat.Builder(context, CHANNEL_ID)
+            .setSmallIcon(R.drawable.ic_status_wifi)
+            .setContentTitle(title)
+            .setContentText(message)
+            .setStyle(NotificationCompat.BigTextStyle().bigText(message))
+            .setContentIntent(open ?: PendingIntent.getActivity(context, 0, Intent(context, MainActivity::class.java), PendingIntent.FLAG_IMMUTABLE))
+            .setAutoCancel(true)
+            .build()
+        manager.notify(id, notification)
     }
 
     private fun notify(context: Context, title: String, message: String) {

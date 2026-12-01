@@ -15,6 +15,9 @@
 			</array>
 		</dict>
 	</array>
+	<!-- The online timer on the Lock Screen and in the Dynamic Island. -->
+	<key>NSSupportsLiveActivities</key>
+	<true/>
 	<key>NSFaceIDUsageDescription</key>
 	<string>Use Face ID to protect your saved student ID and password.</string>
 	<!-- Stay signed in: background checks. -->

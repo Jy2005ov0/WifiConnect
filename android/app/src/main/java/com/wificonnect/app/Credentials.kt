@@ -24,6 +24,10 @@ object Credentials {
     fun setStudentId(context: Context, value: String) = write(context, "studentId", value)
     fun setPassword(context: Context, value: String) = write(context, "password", value)
 
+    /** Other saved accounts, as JSON (see [Accounts]). */
+    fun savedAccounts(context: Context): String = read(context, "savedAccounts")
+    fun setSavedAccounts(context: Context, value: String) = write(context, "savedAccounts", value)
+
     private fun prefs(context: Context) = context.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
 
     private fun read(context: Context, name: String): String {
@@ -60,4 +64,48 @@ object Credentials {
         )
         return generator.generateKey()
     }
+}
+
+/** Another student ID and password you can switch to. */
+data class SavedAccount(val studentId: String, val password: String)
+
+/** More than one account: the one in use is [Credentials]; the others wait here. */
+object Accounts {
+    fun others(context: Context): List<SavedAccount> = runCatching {
+        val array = org.json.JSONArray(Credentials.savedAccounts(context).ifEmpty { "[]" })
+        List(array.length()) {
+            val item = array.getJSONObject(it)
+            SavedAccount(item.getString("studentId"), item.getString("password"))
+        }
+    }.getOrDefault(emptyList())
+
+    private fun save(context: Context, accounts: List<SavedAccount>) {
+        val array = org.json.JSONArray()
+        accounts.forEach { array.put(org.json.JSONObject().put("studentId", it.studentId).put("password", it.password)) }
+        Credentials.setSavedAccounts(context, if (accounts.isEmpty()) "" else array.toString())
+    }
+
+    /** Puts the account in use aside, so a new one can be typed in. */
+    fun keepCurrentAndStartNew(context: Context) {
+        if (!Credentials.isConfigured(context)) return
+        val current = SavedAccount(Credentials.studentId(context), Credentials.password(context))
+        save(context, listOf(current) + others(context).filter { it.studentId != current.studentId })
+        Credentials.setStudentId(context, "")
+        Credentials.setPassword(context, "")
+    }
+
+    /** Uses [account] from now on; the one in use goes into the saved list. */
+    fun switchTo(context: Context, account: SavedAccount) {
+        val list = others(context).filter { it.studentId != account.studentId }.toMutableList()
+        val currentId = Credentials.studentId(context)
+        if (Credentials.isConfigured(context) && currentId != account.studentId) {
+            list.add(0, SavedAccount(currentId, Credentials.password(context)))
+        }
+        save(context, list)
+        Credentials.setStudentId(context, account.studentId)
+        Credentials.setPassword(context, account.password)
+    }
+
+    fun remove(context: Context, account: SavedAccount) =
+        save(context, others(context).filter { it.studentId != account.studentId })
 }

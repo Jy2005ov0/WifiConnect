@@ -15,6 +15,7 @@ struct ContentView: View {
     @State private var showServices = false
     @State private var showStats = false
     @State private var showDemoSpeedHistory = false
+    @State private var otherAccounts = Accounts.others
     @AppStorage(AccentChoice.storageKey) private var accent: AccentChoice = .blue
     @State private var pendingSetup: SharedSetup?
     @State private var speedTest = SpeedTest()
@@ -116,6 +117,7 @@ struct ContentView: View {
             .sheet(isPresented: $showSettings, onDismiss: {
                 hasCredentials = Credentials.isConfigured
                 studentID = Credentials.studentID
+                otherAccounts = Accounts.others
                 if hasCredentials { askForNotifications() }
             }) {
                 SettingsView()
@@ -253,8 +255,28 @@ struct ContentView: View {
         VStack(spacing: 0) {
             HStack(spacing: 8) {
                 InfoChip(symbol: "wifi", text: wifiName.isEmpty ? String(localized: "Not Set") : wifiName, label: "Network")
-                InfoChip(symbol: "person.text.rectangle", text: studentID.isEmpty ? String(localized: "Not Set") : studentID,
-                         label: "Student ID")
+                let idChip = InfoChip(symbol: "person.text.rectangle",
+                                      text: studentID.isEmpty ? String(localized: "Not Set") : studentID,
+                                      label: "Student ID", showsMenu: !otherAccounts.isEmpty)
+                if otherAccounts.isEmpty {
+                    idChip
+                } else {
+                    // Another saved account is one tap away.
+                    Menu {
+                        Section("Switch Account") {
+                            ForEach(otherAccounts) { account in
+                                Button {
+                                    switchAccount(to: account)
+                                } label: {
+                                    Label(account.studentID, systemImage: "person.crop.circle")
+                                }
+                            }
+                        }
+                    } label: {
+                        idChip
+                    }
+                    .accessibilityHint(Text("Switch Account"))
+                }
             }
             .padding(.bottom, 4)
 
@@ -361,6 +383,13 @@ struct ContentView: View {
     private static func minutes(_ total: Int) -> String {
         let hours = total / 60, minutes = total % 60
         return hours == 0 ? String(localized: "\(minutes) min") : String(localized: "\(hours) h \(minutes) min")
+    }
+
+    private func switchAccount(to account: SavedAccount) {
+        Accounts.switchTo(account)
+        studentID = Credentials.studentID
+        hasCredentials = Credentials.isConfigured
+        otherAccounts = Accounts.others
     }
 
     private func connectRequestedElsewhere() {
@@ -553,6 +582,7 @@ private struct InfoChip: View {
     let symbol: String
     let text: String
     let label: LocalizedStringKey
+    var showsMenu = false
 
     var body: some View {
         HStack(spacing: 5) {
@@ -563,6 +593,10 @@ private struct InfoChip: View {
                 .font(.footnote.weight(.medium))
                 .lineLimit(1)
                 .truncationMode(.middle)
+            if showsMenu {
+                Image(systemName: "chevron.down")
+                    .font(.caption2.weight(.bold))
+            }
         }
         .foregroundStyle(.secondary)
         .padding(.horizontal, 10)

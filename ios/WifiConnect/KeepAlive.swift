@@ -10,9 +10,14 @@ enum KeepAlive {
         UserDefaults.standard.object(forKey: SettingsKey.staySignedIn) as? Bool ?? true
     }
 
+    /// Tell you when you've been logged out (instead of, or when, signing back in doesn't work).
+    static var alertsEnabled: Bool {
+        UserDefaults.standard.object(forKey: SettingsKey.alertWhenLoggedOut) as? Bool ?? true
+    }
+
     static func schedule() {
         BGTaskScheduler.shared.cancel(taskRequestWithIdentifier: identifier)
-        guard isEnabled, Credentials.isConfigured else { return }
+        guard isEnabled || alertsEnabled, Credentials.isConfigured else { return }
         let request = BGAppRefreshTaskRequest(identifier: identifier)
         request.earliestBeginDate = Date(timeIntervalSinceNow: 15 * 60)
         try? BGTaskScheduler.shared.submit(request)
@@ -20,12 +25,19 @@ enum KeepAlive {
 
     static func run() async {
         schedule()
-        guard isEnabled, Credentials.isConfigured else { return }
+        guard isEnabled || alertsEnabled, Credentials.isConfigured else { return }
         // You signed out on purpose: wait until you sign in again.
         guard !UserDefaults.standard.bool(forKey: SettingsKey.signedOutByUser) else { return }
-        guard await WifiStatus.check() == .loginNeeded else { return }
-        if (try? await SignIn.run(.background)) == .loggedIn {
+        let status = await WifiStatus.check()
+        if status == .offline {
+            await MainActor.run { LiveOnline.end() }
+        }
+        guard status == .loginNeeded else { return }
+        if isEnabled, (try? await SignIn.run(.background)) == .loggedIn {
             await Notifier.signedIn()
+        } else if alertsEnabled {
+            await MainActor.run { LiveOnline.end() }
+            await Notifier.loggedOut()
         }
     }
 }

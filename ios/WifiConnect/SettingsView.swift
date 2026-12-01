@@ -10,6 +10,12 @@ struct SettingsView: View {
     @State private var detectMessage: String?
     @State private var language = AppLanguage.current
     @State private var showLanguageNotice = false
+    @State private var otherAccounts = Accounts.others
+    /// The password when Settings opened, to notice a change for the password reminder.
+    @State private var originalPassword = Credentials.password
+    @AppStorage(SettingsKey.alertWhenLoggedOut) private var alertWhenLoggedOut = true
+    @AppStorage(SettingsKey.liveTimer) private var liveTimer = true
+    @AppStorage(SettingsKey.passwordReminderDays) private var reminderDays = 0
 
     @AppStorage(SettingsKey.wifiName) private var wifiName = SettingsKey.defaultWifiName
     @AppStorage(Appearance.storageKey) private var appearance: Appearance = .system
@@ -59,10 +65,51 @@ struct SettingsView: View {
                         .buttonStyle(.plain)
                         .accessibilityLabel(showPassword ? String(localized: "Hide password") : String(localized: "Show password"))
                     }
+
+                    ForEach(otherAccounts) { account in
+                        Button {
+                            switchAccount(to: account)
+                        } label: {
+                            HStack {
+                                Label(account.studentID, systemImage: "person.crop.circle")
+                                    .foregroundStyle(.primary)
+                                Spacer()
+                                Text("Switch")
+                                    .foregroundStyle(.tint)
+                            }
+                        }
+                    }
+                    .onDelete { offsets in
+                        for index in offsets { Accounts.remove(otherAccounts[index]) }
+                        otherAccounts = Accounts.others
+                    }
+
+                    Button {
+                        addAnotherAccount()
+                    } label: {
+                        Label("Add Another Account", systemImage: "person.badge.plus")
+                    }
+                    .disabled(studentID.isEmpty || password.isEmpty)
                 } header: {
                     Text("Account")
                 } footer: {
-                    Text("Saved in your iPhone's Keychain and only sent to your school's login page.")
+                    Text("Saved in your iPhone's Keychain and only sent to your school's login page. Add another account to switch between them; swipe left on one to remove it.")
+                }
+
+                Section {
+                    Picker("Remind Me to Change It", selection: $reminderDays) {
+                        Text("Never").tag(0)
+                        Text("Every 3 Months").tag(90)
+                        Text("Every 6 Months").tag(180)
+                    }
+                    .onChange(of: reminderDays) {
+                        Task { await Notifier.requestPermission() }
+                        PasswordReminder.schedule()
+                    }
+                } header: {
+                    Text("Password Reminder")
+                } footer: {
+                    Text("If your school asks you to change your password regularly, get a reminder, and a nudge to update it here too.")
                 }
 
                 Section {
@@ -84,6 +131,17 @@ struct SettingsView: View {
                     Text("Automatic Sign-In")
                 } footer: {
                     Text("Stay Signed In checks in the background and signs you back in if the campus Wi-Fi logs you out. iOS decides exactly when it runs. Notifications appear when the app signs you in on its own.")
+                }
+
+                Section {
+                    Toggle("Alert When Logged Out", isOn: $alertWhenLoggedOut)
+                        .onChange(of: alertWhenLoggedOut) { KeepAlive.schedule() }
+                    Toggle("Online Timer on Lock Screen", isOn: $liveTimer)
+                        .onChange(of: liveTimer) { if !liveTimer { LiveOnline.end() } }
+                } header: {
+                    Text("Alerts")
+                } footer: {
+                    Text("Alert When Logged Out tells you when the campus Wi-Fi signs you out and the app couldn't sign you back in. The online timer shows how long you've been connected on the Lock Screen and in the Dynamic Island.")
                 }
 
                 Section {
@@ -225,6 +283,29 @@ struct SettingsView: View {
     private func saveAccount() {
         Credentials.studentID = studentID.trimmingCharacters(in: .whitespacesAndNewlines)
         Credentials.password = password
+        if !password.isEmpty, password != originalPassword {
+            originalPassword = password
+            PasswordReminder.passwordChanged()
+        }
+    }
+
+    private func switchAccount(to account: SavedAccount) {
+        saveAccount()
+        Accounts.switchTo(account)
+        studentID = Credentials.studentID
+        password = Credentials.password
+        originalPassword = password
+        otherAccounts = Accounts.others
+    }
+
+    /// Keeps the account in use in the list and empties the boxes for the next one.
+    private func addAnotherAccount() {
+        saveAccount()
+        Accounts.keepCurrentAndStartNew()
+        studentID = ""
+        password = ""
+        originalPassword = ""
+        otherAccounts = Accounts.others
     }
 
     private func saveAndClose() {

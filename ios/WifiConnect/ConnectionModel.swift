@@ -12,7 +12,9 @@ final class ConnectionModel {
         case signedOut
     }
 
-    var state: State = .idle
+    var state: State = .idle {
+        didSet { updateLiveTimer(from: oldValue) }
+    }
     /// Whether the app itself signed you in (not just "you're already online").
     private(set) var signedInByApp = false
     /// Whether the last failure was signing out, so the screen says "Couldn't Sign Out".
@@ -75,6 +77,26 @@ final class ConnectionModel {
         UserDefaults.standard.set("\(run): \(String(describing: state))", forKey: "testResult")
         UserDefaults.standard.synchronize()
         #endif
+    }
+
+    /// The online timer on the Lock Screen follows the screen: there while connected, gone after.
+    private func updateLiveTimer(from old: State) {
+        switch state {
+        case .connected:
+            if case .connected = old { return }
+            LiveOnline.start(since: Self.signedInSince())
+        case .idle, .signedOut:
+            LiveOnline.end()
+        default:
+            break
+        }
+    }
+
+    /// When this stretch online began: the last sign-in within 12 hours, or now.
+    static func signedInSince(now: Date = .now) -> Date {
+        let last = History.load().first { $0.result == .signedIn }
+        guard let last, now.timeIntervalSince(last.date) < 12 * 60 * 60 else { return now }
+        return last.date
     }
 
     /// Brings the screen up to date when the app opens or comes back: shows Connected when the

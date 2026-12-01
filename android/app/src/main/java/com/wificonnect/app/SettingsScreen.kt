@@ -1,5 +1,9 @@
 package com.wificonnect.app
 
+import androidx.compose.material.icons.rounded.AccountCircle
+import androidx.compose.material.icons.rounded.Close
+import androidx.compose.material.icons.rounded.PersonAdd
+import androidx.compose.foundation.layout.width
 import androidx.compose.ui.graphics.luminance
 import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.border
@@ -108,6 +112,9 @@ fun SettingsScreen(
     var settings by remember { mutableStateOf(PortalSettings.load(context)) }
     var detecting by remember { mutableStateOf(false) }
     var detectMessage by remember { mutableStateOf<String?>(null) }
+    var others by remember { mutableStateOf(Accounts.others(context)) }
+    /** The password when Settings opened, to notice a change for the password reminder. */
+    var originalPassword by remember { mutableStateOf(password) }
 
     fun save() {
         Credentials.setStudentId(context, studentId.trim())
@@ -115,6 +122,13 @@ fun SettingsScreen(
         settings.save(context)
         AutoLogin.sync(context)
         SignInStatus.refreshSurfaces(context)
+        if (!settings.onlineTimer) OnlineTimer.hide(context)
+        if (password.isNotEmpty() && password != originalPassword) {
+            originalPassword = password
+            PasswordReminder.passwordChanged(context)
+        } else {
+            PasswordReminder.schedule(context)
+        }
     }
 
     fun saveAndClose() {
@@ -173,6 +187,71 @@ fun SettingsScreen(
                         }
                     },
                 )
+                others.forEach { account ->
+                    Divider()
+                    Row(
+                        verticalAlignment = Alignment.CenterVertically,
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .clickable {
+                                save()
+                                Accounts.switchTo(context, account)
+                                studentId = Credentials.studentId(context)
+                                password = Credentials.password(context)
+                                originalPassword = password
+                                others = Accounts.others(context)
+                            }
+                            .padding(start = 16.dp, end = 4.dp, top = 4.dp, bottom = 4.dp),
+                    ) {
+                        Icon(Icons.Rounded.AccountCircle, contentDescription = null, tint = MaterialTheme.colorScheme.onSurfaceVariant)
+                        Spacer(Modifier.width(12.dp))
+                        Text(account.studentId, modifier = Modifier.weight(1f))
+                        Text(stringResource(R.string.account_switch), color = MaterialTheme.colorScheme.primary)
+                        IconButton(onClick = {
+                            Accounts.remove(context, account)
+                            others = Accounts.others(context)
+                        }) {
+                            Icon(Icons.Rounded.Close, contentDescription = stringResource(R.string.account_remove), tint = MaterialTheme.colorScheme.onSurfaceVariant)
+                        }
+                    }
+                }
+                Divider()
+                TextButton(
+                    onClick = {
+                        save()
+                        Accounts.keepCurrentAndStartNew(context)
+                        studentId = ""
+                        password = ""
+                        originalPassword = ""
+                        others = Accounts.others(context)
+                    },
+                    enabled = studentId.isNotBlank() && password.isNotEmpty(),
+                    modifier = Modifier.padding(horizontal = 4.dp),
+                ) {
+                    Icon(Icons.Rounded.PersonAdd, contentDescription = null, modifier = Modifier.size(18.dp))
+                    Spacer(Modifier.width(8.dp))
+                    Text(stringResource(R.string.account_add))
+                }
+            }
+            Text(
+                stringResource(R.string.accounts_footer),
+                style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                modifier = Modifier.padding(start = 16.dp, end = 16.dp, top = 2.dp),
+            )
+
+            Section(header = stringResource(R.string.reminder_title_section), footer = stringResource(R.string.reminder_footer), card = false) {
+                val options = listOf(0 to R.string.reminder_never, 90 to R.string.reminder_90, 180 to R.string.reminder_180)
+                SingleChoiceSegmentedButtonRow(Modifier.fillMaxWidth()) {
+                    options.forEachIndexed { index, (days, label) ->
+                        SegmentedButton(
+                            selected = settings.passwordReminderDays == days,
+                            onClick = { settings = settings.copy(passwordReminderDays = days) },
+                            shape = SegmentedButtonDefaults.itemShape(index, options.size),
+                            icon = {},
+                        ) { Text(stringResource(label), maxLines = 1) }
+                    }
+                }
             }
 
             Section(
@@ -198,6 +277,16 @@ fun SettingsScreen(
                 }
                 Divider()
                 WifiCheckRow(settings.wifiName)
+            }
+
+            Section(header = stringResource(R.string.alerts_title), footer = stringResource(R.string.alerts_footer)) {
+                SwitchRow(stringResource(R.string.alert_logged_out), settings.alertLoggedOut) {
+                    settings = settings.copy(alertLoggedOut = it)
+                }
+                Divider()
+                SwitchRow(stringResource(R.string.online_timer_notification), settings.onlineTimer) {
+                    settings = settings.copy(onlineTimer = it)
+                }
             }
 
             val activity = context as? FragmentActivity

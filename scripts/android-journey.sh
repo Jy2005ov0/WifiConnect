@@ -180,7 +180,7 @@ pass "Signing in again works, and so does the internet"
 # 9. Turn off the welcome page in Settings, then open the app again.
 tap "Settings"
 wait_for "Done" 20 || fail "The gear opens Settings"
-for _ in 1 2 3 4 5 6; do
+for _ in 1 2 3 4 5 6 7 8 9 10 11 12; do
   point=$(find_on_screen "Show When Opening the App") && [[ ${point#* } -lt $((HEIGHT * 80 / 100)) ]] && break
   adb shell input swipe $((WIDTH / 2)) $((HEIGHT * 75 / 100)) $((WIDTH / 2)) $((HEIGHT * 35 / 100)) 300
   sleep 1

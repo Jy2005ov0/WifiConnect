@@ -16,11 +16,23 @@ class KeepAliveWorker(context: Context, params: WorkerParameters) : CoroutineWor
     override suspend fun doWork(): Result {
         val context = applicationContext
         if (!Credentials.isConfigured(context)) return Result.success()
-        val wifi = PortalLogin.wifiNetwork(context) ?: return Result.success()
+        val wifi = PortalLogin.wifiNetwork(context)
+        if (wifi == null) {
+            // Off the Wi-Fi: the online timer is out of date.
+            OnlineTimer.hide(context)
+            return Result.success()
+        }
         // You signed out on purpose: wait until you sign in again or rejoin the Wi-Fi.
         if (SignInStatus.signedOutOn(context, wifi)) return Result.success()
         if (PortalLogin(wifi).needsSignIn()) {
-            AutoLogin.run(context, wifi, SignInTrigger.BACKGROUND)
+            val settings = PortalSettings.load(context)
+            OnlineTimer.hide(context)
+            if (settings.staySignedIn) {
+                // Tells you itself if signing back in doesn't work.
+                AutoLogin.run(context, wifi, SignInTrigger.BACKGROUND)
+            } else if (settings.alertLoggedOut) {
+                AutoLogin.notifyLoggedOut(context)
+            }
         }
         return Result.success()
     }

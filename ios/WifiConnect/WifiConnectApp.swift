@@ -1,4 +1,5 @@
 import SwiftUI
+import UserNotifications
 
 @main
 struct WifiConnectApp: App {
@@ -8,6 +9,7 @@ struct WifiConnectApp: App {
 
     init() {
         NavigationBarStyle.applyAndFollowTextSize()
+        UNUserNotificationCenter.current().delegate = NotificationHandler.shared
     }
 
     var body: some Scene {

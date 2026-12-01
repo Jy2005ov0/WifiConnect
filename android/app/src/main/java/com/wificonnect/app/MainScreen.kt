@@ -1,6 +1,7 @@
 package com.wificonnect.app
 
 import android.os.Build
+import androidx.compose.material.icons.rounded.ExpandMore
 import androidx.compose.material.icons.rounded.Checklist
 import androidx.compose.material.icons.rounded.BarChart
 import android.content.Context
@@ -129,6 +130,7 @@ fun MainScreen(
     onOpenShare: () -> Unit = {},
     onOpenServices: () -> Unit = {},
     onOpenStats: () -> Unit = {},
+    onSwitchAccount: (SavedAccount) -> Unit = {},
 ) {
     val context = LocalContext.current
     val view = LocalView.current
@@ -281,10 +283,41 @@ fun MainScreen(
                             Icons.Rounded.Wifi, settings.wifiName.ifEmpty { stringResource(R.string.not_set) },
                             stringResource(R.string.row_network), Modifier.weight(1f, fill = false),
                         )
-                        InfoChip(
-                            Icons.Rounded.Badge, Credentials.studentId(context).ifEmpty { stringResource(R.string.not_set) },
-                            stringResource(R.string.row_student_id), Modifier.weight(1f, fill = false),
-                        )
+                        // With another account saved, the student ID switches between them.
+                        val others = remember(state) { Accounts.others(context) }
+                        var accountMenu by remember { mutableStateOf(false) }
+                        Box(Modifier.weight(1f, fill = false)) {
+                            InfoChip(
+                                Icons.Rounded.Badge, Credentials.studentId(context).ifEmpty { stringResource(R.string.not_set) },
+                                stringResource(R.string.row_student_id),
+                                if (others.isEmpty()) Modifier
+                                else Modifier.clickable(onClickLabel = stringResource(R.string.account_switch_title)) { accountMenu = true },
+                                showsMenu = others.isNotEmpty(),
+                            )
+                            DropdownMenu(
+                                expanded = accountMenu,
+                                onDismissRequest = { accountMenu = false },
+                                shape = RoundedCornerShape(20.dp),
+                                containerColor = MaterialTheme.colorScheme.surfaceContainerHighest,
+                            ) {
+                                Text(
+                                    stringResource(R.string.account_switch_title),
+                                    style = MaterialTheme.typography.labelMedium,
+                                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                    modifier = Modifier.padding(horizontal = 16.dp, vertical = 6.dp),
+                                )
+                                others.forEach { account ->
+                                    DropdownMenuItem(
+                                        text = { Text(account.studentId) },
+                                        leadingIcon = { Icon(Icons.Rounded.Badge, contentDescription = null) },
+                                        onClick = {
+                                            accountMenu = false
+                                            onSwitchAccount(account)
+                                        },
+                                    )
+                                }
+                            }
+                        }
                     }
                     Spacer(Modifier.height(8.dp))
                     StatusBadge(
@@ -418,11 +451,12 @@ private fun wifiIpAddress(context: Context): String? {
 
 /** A small rounded label with an icon, e.g. the Wi-Fi name. */
 @Composable
-private fun InfoChip(icon: ImageVector, text: String, label: String, modifier: Modifier = Modifier) {
+private fun InfoChip(icon: ImageVector, text: String, label: String, modifier: Modifier = Modifier, showsMenu: Boolean = false) {
     Row(
         verticalAlignment = Alignment.CenterVertically,
-        modifier = modifier
+        modifier = Modifier
             .clip(RoundedCornerShape(50))
+            .then(modifier)
             .background(MaterialTheme.colorScheme.onSurface.copy(alpha = 0.06f))
             .padding(horizontal = 10.dp, vertical = 5.dp),
     ) {
@@ -435,6 +469,12 @@ private fun InfoChip(icon: ImageVector, text: String, label: String, modifier: M
             maxLines = 1,
             overflow = TextOverflow.Ellipsis,
         )
+        if (showsMenu) {
+            Icon(
+                Icons.Rounded.ExpandMore, contentDescription = null,
+                tint = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.size(16.dp),
+            )
+        }
     }
 }
 

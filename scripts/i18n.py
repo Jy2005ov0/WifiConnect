@@ -258,6 +258,29 @@ TABLE = [
     ("place_hint", "e.g. Block D, level 2", "cth. Blok D, aras 2", "例如：D 栋 2 楼"),
     ("svc_login_page", "Login Page", "Halaman Log Masuk", "登录页面"),
     ("accent_title", "Colour", "Warna", "颜色"),
+    ("account_add", "Add Another Account", "Tambah Akaun Lain", "添加另一个账户"),
+    ("alert_logged_out", "Alert When Logged Out", "Maklumkan Apabila Dilog Keluar", "被登出时提醒"),
+    (None, "Alert When Logged Out tells you when the campus Wi-Fi signs you out and the app couldn't sign you back in. The online timer shows how long you've been connected on the Lock Screen and in the Dynamic Island.", "Maklumkan Apabila Dilog Keluar memberitahu anda apabila Wi-Fi kampus melog keluar anda dan aplikasi tidak dapat log masuk semula. Pemasa dalam talian menunjukkan tempoh anda bersambung pada Skrin Kunci dan di Dynamic Island.", "“被登出时提醒”会在校园 Wi-Fi 将你登出且应用无法帮你重新登录时通知你。在线计时器会在锁定屏幕和灵动岛上显示你已连接多久。"),
+    ("alerts_footer", "Alert When Logged Out tells you when the campus Wi-Fi signs you out and the app couldn't sign you back in. The online timer notification shows how long you've been connected.", "Maklumkan Apabila Dilog Keluar memberitahu anda apabila Wi-Fi kampus melog keluar anda dan aplikasi tidak dapat log masuk semula. Pemberitahuan pemasa dalam talian menunjukkan tempoh anda bersambung.", "“被登出时提醒”会在校园 Wi-Fi 将你登出且应用无法帮你重新登录时通知你。在线计时通知会显示你已连接多久。"),
+    ("alerts_title", "Alerts", "Amaran", "提醒"),
+    ("reminder_90", "Every 3 Months", "Setiap 3 Bulan", "每 3 个月"),
+    ("reminder_180", "Every 6 Months", "Setiap 6 Bulan", "每 6 个月"),
+    ("reminder_footer", "If your school asks you to change your password regularly, get a reminder, and a nudge to update it here too.", "Jika universiti anda meminta anda menukar kata laluan secara berkala, dapatkan peringatan, serta peringatan untuk mengemas kininya di sini juga.", "如果学校要求你定期更改密码，可以收到提醒，并提示你在这里也更新密码。"),
+    ("reminder_body", "It's been {0:d} days. After you change it, update it in WiFi Connect too, so signing in keeps working.", "Sudah {0:d} hari. Selepas menukarnya, kemas kini juga dalam WiFi Connect supaya log masuk terus berfungsi.", "已经 {0:d} 天了。更改后，也请在 WiFi Connect 中更新，以便继续正常登录。"),
+    ("logged_out_title", "Logged out of {0}", "Dilog keluar daripada {0}", "已从 {0} 登出"),
+    ("reminder_never", "Never", "Tidak Sekali-kali", "从不"),
+    ("live_timer", "Online Timer on Lock Screen", "Pemasa Dalam Talian pada Skrin Kunci", "锁定屏幕上的在线计时"),
+    ("online_timer_notification", "Online Timer Notification", "Pemberitahuan Pemasa Dalam Talian", "在线计时通知"),
+    ("reminder_title_section", "Password Reminder", "Peringatan Kata Laluan", "密码提醒"),
+    ("reminder_picker", "Remind Me to Change It", "Ingatkan Saya untuk Menukarnya", "提醒我更改"),
+    (None, "Saved in your iPhone's Keychain and only sent to your school's login page. Add another account to switch between them; swipe left on one to remove it.", "Disimpan dalam Rantai Kunci iPhone anda dan hanya dihantar ke halaman log masuk universiti anda. Tambah akaun lain untuk bertukar antara akaun; leret ke kiri pada akaun untuk membuangnya.", "保存在 iPhone 的钥匙串中，只会发送到学校的登录页面。添加另一个账户即可在账户间切换；在账户上向左轻扫可将其移除。"),
+    ("accounts_footer", "Add another account to switch between them.", "Tambah akaun lain untuk bertukar antara akaun.", "添加另一个账户即可在账户间切换。"),
+    ("account_switch", "Switch", "Tukar", "切换"),
+    ("account_switch_title", "Switch Account", "Tukar Akaun", "切换账户"),
+    ("account_remove", "Remove", "Buang", "移除"),
+    ("logged_out_body", "The campus Wi-Fi signed you out. Tap to sign in again.", "Wi-Fi kampus telah melog keluar anda. Ketik untuk log masuk semula.", "校园 Wi-Fi 已将你登出。点按以重新登录。"),
+    ("reminder_title", "Time to change your password?", "Masa untuk menukar kata laluan?", "该更改密码了吗？"),
+    ("timer_channel", "Online timer", "Pemasa dalam talian", "在线计时"),
     ("speed_title", "Speed", "Kelajuan", "速度"),
     ("speed_test", "Test", "Uji", "测试"),
     ("speed_testing", "Testing…", "Menguji…", "正在测试…"),
@@ -460,7 +483,7 @@ IOS_PATTERN = re.compile(
     r'|IntentDescription\(|LocalizedStringResource = |dialog: |configurationDisplayName\(|\.description\('
     r'|displayName\(|shortTitle: |label: |accessibilityLabel\(|\.alert\()\s*"((?:[^"\\]|\\.)*)"'
 )
-INT_INTERPOLATIONS = {"pingMilliseconds", "number", "total", "hours", "minutes", "milliseconds"}
+INT_INTERPOLATIONS = {"pingMilliseconds", "number", "total", "hours", "minutes", "milliseconds", "days"}
 
 
 def ios_key(literal: str) -> str:

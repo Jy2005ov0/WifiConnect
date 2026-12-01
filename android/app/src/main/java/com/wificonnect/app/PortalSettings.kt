@@ -16,6 +16,12 @@ data class PortalSettings(
     val requireUnlock: Boolean = false,
     /** Show the welcome page (the clock you swipe up) when the app opens. */
     val showWelcome: Boolean = true,
+    /** Tell you when the campus Wi-Fi has logged you out. */
+    val alertLoggedOut: Boolean = true,
+    /** The ongoing "Connected · 1:12:05" notification while signed in. */
+    val onlineTimer: Boolean = true,
+    /** Remind you to change your password every this many days (0: never). */
+    val passwordReminderDays: Int = 0,
     val useCustomPortal: Boolean = false,
     val loginUrl: String = "",
     val method: String = "POST",
@@ -40,6 +46,9 @@ data class PortalSettings(
             putBoolean("notifyOnConnect", notifyOnConnect)
             putBoolean("requireUnlock", requireUnlock)
             putBoolean("showWelcome", showWelcome)
+            putBoolean("alertLoggedOut", alertLoggedOut)
+            putBoolean("onlineTimer", onlineTimer)
+            putInt("passwordReminderDays", passwordReminderDays)
             putBoolean("useCustomPortal", useCustomPortal)
             putString("loginUrl", loginUrl)
             putString("method", method)
@@ -66,6 +75,9 @@ data class PortalSettings(
                 notifyOnConnect = p.getBoolean("notifyOnConnect", d.notifyOnConnect),
                 requireUnlock = p.getBoolean("requireUnlock", d.requireUnlock),
                 showWelcome = p.getBoolean("showWelcome", d.showWelcome),
+                alertLoggedOut = p.getBoolean("alertLoggedOut", d.alertLoggedOut),
+                onlineTimer = p.getBoolean("onlineTimer", d.onlineTimer),
+                passwordReminderDays = p.getInt("passwordReminderDays", d.passwordReminderDays),
                 useCustomPortal = p.getBoolean("useCustomPortal", d.useCustomPortal),
                 loginUrl = p.getString("loginUrl", d.loginUrl) ?: d.loginUrl,
                 method = p.getString("method", d.method) ?: d.method,

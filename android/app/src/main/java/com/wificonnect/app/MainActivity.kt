@@ -57,9 +57,13 @@ private object AppSession {
 }
 
 class MainActivity : FragmentActivity() {
-    private companion object {
-        const val PENDING_SETUP = "pendingSetup"
+    companion object {
+        private const val PENDING_SETUP = "pendingSetup"
+        /** From the "Logged out" notification: open and sign in. */
+        const val CONNECT_NOW = "connectNow"
     }
+
+    private val connectNow = mutableStateOf(false)
 
     /** A classmate's setup from a wificonnect://setup link, waiting for confirmation. */
     private val incomingSetup = mutableStateOf<SharedSetup?>(null)
@@ -75,6 +79,7 @@ class MainActivity : FragmentActivity() {
 
     override fun onNewIntent(intent: Intent) {
         super.onNewIntent(intent)
+        if (intent.getBooleanExtra(CONNECT_NOW, false)) connectNow.value = true
         SharedSetup.fromUrl(intent.dataString)?.let { incomingSetup.value = it }
     }
 
@@ -90,6 +95,7 @@ class MainActivity : FragmentActivity() {
         )
         enableEdgeToEdge()
         AutoLogin.sync(this)
+        if (savedInstanceState == null && intent.getBooleanExtra(CONNECT_NOW, false)) connectNow.value = true
 
         val demo = if (BuildConfig.DEBUG) Demo.from(intent, this) else null
         val testAction = if (BuildConfig.DEBUG) intent.getStringExtra("testAction") else null
@@ -164,6 +170,14 @@ class MainActivity : FragmentActivity() {
                 }
 
                 LaunchedEffect(Unit) { demo?.state?.let { model.state = it } }
+                // Tapped "Logged out of utarwifi": sign in again.
+                LaunchedEffect(connectNow.value) {
+                    if (connectNow.value) {
+                        connectNow.value = false
+                        showWelcome = false
+                        if (hasCredentials) model.connect()
+                    }
+                }
 
                 // Opening the app on campus signs you in straight away.
                 LifecycleResumeEffect(Unit) {
@@ -317,6 +331,11 @@ class MainActivity : FragmentActivity() {
                             onOpenShare = { showShare = true },
                             onOpenServices = { showServices = true },
                             onOpenStats = { showStats = true },
+                            onSwitchAccount = { account ->
+                                Accounts.switchTo(context, account)
+                                hasCredentials = Credentials.isConfigured(context)
+                                settingsVersion++
+                            },
                         )
                         }
                     }

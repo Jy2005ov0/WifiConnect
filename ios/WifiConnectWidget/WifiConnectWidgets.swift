@@ -6,6 +6,7 @@ import WidgetKit
 struct WifiConnectWidgets: WidgetBundle {
     var body: some Widget {
         StatusWidget()
+        OnlineLiveActivity()
         if #available(iOS 18.0, *) {
             SignInControl()
         }
@@ -146,6 +147,70 @@ extension WifiStatus {
         case .online: return .green
         case .loginNeeded: return .blue
         case .offline: return .gray
+        }
+    }
+}
+
+// MARK: - Online timer on the Lock Screen and in the Dynamic Island
+
+struct OnlineLiveActivity: Widget {
+    var body: some WidgetConfiguration {
+        ActivityConfiguration(for: OnlineActivityAttributes.self) { context in
+            HStack(spacing: 14) {
+                Image(systemName: "checkmark")
+                    .font(.system(size: 18, weight: .bold))
+                    .foregroundStyle(.white)
+                    .frame(width: 40, height: 40)
+                    .background(Color.green.gradient, in: Circle())
+                VStack(alignment: .leading, spacing: 2) {
+                    Text("Connected to \(context.attributes.network)")
+                        .font(.headline)
+                        .lineLimit(1)
+                    Text("Online For")
+                        .font(.caption)
+                        .foregroundStyle(.secondary)
+                }
+                Spacer(minLength: 8)
+                Text(timerInterval: context.state.since...Date.distantFuture, countsDown: false)
+                    .font(.title2.weight(.semibold).monospacedDigit())
+                    .multilineTextAlignment(.trailing)
+                    .frame(maxWidth: 120, alignment: .trailing)
+            }
+            .padding(16)
+            .activityBackgroundTint(Color(.systemBackground).opacity(0.85))
+            .widgetURL(URL(string: "wificonnect://open"))
+        } dynamicIsland: { context in
+            DynamicIsland {
+                DynamicIslandExpandedRegion(.leading) {
+                    Label {
+                        Text(verbatim: context.attributes.network)
+                    } icon: {
+                        Image(systemName: "wifi")
+                    }
+                    .font(.headline)
+                    .foregroundStyle(.green)
+                }
+                DynamicIslandExpandedRegion(.trailing) {
+                    Text(timerInterval: context.state.since...Date.distantFuture, countsDown: false)
+                        .font(.headline.monospacedDigit())
+                        .multilineTextAlignment(.trailing)
+                        .frame(maxWidth: 90, alignment: .trailing)
+                }
+                DynamicIslandExpandedRegion(.bottom) {
+                    Text("Online For")
+                        .font(.caption)
+                        .foregroundStyle(.secondary)
+                }
+            } compactLeading: {
+                Image(systemName: "wifi").foregroundStyle(.green)
+            } compactTrailing: {
+                Text(timerInterval: context.state.since...Date.distantFuture, countsDown: false)
+                    .monospacedDigit()
+                    .frame(maxWidth: 52)
+            } minimal: {
+                Image(systemName: "wifi").foregroundStyle(.green)
+            }
+            .widgetURL(URL(string: "wificonnect://open"))
         }
     }
 }

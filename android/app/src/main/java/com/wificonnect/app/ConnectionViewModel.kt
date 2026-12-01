@@ -21,7 +21,15 @@ sealed interface ConnectionState {
 }
 
 class ConnectionViewModel(application: Application) : AndroidViewModel(application) {
-    var state by mutableStateOf<ConnectionState>(ConnectionState.Idle)
+    private var current by mutableStateOf<ConnectionState>(ConnectionState.Idle)
+
+    var state: ConnectionState
+        get() = current
+        set(value) {
+            val old = current
+            current = value
+            OnlineTimer.follow(getApplication(), old, value)
+        }
 
     fun signOut() {
         if (state == ConnectionState.Working) return

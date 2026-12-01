@@ -188,7 +188,7 @@ pass "Signing in again works, and so does the internet"
 # 9. Turn off the welcome page in Settings, then open the app again.
 tap "Settings"
 wait_for "Done" 20 || fail "The gear opens Settings"
-for _ in 1 2 3 4 5 6; do
+for _ in 1 2 3 4 5 6 7 8 9 10 11 12; do
   point=$(find_on_screen "Show Welcome Page When Opening the App") && [[ ${point#* } -lt 700 ]] && break
   idb ui swipe --udid "$UDID" --duration 0.3 200 650 200 250
   sleep 1
