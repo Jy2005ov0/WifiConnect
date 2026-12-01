@@ -58,14 +58,16 @@ enum SpeedHistory {
 
     /// Average speeds per place, fastest download first.
     static func bestSpots(_ records: [SpeedRecord]) -> [Spot] {
-        Dictionary(grouping: records.filter { $0.place != nil }, by: { $0.place! })
-            .map { place, tests in
-                Spot(place: place,
-                     download: tests.map(\.download).reduce(0, +) / Double(tests.count),
-                     upload: tests.map(\.upload).reduce(0, +) / Double(tests.count),
-                     tests: tests.count)
-            }
-            .sorted { $0.download > $1.download }
+        let named = records.filter { $0.place != nil }
+        let byPlace: [String: [SpeedRecord]] = Dictionary(grouping: named, by: { $0.place ?? "" })
+        var spots: [Spot] = []
+        for (place, tests) in byPlace {
+            let count = Double(tests.count)
+            let download: Double = tests.reduce(0.0) { $0 + $1.download } / count
+            let upload: Double = tests.reduce(0.0) { $0 + $1.upload } / count
+            spots.append(Spot(place: place, download: download, upload: upload, tests: tests.count))
+        }
+        return spots.sorted { $0.download > $1.download }
     }
 
     #if DEBUG
