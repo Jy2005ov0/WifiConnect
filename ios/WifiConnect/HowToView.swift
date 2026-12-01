@@ -34,7 +34,7 @@ struct HowToView: View {
                  button: (String(localized: "Open Settings"), .settings), done: hasCredentials),
             Step(id: 1, symbol: "wifi", color: .blue,
                  title: String(localized: "Join the campus Wi-Fi"),
-                 text: String(localized: "Open your phone's Wi-Fi settings and join \(networkName). If a login page pops up, you can close it.")),
+                 text: String(localized: "Open Settings › Wi-Fi and join \(networkName). If the login page pops up, tap ✓ at the top right to close it. To stop it popping up, tap ⓘ next to \(networkName) and turn off Auto-Login.")),
             Step(id: 2, symbol: "hand.tap.fill", color: .blue,
                  title: String(localized: "Tap the blue circle"),
                  text: String(localized: "Come back to WiFi Connect and tap the big blue circle. The app finds the login page and signs you in.")),

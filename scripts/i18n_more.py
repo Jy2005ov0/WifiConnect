@@ -421,4 +421,5 @@ MORE = {
     "The campus Wi-Fi signed you out. Tap to sign in again.": ("キャンパスの Wi-Fi からサインアウトされました。タップして再サインインします。", "வளாக Wi-Fi உங்களை வெளியேற்றியது. மீண்டும் உள்நுழைய தட்டவும்."),
     "Time to change your password?": ("パスワードを変更する時期ですか？", "கடவுச்சொல்லை மாற்ற வேண்டிய நேரமா?"),
     "Online timer": ("オンラインタイマー", "ஆன்லைன் டைமர்"),
+    "Open Settings › Wi-Fi and join {0}. If the login page pops up, tap ✓ at the top right to close it. To stop it popping up, tap ⓘ next to {0} and turn off Auto-Login.": ("設定 › Wi-Fi を開いて {0} に接続します。ログインページが表示されたら、右上の ✓ をタップして閉じます。表示されないようにするには、{0} の横の ⓘ をタップして「自動ログイン」をオフにします。", "Settings › Wi-Fi ஐத் திறந்து {0} இல் இணையவும். உள்நுழைவுப் பக்கம் தோன்றினால், அதை மூட மேல் வலதுபுறத்தில் உள்ள ✓ ஐத் தட்டவும். அது தோன்றுவதை நிறுத்த, {0} அருகிலுள்ள ⓘ ஐத் தட்டி Auto-Login ஐ முடக்கவும்."),
 }

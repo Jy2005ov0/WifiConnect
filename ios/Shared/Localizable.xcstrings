@@ -3249,6 +3249,34 @@
         }
       }
     },
+    "Open Settings › Wi-Fi and join %@. If the login page pops up, tap ✓ at the top right to close it. To stop it popping up, tap ⓘ next to %@ and turn off Auto-Login.": {
+      "localizations": {
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Buka Tetapan › Wi-Fi dan sertai %@. Jika halaman log masuk muncul, ketik ✓ di bahagian atas kanan untuk menutupnya. Untuk menghentikannya daripada muncul, ketik ⓘ di sebelah %@ dan matikan Log Masuk Auto."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "打开设置 › 无线局域网并连接 %@。如果弹出登录页面，点按右上角的 ✓ 关闭它。要阻止它弹出，请点按 %@ 旁边的 ⓘ，然后关闭“自动登录”。"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "設定 › Wi-Fi を開いて %@ に接続します。ログインページが表示されたら、右上の ✓ をタップして閉じます。表示されないようにするには、%@ の横の ⓘ をタップして「自動ログイン」をオフにします。"
+          }
+        },
+        "ta": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Settings › Wi-Fi ஐத் திறந்து %@ இல் இணையவும். உள்நுழைவுப் பக்கம் தோன்றினால், அதை மூட மேல் வலதுபுறத்தில் உள்ள ✓ ஐத் தட்டவும். அது தோன்றுவதை நிறுத்த, %@ அருகிலுள்ள ⓘ ஐத் தட்டி Auto-Login ஐ முடக்கவும்."
+          }
+        }
+      }
+    },
     "Open Shortcuts": {
       "localizations": {
         "ms": {
@@ -3273,34 +3301,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Shortcuts-ஐத் திற"
-          }
-        }
-      }
-    },
-    "Open your phone's Wi-Fi settings and join %@. If a login page pops up, you can close it.": {
-      "localizations": {
-        "ms": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Buka tetapan Wi-Fi telefon anda dan sertai %@. Jika halaman log masuk muncul, anda boleh menutupnya."
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "打开手机的 Wi-Fi 设置并连接 %@。如果弹出登录页面，可以直接关闭。"
-          }
-        },
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "端末の Wi-Fi 設定を開いて %@ に接続します。ログインページが表示されたら閉じてかまいません。"
-          }
-        },
-        "ta": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "உங்கள் ஃபோனின் Wi-Fi அமைப்புகளைத் திறந்து %@ உடன் இணையவும். உள்நுழைவுப் பக்கம் தோன்றினால் அதை மூடலாம்."
           }
         }
       }
