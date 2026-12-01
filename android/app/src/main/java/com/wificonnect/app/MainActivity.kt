@@ -372,6 +372,8 @@ private class Demo(
         fun from(intent: android.content.Intent, context: android.content.Context): Demo? {
             val stateName = intent.getStringExtra("demoState") ?: return null
             demoClock = true
+            // The main colour for this screenshot (blue unless asked).
+            (runCatching { Accent.valueOf(intent.getStringExtra("demoAccent") ?: "BLUE") }.getOrNull() ?: Accent.BLUE).save(context)
             intent.getStringExtra("demoStudentId")?.let {
                 Credentials.setStudentId(context, it)
                 Credentials.setPassword(context, "password")

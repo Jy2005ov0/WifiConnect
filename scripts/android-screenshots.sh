@@ -42,6 +42,19 @@ shoot 6-history   --es demoState idle --es demoScreen history
 shoot 7-share     --es demoState idle --es demoScreen share
 shoot 8-speedtest --es demoState connected --es demoScreen speed
 shoot 15-howto    --es demoState idle --es demoScreen howto
+shoot 16-services --es demoState connected --es demoScreen services
+shoot 17-stats    --es demoState connected --es demoScreen stats
+shoot 18-speed-history --es demoState connected --es demoScreen speedHistory
+shoot 19-purple   --es demoState idle --es demoAccent PURPLE
+# A tablet: the same emulator with a tablet-sized screen.
+adb shell wm size 1600x2560
+adb shell wm density 320
+sleep 3
+shoot tablet-1-connected --es demoState connected --es demoSpeed "'18 ms · 92 Mbps'"
+shoot tablet-2-stats     --es demoState connected --es demoScreen stats
+adb shell wm size reset
+adb shell wm density reset
+sleep 3
 adb shell cmd locale set-app-locales "$PACKAGE" --locales ja
 shoot 9-japanese  --es demoState connected --es demoSpeed "'18 ms · 92 Mbps'"
 adb shell cmd locale set-app-locales "$PACKAGE" --locales ta

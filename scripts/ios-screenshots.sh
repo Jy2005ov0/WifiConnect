@@ -39,6 +39,10 @@ shoot 15-howto    -demoState idle -demoScreen howto
 shoot 6-history   -demoState idle -demoScreen history
 shoot 7-share     -demoState idle -demoScreen share
 shoot 8-speedtest -demoState connected -demoScreen speed
+shoot 16-services -demoState connected -demoScreen services
+shoot 17-stats    -demoState connected -demoScreen stats
+shoot 18-speed-history -demoState connected -demoScreen speedHistory
+shoot 19-purple   -demoState idle -accentColor purple
 shoot 9-japanese  -demoState connected -demoSpeed "18 ms · 92 Mbps" -AppleLanguages "(ja)"
 shoot 10-tamil    -demoState connected -demoSpeed "18 ms · 92 Mbps" -AppleLanguages "(ta)"
 shoot 11-malay    -demoState connected -demoSpeed "18 ms · 92 Mbps" -AppleLanguages "(ms)"
