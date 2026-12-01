@@ -49,6 +49,7 @@ fail() {
   results+="FAIL  $1"$'\n'
   shot failed
   screen > "$OUT/ios-failed-screen.json"
+  echo "Screen description (start): $(head -c 600 "$OUT/ios-failed-screen.json" | tr '\n' ' ')"
   # What was on screen, readable on the run's page.
   echo "::error title=On screen when it failed::$(python3 -c '
 import json, sys
@@ -164,6 +165,8 @@ pass "The ? guide opens, walks through all 6 steps and closes"
 
 # 5. Tap the circle to connect.
 tap "Tap to Connect"
+sleep 0.3
+shot signing-in
 for _ in $(seq 1 60); do
   find_on_screen "Connected" > /dev/null && break
   find_on_screen "Couldn" > /dev/null && fail "Tapping the circle signs in (it said Couldn't Sign In)"
