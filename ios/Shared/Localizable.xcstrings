@@ -1401,30 +1401,30 @@
         }
       }
     },
-    "Couldn't reach the Wi-Fi. Make sure you're connected to your school's network.": {
+    "Couldn't reach the Wi-Fi. If you're on the school Wi-Fi, iPhone may be keeping apps off it until you sign in: turn off Auto-Login for it in Settings › Wi-Fi › ⓘ, or tap Open Login Page.": {
       "localizations": {
         "ms": {
           "stringUnit": {
             "state": "translated",
-            "value": "Tidak dapat mencapai Wi-Fi. Pastikan anda bersambung ke rangkaian universiti anda."
+            "value": "Tidak dapat mencapai Wi-Fi. Jika anda menggunakan Wi-Fi universiti, iPhone mungkin menghalang aplikasi daripadanya sehingga anda log masuk: matikan Log Masuk Auto untuknya dalam Tetapan › Wi-Fi › ⓘ, atau ketik Buka Halaman Log Masuk."
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "无法连接 Wi-Fi。请确认你已连接到学校的网络。"
+            "value": "无法连接 Wi-Fi。如果你连接的是学校 Wi-Fi，iPhone 可能在你登录前不让应用使用它：请在“设置 › 无线局域网 › ⓘ”中关闭它的“自动登录”，或点按“打开登录页面”。"
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "Wi-Fi に接続できませんでした。学校のネットワークに接続しているか確認してください。"
+            "value": "Wi-Fi に接続できませんでした。学校の Wi-Fi の場合、サインインするまで iPhone がアプリの利用を止めている可能性があります。設定 › Wi-Fi › ⓘ でその「自動ログイン」をオフにするか、「ログインページを開く」をタップしてください。"
           }
         },
         "ta": {
           "stringUnit": {
             "state": "translated",
-            "value": "Wi-Fi-ஐ அடைய முடியவில்லை. உங்கள் பள்ளி நெட்வொர்க்குடன் இணைந்துள்ளீர்களா எனச் சரிபார்க்கவும்."
+            "value": "Wi-Fi ஐ அணுக முடியவில்லை. நீங்கள் பள்ளி Wi-Fi இல் இருந்தால், உள்நுழையும் வரை iPhone செயலிகளை அதைப் பயன்படுத்த விடாமல் இருக்கலாம்: Settings › Wi-Fi › ⓘ இல் அதன் Auto-Login ஐ முடக்கவும், அல்லது உள்நுழைவுப் பக்கத்தைத் திற என்பதைத் தட்டவும்."
           }
         }
       }
@@ -3189,6 +3189,34 @@
           "stringUnit": {
             "state": "translated",
             "value": "Wi-Fi பெயரும் உள்நுழைவுப் பக்க அமைப்புகளும் மட்டுமே பகிரப்படும். உங்கள் மாணவர் எண்ணோ கடவுச்சொல்லோ ஒருபோதும் பகிரப்படாது."
+          }
+        }
+      }
+    },
+    "Open Login Page": {
+      "localizations": {
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Buka Halaman Log Masuk"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "打开登录页面"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ログインページを開く"
+          }
+        },
+        "ta": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "உள்நுழைவுப் பக்கத்தைத் திற"
           }
         }
       }

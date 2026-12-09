@@ -26,7 +26,8 @@ enum LoginError: LocalizedError {
         case .missingCredentials:
             return String(localized: "Add your student ID and password in Settings first.")
         case .notOnWiFi(let detail):
-            let text = String(localized: "Couldn't reach the Wi-Fi. Make sure you're connected to your school's network.")
+            // On a Wi-Fi with a login page, iPhone keeps apps off it while its own login page handles it.
+            let text = String(localized: "Couldn't reach the Wi-Fi. If you're on the school Wi-Fi, iPhone may be keeping apps off it until you sign in: turn off Auto-Login for it in Settings › Wi-Fi › ⓘ, or tap Open Login Page.")
             return detail.map { "\(text) (\($0))" } ?? text
         case .formNotFound:
             return String(localized: "Couldn't find a login form on your school's page. Set the login page manually in Settings.")

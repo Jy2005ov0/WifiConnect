@@ -375,6 +375,8 @@ TABLE = [
 
 # Text only the iPhone app shows (Shortcuts guide, Face ID, widget, Siri).
 IOS_ONLY = [
+    (None, "Couldn't reach the Wi-Fi. If you're on the school Wi-Fi, iPhone may be keeping apps off it until you sign in: turn off Auto-Login for it in Settings › Wi-Fi › ⓘ, or tap Open Login Page.", "Tidak dapat mencapai Wi-Fi. Jika anda menggunakan Wi-Fi universiti, iPhone mungkin menghalang aplikasi daripadanya sehingga anda log masuk: matikan Log Masuk Auto untuknya dalam Tetapan › Wi-Fi › ⓘ, atau ketik Buka Halaman Log Masuk.", "无法连接 Wi-Fi。如果你连接的是学校 Wi-Fi，iPhone 可能在你登录前不让应用使用它：请在“设置 › 无线局域网 › ⓘ”中关闭它的“自动登录”，或点按“打开登录页面”。"),
+    (None, "Open Login Page", "Buka Halaman Log Masuk", "打开登录页面"),
     (None, "Open Settings › Wi-Fi and join {0}. If the login page pops up, tap ✓ at the top right to close it. To stop it popping up, tap ⓘ next to {0} and turn off Auto-Login.", "Buka Tetapan › Wi-Fi dan sertai {0}. Jika halaman log masuk muncul, ketik ✓ di bahagian atas kanan untuk menutupnya. Untuk menghentikannya daripada muncul, ketik ⓘ di sebelah {0} dan matikan Log Masuk Auto.", "打开设置 › 无线局域网并连接 {0}。如果弹出登录页面，点按右上角的 ✓ 关闭它。要阻止它弹出，请点按 {0} 旁边的 ⓘ，然后关闭“自动登录”。"),
     (None, "Asks for {0} before showing Settings, where your password is saved.",
      "Meminta {0} sebelum menunjukkan Tetapan, tempat kata laluan anda disimpan.", "在显示保存密码的“设置”之前要求验证{0}。"),

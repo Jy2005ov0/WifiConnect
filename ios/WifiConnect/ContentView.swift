@@ -315,6 +315,21 @@ struct ContentView: View {
             .padding(.horizontal, 8)
             .animation(.default, value: model.state)
 
+            if case .failed = model.state, !model.failedSigningOut {
+                // When the app can't get onto the Wi-Fi, Safari often still can: open the login page
+                // there, where iPhone's saved password fills it in.
+                Button {
+                    let saved = UserDefaults.standard.string(forKey: SettingsKey.lastPortalURL).flatMap(URL.init(string:))
+                    UIApplication.shared.open(saved ?? URL(string: "http://captive.apple.com/")!)
+                } label: {
+                    Label("Open Login Page", systemImage: "safari")
+                        .font(.subheadline.weight(.semibold))
+                }
+                .buttonStyle(.bordered)
+                .buttonBorderShape(.capsule)
+                .padding(.top, 12)
+            }
+
             TimelineView(.periodic(from: .now, by: 15)) { _ in
                 if let ip = NetworkInfo.wifiIPAddress() {
                     IPChip(ip: ip).padding(.top, 12)

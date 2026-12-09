@@ -422,4 +422,6 @@ MORE = {
     "Time to change your password?": ("パスワードを変更する時期ですか？", "கடவுச்சொல்லை மாற்ற வேண்டிய நேரமா?"),
     "Online timer": ("オンラインタイマー", "ஆன்லைன் டைமர்"),
     "Open Settings › Wi-Fi and join {0}. If the login page pops up, tap ✓ at the top right to close it. To stop it popping up, tap ⓘ next to {0} and turn off Auto-Login.": ("設定 › Wi-Fi を開いて {0} に接続します。ログインページが表示されたら、右上の ✓ をタップして閉じます。表示されないようにするには、{0} の横の ⓘ をタップして「自動ログイン」をオフにします。", "Settings › Wi-Fi ஐத் திறந்து {0} இல் இணையவும். உள்நுழைவுப் பக்கம் தோன்றினால், அதை மூட மேல் வலதுபுறத்தில் உள்ள ✓ ஐத் தட்டவும். அது தோன்றுவதை நிறுத்த, {0} அருகிலுள்ள ⓘ ஐத் தட்டி Auto-Login ஐ முடக்கவும்."),
+    "Couldn't reach the Wi-Fi. If you're on the school Wi-Fi, iPhone may be keeping apps off it until you sign in: turn off Auto-Login for it in Settings › Wi-Fi › ⓘ, or tap Open Login Page.": ("Wi-Fi に接続できませんでした。学校の Wi-Fi の場合、サインインするまで iPhone がアプリの利用を止めている可能性があります。設定 › Wi-Fi › ⓘ でその「自動ログイン」をオフにするか、「ログインページを開く」をタップしてください。", "Wi-Fi ஐ அணுக முடியவில்லை. நீங்கள் பள்ளி Wi-Fi இல் இருந்தால், உள்நுழையும் வரை iPhone செயலிகளை அதைப் பயன்படுத்த விடாமல் இருக்கலாம்: Settings › Wi-Fi › ⓘ இல் அதன் Auto-Login ஐ முடக்கவும், அல்லது உள்நுழைவுப் பக்கத்தைத் திற என்பதைத் தட்டவும்."),
+    "Open Login Page": ("ログインページを開く", "உள்நுழைவுப் பக்கத்தைத் திற"),
 }
