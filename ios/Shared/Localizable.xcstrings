@@ -6805,6 +6805,34 @@
         }
       }
     },
+    "iPhone isn't letting apps use this Wi-Fi yet. Open the login page to sign in?": {
+      "localizations": {
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iPhone belum membenarkan aplikasi menggunakan Wi-Fi ini. Buka halaman log masuk untuk log masuk?"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iPhone 暂时不让应用使用此 Wi-Fi。打开登录页面进行登录？"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iPhone がまだアプリにこの Wi-Fi を使わせていません。ログインページを開いてサインインしますか？"
+          }
+        },
+        "ta": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iPhone இன்னும் செயலிகளை இந்த Wi-Fi ஐப் பயன்படுத்த அனுமதிக்கவில்லை. உள்நுழைய உள்நுழைவுப் பக்கத்தைத் திறக்கவா?"
+          }
+        }
+      }
+    },
     "set manually": {
       "localizations": {
         "ms": {

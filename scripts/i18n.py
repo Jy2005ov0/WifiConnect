@@ -375,6 +375,7 @@ TABLE = [
 
 # Text only the iPhone app shows (Shortcuts guide, Face ID, widget, Siri).
 IOS_ONLY = [
+    (None, "iPhone isn't letting apps use this Wi-Fi yet. Open the login page to sign in?", "iPhone belum membenarkan aplikasi menggunakan Wi-Fi ini. Buka halaman log masuk untuk log masuk?", "iPhone 暂时不让应用使用此 Wi-Fi。打开登录页面进行登录？"),
     (None, "Couldn't reach the Wi-Fi. If you're on the school Wi-Fi, iPhone may be keeping apps off it until you sign in: turn off Auto-Login for it in Settings › Wi-Fi › ⓘ, or tap Open Login Page.", "Tidak dapat mencapai Wi-Fi. Jika anda menggunakan Wi-Fi universiti, iPhone mungkin menghalang aplikasi daripadanya sehingga anda log masuk: matikan Log Masuk Auto untuknya dalam Tetapan › Wi-Fi › ⓘ, atau ketik Buka Halaman Log Masuk.", "无法连接 Wi-Fi。如果你连接的是学校 Wi-Fi，iPhone 可能在你登录前不让应用使用它：请在“设置 › 无线局域网 › ⓘ”中关闭它的“自动登录”，或点按“打开登录页面”。"),
     (None, "Open Login Page", "Buka Halaman Log Masuk", "打开登录页面"),
     (None, "Open Settings › Wi-Fi and join {0}. If the login page pops up, tap ✓ at the top right to close it. To stop it popping up, tap ⓘ next to {0} and turn off Auto-Login.", "Buka Tetapan › Wi-Fi dan sertai {0}. Jika halaman log masuk muncul, ketik ✓ di bahagian atas kanan untuk menutupnya. Untuk menghentikannya daripada muncul, ketik ⓘ di sebelah {0} dan matikan Log Masuk Auto.", "打开设置 › 无线局域网并连接 {0}。如果弹出登录页面，点按右上角的 ✓ 关闭它。要阻止它弹出，请点按 {0} 旁边的 ⓘ，然后关闭“自动登录”。"),
@@ -484,7 +485,7 @@ IOS_PATTERN = re.compile(
     r'(?:String\(localized:|Text\(|Button\(|Toggle\(|Label\(|Section\(|navigationTitle\(|Picker\('
     r'|ContentUnavailableView\(|LabeledField\(|title: |text: |TextField\(|SecureField\(|confirmationDialog\('
     r'|IntentDescription\(|LocalizedStringResource = |dialog: |configurationDisplayName\(|\.description\('
-    r'|displayName\(|shortTitle: |label: |accessibilityLabel\(|\.alert\()\s*"((?:[^"\\]|\\.)*)"'
+    r'|displayName\(|shortTitle: |label: |needsToContinueInForegroundError\(|accessibilityLabel\(|\.alert\()\s*"((?:[^"\\]|\\.)*)"'
 )
 INT_INTERPOLATIONS = {"pingMilliseconds", "number", "total", "hours", "minutes", "milliseconds", "days"}
 
