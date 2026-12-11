@@ -82,6 +82,8 @@ wait_for() {
 }
 tap() {
   local point
+  # Give a page that's still sliding in a few seconds to show what's needed.
+  wait_for "$1" 5 || true
   point=$(find_on_screen "$1") || point=$(top_bar_button "$1") || fail "Couldn't find \"$1\" to tap"
   idb ui tap --udid "$UDID" $point
 }
