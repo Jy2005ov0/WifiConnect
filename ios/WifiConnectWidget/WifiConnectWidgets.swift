@@ -168,7 +168,7 @@ struct OnlineLiveActivity: Widget {
                         .lineLimit(1)
                     Text("Online For")
                         .font(.caption)
-                        .foregroundStyle(.secondary)
+                        .foregroundStyle(.white.opacity(0.7))
                 }
                 Spacer(minLength: 8)
                 Text(timerInterval: context.state.since...Date.distantFuture, countsDown: false)
@@ -177,7 +177,11 @@ struct OnlineLiveActivity: Widget {
                     .frame(maxWidth: 120, alignment: .trailing)
             }
             .padding(16)
-            .activityBackgroundTint(Color(.systemBackground).opacity(0.85))
+            // Fixed dark glass with white words, so they read on any wallpaper in light or dark mode
+            // (a light background left white words unreadable on the Lock Screen).
+            .foregroundStyle(.white)
+            .activityBackgroundTint(Color.black.opacity(0.55))
+            .activitySystemActionForegroundColor(.white)
             .widgetURL(URL(string: "wificonnect://open"))
         } dynamicIsland: { context in
             DynamicIsland {
