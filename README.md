@@ -8,13 +8,14 @@ Set up for **UTAR's `utarwifi`** out of the box, and works with other campuses t
 
 - **One tap:** open the app and tap the big Wi-Fi circle to connect. Opening the app shows **Tap to Connect**; nothing happens until you tap.
 - **Step-by-step help:** tap **?** at the top left of the main page for a guide that walks you through setting up and signing in, one step at a time, with buttons that take you straight to the right place.
-- **Fully automatic:** on Android the app signs in by itself whenever you join the school Wi-Fi. On iPhone you set up a Shortcuts automation once.
+- **Fully automatic on Android:** the app signs in by itself whenever you join the school Wi-Fi. On iPhone, iOS doesn't let apps sign in to utarwifi by themselves (see [iPhone on utarwifi](#iphone-on-utarwifi)), but it takes one tap.
 - **"Connected to utarwifi" notification** when the app signs you in on arrival.
 - **Every building:** each block's login page can sit at a different address. The app finds the right one each time, including Sangfor login pages (`/ac_portal/`) like UTAR's utarwifi, which have no normal form.
 - **Private:** your student ID and password are stored encrypted on your phone and are only sent to the Wi-Fi login page the app signs in to (see **Only on the school Wi-Fi** below).
-- **Apple-style design:** a clean layout on both phones, with Light, Dark or System appearance (☀️ / 🌙 button), and an icon that follows Dark Mode.
+- **Clean, card-based design:** the main page shows your status, the Wi-Fi's IP address (tap to copy), how long you've been online, sign-ins this week and time saved, with tiles for everything else. Light, Dark or System appearance (☀️ / 🌙 button), a main colour of your choice, and an icon that follows Dark Mode.
 - **Your language:** English, Bahasa Melayu, 简体中文 (Simplified Chinese), 日本語 (Japanese) and தமிழ் (Tamil), chosen in Settings › Language.
-- **Tested:** every change is checked by signing in through both apps and the Windows tool against a mock campus login page.
+- **Phones and tablets:** iPhone, iPad, Android phones and Android tablets.
+- **Tested:** every change is checked by signing in through both apps and the Windows tool against a mock campus with six kinds of login page, including one that works like UTAR's, and by a robot that uses each app like a student, from install to connected. [Watch the demo on a UTAR-style login page](docs/demo/WiFi-Connect-UTAR-Demo.mp4).
 
 ### Features
 
@@ -28,7 +29,15 @@ Set up for **UTAR's `utarwifi`** out of the box, and works with other campuses t
 | **Disconnect** | Tap the big circle again when connected | Same |
 | **Speed test** | A full test page: live gauge, ping, jitter, download and upload over the Wi-Fi | Same |
 | **Languages** | English, Bahasa Melayu, 简体中文, 日本語 and தமிழ், changed in Settings › Language (or follows the phone) | Same |
-| **Share with classmates** | Settings › Share Setup: a QR code they scan with their camera (no password included) | Same, plus pasting a shared link |
+| **Share with classmates** | Share Setup tile: a QR code they scan with their camera (no password included) | Same, plus pasting a shared link |
+| **Check Services** | "Is it just me?": tests Google, YouTube, WhatsApp, Instagram, Microsoft Teams and the UTAR website and portal over the Wi-Fi | Same |
+| **Speed history** | Every speed test is saved with where you were (Library, Cafeteria…); Speed History shows the fastest spots on campus | Same |
+| **Stats** | Total sign-ins, success rate, average sign-in time, sign-ins per week and your busiest times of day | Same |
+| **Two accounts** | Add another student ID in Settings and switch from the main page | Same |
+| **Password reminder** | Every 3 or 6 months, with a nudge to update it in the app too | Same |
+| **Logged-out alert** | A notification when the campus Wi-Fi signs you out and the app couldn't sign you back in; tap it to sign in | Same |
+| **Online timer** | — | A quiet notification with a running clock while you're connected |
+| **App colour** | Blue, green, purple, orange or pink (Settings › Appearance) | Same |
 
 | | iPhone | Android |
 | --- | --- | --- |
@@ -42,6 +51,10 @@ Set up for **UTAR's `utarwifi`** out of the box, and works with other campuses t
 | Sign-in history | <img src="screenshots/ios-6-history.png" width="220"> | <img src="screenshots/android-6-history.png" width="220"> |
 | Share with friends | <img src="screenshots/ios-7-share.png" width="220"> | <img src="screenshots/android-7-share.png" width="220"> |
 | Speed test | <img src="screenshots/ios-8-speedtest.png" width="220"> | <img src="screenshots/android-8-speedtest.png" width="220"> |
+| Speed history and best spots | <img src="screenshots/ios-18-speed-history.png" width="220"> | <img src="screenshots/android-18-speed-history.png" width="220"> |
+| Check Services | <img src="screenshots/ios-16-services.png" width="220"> | <img src="screenshots/android-16-services.png" width="220"> |
+| Stats | <img src="screenshots/ios-17-stats.png" width="220"> | <img src="screenshots/android-17-stats.png" width="220"> |
+| Purple | <img src="screenshots/ios-19-purple.png" width="220"> | <img src="screenshots/android-19-purple.png" width="220"> |
 | Connected notification | <img src="screenshots/ios-13-notification.png" width="220"> | <img src="screenshots/android-13-notification.png" width="220"> |
 | Quick Settings tile | — | <img src="screenshots/android-14-quick-settings.png" width="220"> |
 | Bahasa Melayu | <img src="screenshots/ios-11-malay.png" width="220"> | <img src="screenshots/android-11-malay.png" width="220"> |
@@ -53,13 +66,19 @@ Set up for **UTAR's `utarwifi`** out of the box, and works with other campuses t
 
 <img src="screenshots/ipad-1-connected.png" width="440"> <img src="screenshots/ipad-2-howto.png" width="440">
 
-Requires iOS 17 or later on iPhone, iPadOS 17 or later on iPad, or Android 9 or later.
+**Android tablet:**
+
+<img src="screenshots/android-tablet-1-connected.png" width="440"> <img src="screenshots/android-tablet-2-stats.png" width="440">
+
+Requires iOS 17 or later on iPhone, iPadOS 17 or later on iPad, or Android 9 or later (phones and tablets).
 
 ## Install
 
 **📖 Full step-by-step guide, with troubleshooting: [docs/INSTALL.md](docs/INSTALL.md)**
 
 **🎬 Video tutorial (about a minute): [docs/WiFi-Connect-Tutorial.mp4](docs/WiFi-Connect-Tutorial.mp4)**, with a [narration script](docs/tutorial-script.md) for adding a voice-over.
+
+**🧪 Demo on a UTAR-style login page: [docs/demo/WiFi-Connect-UTAR-Demo.mp4](docs/demo/WiFi-Connect-UTAR-Demo.mp4)**, the automatic test signing in from install to connected.
 
 The short version:
 
@@ -69,7 +88,7 @@ The short version:
 | **Install** | Open `WifiConnect.apk` on the phone and allow **Install unknown apps** | **No Mac needed:** [Sideloadly](https://sideloadly.io) or [AltStore](https://altstore.io) on a Windows PC, with your Apple ID (or Xcode on a Mac). iTunes must be installed for both, but can't install the app by itself. |
 | **First time** | Set battery to **Unrestricted** so auto sign-in keeps working | Turn on **Developer Mode** and trust your Apple ID under **VPN & Device Management** |
 | **Keep it working** | Nothing to do | Renew every 7 days with a free Apple ID |
-| **Auto sign-in** | Built in, on by default | A Shortcuts automation for `utarwifi` |
+| **Auto sign-in** | Built in, on by default | One tap on utarwifi's login page (see [iPhone on utarwifi](#iphone-on-utarwifi)) |
 
 **Windows laptop too:** download this repository as a ZIP and double-click `windows/Install.cmd`. Your laptop then signs in to `utarwifi` by itself. See [docs/INSTALL.md](docs/INSTALL.md#windows-laptop).
 
@@ -98,15 +117,25 @@ If you'd rather not install anything, the Shortcuts app can send the login form 
 2. Enter your school's **Wi-Fi name**. It's used in the setup guide.
 3. On campus, join the school Wi-Fi and tap the big Wi-Fi circle (**Tap to Connect**).
 
-### Sign in automatically
+### iPhone on utarwifi
 
-In the app, tap **Auto Sign-In › Set Up** for a step-by-step guide. In short:
+Tested on campus: **iOS doesn't let apps use utarwifi until it's signed in**, even with Auto-Login off. Until then, every app (WiFi Connect included) is told the network is down; only iOS's own login page, Safari, and apps with a special Apple permission (given only to large companies) get through. Android and Windows don't have this limit and sign in by themselves.
+
+The quickest way on iPhone, with no typing:
+
+1. In **Settings › Wi-Fi**, tap **ⓘ** next to `utarwifi`: leave **Auto-Login** on, and set **Private Wi-Fi Address** to **Fixed**, so UTAR sees the same phone each time.
+2. When the **Captive Wi-Fi** login page pops up, iPhone's saved password fills in your ID and password. Tick **Remember me** and tap **Log In**.
+3. Once you're signed in, WiFi Connect shows **Connected**, with the speed test, Check Services and stats.
+
+If you use the Shortcuts automation (**Auto Sign-In › Set Up** in the app) and iOS blocks it, it offers to open the login page in Safari, already filled in. In the app, a failed sign-in shows an **Open Login Page** button that does the same.
+
+### Sign in automatically (other campuses)
+
+On networks where iOS lets apps through, the Shortcuts automation signs in by itself. In the app, tap **Auto Sign-In › Set Up** for a step-by-step guide. In short:
 
 1. Open **Shortcuts** › **Automation** › **+**.
 2. Choose **Wi-Fi** and pick your school network, then select **Run Immediately**.
 3. Add the action **Log In to Campus Wi-Fi** (from WiFi Connect).
-
-To stop iOS from showing the login popup as well, go to **Settings › Wi-Fi**, tap **ⓘ** next to the school network and turn off **Auto-Login**.
 
 **Only on the school Wi-Fi:** on iPhone, automatic sign-in only runs for the network you pick in the Shortcuts automation. On Android, tap **Allow** next to **Only on School Wi-Fi** in Settings (twice: first for location, then choose **Allow all the time**, because automatic sign-in runs in the background): the app then reads the Wi-Fi name and never fills in a hotel's or café's login page. Android only shares the Wi-Fi name with location access and Location turned on; the app doesn't use or save your location. Without it, automatic sign-in only fills in a login page on a private campus-style address (like 10.x or 192.168.x) or the last one you used; some hotels use those addresses too, so allowing it is safer. (The Windows tool checks the Wi-Fi name too; when Windows hides it because Location is off, it only fills in login pages on private addresses, so a school login page on a web address needs Location on.)
 
@@ -139,7 +168,8 @@ That's a WPA2/WPA3-Enterprise (802.1X) network, such as eduroam. iOS saves those
 | `android/` | Android app (Kotlin + Jetpack Compose). `PortalLogin.kt` signs in, `HtmlForm.kt` reads the login page, and `AutoLogin.kt` signs in automatically when you join a network. |
 | `windows/` | Auto sign-in for a Windows laptop (PowerShell): `Install.cmd`, `Uninstall.cmd` and `WifiConnect.ps1`. |
 | `.github/workflows/` | Builds the iPhone `.ipa` and Android `.apk`, runs the tests and takes the screenshots. |
-| `scripts/mock_portal.py` | A mock campus login page with two buildings, used by the **Test** workflow (`scripts/*-e2e.sh` and `scripts/windows-e2e.ps1`). |
+| `scripts/mock_portal.py`, `scripts/mock_campus.py` | Mock campus login pages: two buildings, and a campus of six buildings each with its own kind of login page (building F works like UTAR's Sangfor page). Used by the **Test** workflow (`scripts/*-e2e.sh`, `scripts/windows-e2e.ps1`) and the **User journey** workflow (`scripts/*-journey.*`). |
+| `docs/demo/` | The UTAR-style demo video and the test's screenshots. |
 | `scripts/i18n.py` | All translations (English, Malay, Chinese; Japanese and Tamil in `i18n_more.py`) for both apps. Edit the tables, then run it to regenerate the string files. |
 | `scripts/make_app_icon.py` | Draws the app icon (light, dark and tinted) for both apps. |
 | `screenshots/` | Screenshots of both apps, taken automatically in the iOS simulator and Android emulator. |
