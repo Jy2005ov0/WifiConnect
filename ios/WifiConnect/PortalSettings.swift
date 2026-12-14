@@ -20,8 +20,6 @@ enum SettingsKey {
     /// Whether the welcome page (the clock you swipe up) shows when the app opens. On by default.
     static let showWelcome = "showWelcome"
 
-    /// Show the online timer on the Lock Screen and in the Dynamic Island. On by default.
-    static let liveTimer = "liveTimer"
     /// Tell you when the campus Wi-Fi has logged you out. On by default.
     static let alertWhenLoggedOut = "alertWhenLoggedOut"
     /// Remind you to change your password every this many days (0: never).

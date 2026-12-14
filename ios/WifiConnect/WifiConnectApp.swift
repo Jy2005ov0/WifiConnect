@@ -10,7 +10,7 @@ struct WifiConnectApp: App {
     init() {
         NavigationBarStyle.applyAndFollowTextSize()
         UNUserNotificationCenter.current().delegate = NotificationHandler.shared
-        Task { @MainActor in LiveOnline.watchWiFi() }
+        Task { await LiveOnline.removeLeftovers() }
     }
 
     var body: some Scene {

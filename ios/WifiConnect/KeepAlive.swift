@@ -29,14 +29,10 @@ enum KeepAlive {
         // You signed out on purpose: wait until you sign in again.
         guard !UserDefaults.standard.bool(forKey: SettingsKey.signedOutByUser) else { return }
         let status = await WifiStatus.check()
-        if status == .offline {
-            await MainActor.run { LiveOnline.end() }
-        }
         guard status == .loginNeeded else { return }
         if isEnabled, (try? await SignIn.run(.background)) == .loggedIn {
             await Notifier.signedIn()
         } else if alertsEnabled {
-            await MainActor.run { LiveOnline.end() }
             await Notifier.loggedOut()
         }
     }

@@ -375,6 +375,7 @@ TABLE = [
 
 # Text only the iPhone app shows (Shortcuts guide, Face ID, widget, Siri).
 IOS_ONLY = [
+    (None, "Tells you when the campus Wi-Fi signs you out and the app couldn't sign you back in.", "Memberitahu anda apabila Wi-Fi kampus melog keluar anda dan aplikasi tidak dapat log masuk semula.", "在校园 Wi-Fi 将你登出且应用无法帮你重新登录时通知你。"),
     (None, "Stop Online Timer", "Hentikan Pemasa Dalam Talian", "停止在线计时"),
     (None, "Takes the online timer off the Lock Screen and Dynamic Island. Use it in an automation for when you leave the school Wi-Fi.", "Mengeluarkan pemasa dalam talian dari Skrin Kunci dan Dynamic Island. Gunakannya dalam automasi apabila anda meninggalkan Wi-Fi universiti.", "将在线计时从锁定屏幕和灵动岛移除。可用于离开学校 Wi-Fi 时运行的自动化。"),
     (None, "Stop the online timer in ${applicationName}", "Hentikan pemasa dalam talian dalam ${applicationName}", "在 ${applicationName} 中停止在线计时"),

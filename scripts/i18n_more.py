@@ -432,4 +432,5 @@ MORE = {
     "Tap **New Blank Automation**, search for **WiFi Connect**, add **Stop Online Timer** and tap **Done**.": ("**新規の空のオートメーション** をタップし、**WiFi Connect** を検索して **オンラインタイマーを停止** を追加し、**完了** をタップします。", "**New Blank Automation** ஐத் தட்டி, **WiFi Connect** ஐத் தேடி, **ஆன்லைன் டைமரை நிறுத்து** ஐச் சேர்த்து **Done** ஐத் தட்டவும்."),
     "When you leave": ("離れたとき", "நீங்கள் வெளியேறும்போது"),
     "Takes the online timer off the Lock Screen and Dynamic Island as soon as you leave the Wi-Fi, even when WiFi Connect is closed.": ("Wi-Fi から離れるとすぐに、WiFi Connect を閉じていても、ロック画面と Dynamic Island からオンラインタイマーを消します。", "WiFi Connect மூடப்பட்டிருந்தாலும், நீங்கள் Wi-Fi ஐ விட்டு வெளியேறியதும் ஆன்லைன் டைமரைப் பூட்டுத் திரை மற்றும் Dynamic Island இலிருந்து அகற்றும்."),
+    "Tells you when the campus Wi-Fi signs you out and the app couldn't sign you back in.": ("キャンパスの Wi-Fi からサインアウトされ、アプリが再サインインできなかったときに知らせます。", "வளாக Wi-Fi உங்களை வெளியேற்றி, செயலியால் மீண்டும் உள்நுழைய முடியாதபோது தெரிவிக்கும்."),
 }

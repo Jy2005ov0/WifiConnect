@@ -14,7 +14,6 @@ struct SettingsView: View {
     /// The password when Settings opened, to notice a change for the password reminder.
     @State private var originalPassword = Credentials.password
     @AppStorage(SettingsKey.alertWhenLoggedOut) private var alertWhenLoggedOut = true
-    @AppStorage(SettingsKey.liveTimer) private var liveTimer = true
     @AppStorage(SettingsKey.passwordReminderDays) private var reminderDays = 0
 
     @AppStorage(SettingsKey.wifiName) private var wifiName = SettingsKey.defaultWifiName
@@ -136,12 +135,10 @@ struct SettingsView: View {
                 Section {
                     Toggle("Alert When Logged Out", isOn: $alertWhenLoggedOut)
                         .onChange(of: alertWhenLoggedOut) { KeepAlive.schedule() }
-                    Toggle("Online Timer on Lock Screen", isOn: $liveTimer)
-                        .onChange(of: liveTimer) { if !liveTimer { LiveOnline.end() } }
                 } header: {
                     Text("Alerts")
                 } footer: {
-                    Text("Alert When Logged Out tells you when the campus Wi-Fi signs you out and the app couldn't sign you back in. The online timer shows how long you've been connected on the Lock Screen and in the Dynamic Island.")
+                    Text("Tells you when the campus Wi-Fi signs you out and the app couldn't sign you back in.")
                 }
 
                 Section {

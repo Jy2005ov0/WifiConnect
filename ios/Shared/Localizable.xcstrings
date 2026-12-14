@@ -309,34 +309,6 @@
         }
       }
     },
-    "Alert When Logged Out tells you when the campus Wi-Fi signs you out and the app couldn't sign you back in. The online timer shows how long you've been connected on the Lock Screen and in the Dynamic Island.": {
-      "localizations": {
-        "ms": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Maklumkan Apabila Dilog Keluar memberitahu anda apabila Wi-Fi kampus melog keluar anda dan aplikasi tidak dapat log masuk semula. Pemasa dalam talian menunjukkan tempoh anda bersambung pada Skrin Kunci dan di Dynamic Island."
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "“被登出时提醒”会在校园 Wi-Fi 将你登出且应用无法帮你重新登录时通知你。在线计时器会在锁定屏幕和灵动岛上显示你已连接多久。"
-          }
-        },
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "「ログアウト時に通知」は、キャンパスの Wi-Fi からサインアウトされ、アプリが再サインインできなかったときに知らせます。オンラインタイマーは、接続している時間をロック画面と Dynamic Island に表示します。"
-          }
-        },
-        "ta": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "வளாக Wi-Fi உங்களை வெளியேற்றி, செயலியால் மீண்டும் உள்நுழைய முடியாதபோது \"வெளியேற்றப்படும்போது எச்சரி\" தெரிவிக்கும். நீங்கள் எவ்வளவு நேரம் இணைந்திருக்கிறீர்கள் என்பதை ஆன்லைன் டைமர் பூட்டுத் திரையிலும் Dynamic Island இலும் காட்டும்."
-          }
-        }
-      }
-    },
     "Alerts": {
       "localizations": {
         "ms": {
@@ -2661,34 +2633,6 @@
         }
       }
     },
-    "Make another automation: tap **+**, choose **Wi-Fi**, pick %@ and select **Is Left** instead of **Is Joined**.": {
-      "localizations": {
-        "ms": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Buat automasi lain: ketik **+**, pilih **Wi-Fi**, pilih %@ dan pilih **Ditinggalkan** dan bukannya **Disertai**."
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "再创建一个自动化：点按 **+**，选择**无线局域网**，选取 %@，然后选择**离开**而不是**加入**。"
-          }
-        },
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "もう1つオートメーションを作ります：**+** をタップし、**Wi-Fi** を選んで %@ を選び、**接続** ではなく **接続解除** を選択します。"
-          }
-        },
-        "ta": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "மற்றொரு தன்னியக்கத்தை உருவாக்கவும்: **+** ஐத் தட்டி, **Wi-Fi** ஐத் தேர்ந்தெடுத்து, %@ ஐத் தேர்வு செய்து, **Is Joined** என்பதற்குப் பதிலாக **Is Left** ஐத் தேர்ந்தெடுக்கவும்."
-          }
-        }
-      }
-    },
     "Method": {
       "localizations": {
         "ms": {
@@ -3161,34 +3105,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "இணைப்பு நேரம்"
-          }
-        }
-      }
-    },
-    "Online Timer on Lock Screen": {
-      "localizations": {
-        "ms": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Pemasa Dalam Talian pada Skrin Kunci"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "锁定屏幕上的在线计时"
-          }
-        },
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "ロック画面のオンラインタイマー"
-          }
-        },
-        "ta": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "பூட்டுத் திரையில் ஆன்லைன் டைமர்"
           }
         }
       }
@@ -5153,34 +5069,6 @@
         }
       }
     },
-    "Stop Online Timer": {
-      "localizations": {
-        "ms": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Hentikan Pemasa Dalam Talian"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "停止在线计时"
-          }
-        },
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "オンラインタイマーを停止"
-          }
-        },
-        "ta": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "ஆன்லைன் டைமரை நிறுத்து"
-          }
-        }
-      }
-    },
     "Student ID": {
       "localizations": {
         "ms": {
@@ -5349,62 +5237,6 @@
         }
       }
     },
-    "Takes the online timer off the Lock Screen and Dynamic Island as soon as you leave the Wi-Fi, even when WiFi Connect is closed.": {
-      "localizations": {
-        "ms": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Mengeluarkan pemasa dalam talian dari Skrin Kunci dan Dynamic Island sebaik sahaja anda meninggalkan Wi-Fi, walaupun WiFi Connect ditutup."
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "离开 Wi-Fi 后立即将在线计时从锁定屏幕和灵动岛移除，即使 WiFi Connect 已关闭。"
-          }
-        },
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Wi-Fi から離れるとすぐに、WiFi Connect を閉じていても、ロック画面と Dynamic Island からオンラインタイマーを消します。"
-          }
-        },
-        "ta": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "WiFi Connect மூடப்பட்டிருந்தாலும், நீங்கள் Wi-Fi ஐ விட்டு வெளியேறியதும் ஆன்லைன் டைமரைப் பூட்டுத் திரை மற்றும் Dynamic Island இலிருந்து அகற்றும்."
-          }
-        }
-      }
-    },
-    "Takes the online timer off the Lock Screen and Dynamic Island. Use it in an automation for when you leave the school Wi-Fi.": {
-      "localizations": {
-        "ms": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Mengeluarkan pemasa dalam talian dari Skrin Kunci dan Dynamic Island. Gunakannya dalam automasi apabila anda meninggalkan Wi-Fi universiti."
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "将在线计时从锁定屏幕和灵动岛移除。可用于离开学校 Wi-Fi 时运行的自动化。"
-          }
-        },
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "ロック画面と Dynamic Island からオンラインタイマーを消します。学校の Wi-Fi から離れたときのオートメーションで使います。"
-          }
-        },
-        "ta": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "ஆன்லைன் டைமரைப் பூட்டுத் திரை மற்றும் Dynamic Island இலிருந்து அகற்றும். பள்ளி Wi-Fi ஐ விட்டு வெளியேறும்போது இயங்கும் தன்னியக்கத்தில் பயன்படுத்தவும்."
-          }
-        }
-      }
-    },
     "Talking to your school's login page.": {
       "localizations": {
         "ms": {
@@ -5513,34 +5345,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "**புதிய வெற்றுத் தன்னியக்கம்** என்பதைத் தட்டி, **WiFi Connect** எனத் தேடி **வளாக Wi-Fi-இல் உள்நுழை** என்பதைச் சேர்க்கவும்."
-          }
-        }
-      }
-    },
-    "Tap **New Blank Automation**, search for **WiFi Connect**, add **Stop Online Timer** and tap **Done**.": {
-      "localizations": {
-        "ms": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Ketik **Automasi Kosong Baharu**, cari **WiFi Connect**, tambah **Hentikan Pemasa Dalam Talian** dan ketik **Selesai**."
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "点按**新建空白自动化**，搜索 **WiFi Connect**，添加**停止在线计时**，然后点按**完成**。"
-          }
-        },
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "**新規の空のオートメーション** をタップし、**WiFi Connect** を検索して **オンラインタイマーを停止** を追加し、**完了** をタップします。"
-          }
-        },
-        "ta": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "**New Blank Automation** ஐத் தட்டி, **WiFi Connect** ஐத் தேடி, **ஆன்லைன் டைமரை நிறுத்து** ஐச் சேர்த்து **Done** ஐத் தட்டவும்."
           }
         }
       }
@@ -5709,6 +5513,34 @@
           "stringUnit": {
             "state": "translated",
             "value": "வளாக Wi-Fi-இல் உள்நுழையத் தட்டவும்."
+          }
+        }
+      }
+    },
+    "Tells you when the campus Wi-Fi signs you out and the app couldn't sign you back in.": {
+      "localizations": {
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Memberitahu anda apabila Wi-Fi kampus melog keluar anda dan aplikasi tidak dapat log masuk semula."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "在校园 Wi-Fi 将你登出且应用无法帮你重新登录时通知你。"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "キャンパスの Wi-Fi からサインアウトされ、アプリが再サインインできなかったときに知らせます。"
+          }
+        },
+        "ta": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "வளாக Wi-Fi உங்களை வெளியேற்றி, செயலியால் மீண்டும் உள்நுழைய முடியாதபோது தெரிவிக்கும்."
           }
         }
       }
@@ -6577,34 +6409,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "வட்டம் பச்சையாக மாறும்போது இணையம் வேலை செய்யும். வெளியேற விரும்பும்போது பச்சை வட்டத்தைத் தட்டவும்."
-          }
-        }
-      }
-    },
-    "When you leave": {
-      "localizations": {
-        "ms": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Apabila anda pergi"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "离开时"
-          }
-        },
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "離れたとき"
-          }
-        },
-        "ta": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "நீங்கள் வெளியேறும்போது"
           }
         }
       }

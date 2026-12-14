@@ -15,7 +15,7 @@
 			</array>
 		</dict>
 	</array>
-	<!-- The online timer on the Lock Screen and in the Dynamic Island. -->
+	<!-- Only to take away the online timer left on the Lock Screen by earlier versions. -->
 	<key>NSSupportsLiveActivities</key>
 	<true/>
 	<key>NSFaceIDUsageDescription</key>

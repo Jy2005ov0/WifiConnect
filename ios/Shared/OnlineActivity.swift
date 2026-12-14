@@ -1,7 +1,8 @@
 import ActivityKit
 import Foundation
 
-/// The live "Connected · 1:12:05" timer on the Lock Screen and in the Dynamic Island.
+/// The online timer earlier versions showed on the Lock Screen and in the Dynamic Island.
+/// Kept only so the app can take away one still showing from before the update.
 struct OnlineActivityAttributes: ActivityAttributes {
     struct ContentState: Codable, Hashable {
         /// When you were signed in.
