@@ -1,5 +1,6 @@
 import ActivityKit
 import Foundation
+import Network
 
 /// Starts and ends the online timer on the Lock Screen and in the Dynamic Island.
 @MainActor
@@ -26,8 +27,30 @@ enum LiveOnline {
 
     /// Takes the timer away: signed out, or off the Wi-Fi.
     static func end() {
+        Task { await endNow() }
+    }
+
+    /// Takes the timer away and waits until it has gone (for Shortcuts, which may stop the app soon after).
+    static func endNow() async {
         for activity in Activity<OnlineActivityAttributes>.activities {
-            Task { await activity.end(nil, dismissalPolicy: .immediate) }
+            await activity.end(nil, dismissalPolicy: .immediate)
         }
     }
+
+    private static let monitor = NWPathMonitor(requiredInterfaceType: .wifi)
+
+    /// While the app is running, even in the background: when the Wi-Fi goes (you've left the
+    /// campus), take the timer away straight away.
+    static func watchWiFi() {
+        monitor.pathUpdateHandler = { path in
+            guard path.status == .unsatisfied else { return }
+            Task { @MainActor in
+                guard !Activity<OnlineActivityAttributes>.activities.isEmpty else { return }
+                await endNow()
+            }
+        }
+        monitor.start(queue: DispatchQueue(label: queueName))
+    }
+
+    private static let queueName = "com.wificonnect.wifiwatch"
 }

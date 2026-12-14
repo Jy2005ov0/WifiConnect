@@ -375,6 +375,13 @@ TABLE = [
 
 # Text only the iPhone app shows (Shortcuts guide, Face ID, widget, Siri).
 IOS_ONLY = [
+    (None, "Stop Online Timer", "Hentikan Pemasa Dalam Talian", "停止在线计时"),
+    (None, "Takes the online timer off the Lock Screen and Dynamic Island. Use it in an automation for when you leave the school Wi-Fi.", "Mengeluarkan pemasa dalam talian dari Skrin Kunci dan Dynamic Island. Gunakannya dalam automasi apabila anda meninggalkan Wi-Fi universiti.", "将在线计时从锁定屏幕和灵动岛移除。可用于离开学校 Wi-Fi 时运行的自动化。"),
+    (None, "Stop the online timer in ${applicationName}", "Hentikan pemasa dalam talian dalam ${applicationName}", "在 ${applicationName} 中停止在线计时"),
+    (None, "Make another automation: tap **+**, choose **Wi-Fi**, pick {0} and select **Is Left** instead of **Is Joined**.", "Buat automasi lain: ketik **+**, pilih **Wi-Fi**, pilih {0} dan pilih **Ditinggalkan** dan bukannya **Disertai**.", "再创建一个自动化：点按 **+**，选择**无线局域网**，选取 {0}，然后选择**离开**而不是**加入**。"),
+    (None, "Tap **New Blank Automation**, search for **WiFi Connect**, add **Stop Online Timer** and tap **Done**.", "Ketik **Automasi Kosong Baharu**, cari **WiFi Connect**, tambah **Hentikan Pemasa Dalam Talian** dan ketik **Selesai**.", "点按**新建空白自动化**，搜索 **WiFi Connect**，添加**停止在线计时**，然后点按**完成**。"),
+    (None, "When you leave", "Apabila anda pergi", "离开时"),
+    (None, "Takes the online timer off the Lock Screen and Dynamic Island as soon as you leave the Wi-Fi, even when WiFi Connect is closed.", "Mengeluarkan pemasa dalam talian dari Skrin Kunci dan Dynamic Island sebaik sahaja anda meninggalkan Wi-Fi, walaupun WiFi Connect ditutup.", "离开 Wi-Fi 后立即将在线计时从锁定屏幕和灵动岛移除，即使 WiFi Connect 已关闭。"),
     (None, "iPhone isn't letting apps use this Wi-Fi yet. Open the login page to sign in?", "iPhone belum membenarkan aplikasi menggunakan Wi-Fi ini. Buka halaman log masuk untuk log masuk?", "iPhone 暂时不让应用使用此 Wi-Fi。打开登录页面进行登录？"),
     (None, "Couldn't reach the Wi-Fi. If you're on the school Wi-Fi, iPhone may be keeping apps off it until you sign in: turn off Auto-Login for it in Settings › Wi-Fi › ⓘ, or tap Open Login Page.", "Tidak dapat mencapai Wi-Fi. Jika anda menggunakan Wi-Fi universiti, iPhone mungkin menghalang aplikasi daripadanya sehingga anda log masuk: matikan Log Masuk Auto untuknya dalam Tetapan › Wi-Fi › ⓘ, atau ketik Buka Halaman Log Masuk.", "无法连接 Wi-Fi。如果你连接的是学校 Wi-Fi，iPhone 可能在你登录前不让应用使用它：请在“设置 › 无线局域网 › ⓘ”中关闭它的“自动登录”，或点按“打开登录页面”。"),
     (None, "Open Login Page", "Buka Halaman Log Masuk", "打开登录页面"),

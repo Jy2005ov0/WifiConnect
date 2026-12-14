@@ -31,6 +31,19 @@ struct LogInIntent: AppIntent, ForegroundContinuableIntent {
     }
 }
 
+/// Takes the online timer off the Lock Screen and Dynamic Island: for a Shortcuts automation
+/// that runs when you leave the school Wi-Fi, even with the app closed.
+struct StopOnlineTimerIntent: AppIntent {
+    static var title: LocalizedStringResource = "Stop Online Timer"
+    static var description = IntentDescription("Takes the online timer off the Lock Screen and Dynamic Island. Use it in an automation for when you leave the school Wi-Fi.")
+    static var openAppWhenRun: Bool = false
+
+    func perform() async throws -> some IntentResult {
+        await LiveOnline.endNow()
+        return .result()
+    }
+}
+
 struct WifiConnectShortcuts: AppShortcutsProvider {
     static var appShortcuts: [AppShortcut] {
         AppShortcut(
@@ -41,6 +54,12 @@ struct WifiConnectShortcuts: AppShortcutsProvider {
             ],
             shortTitle: "Log In",
             systemImageName: "wifi"
+        )
+        AppShortcut(
+            intent: StopOnlineTimerIntent(),
+            phrases: ["Stop the online timer in \(.applicationName)"],
+            shortTitle: "Stop Online Timer",
+            systemImageName: "timer"
         )
     }
 }

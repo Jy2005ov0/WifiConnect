@@ -39,6 +39,16 @@ struct AutomationGuideView: View {
                 }
 
                 Section {
+                    Step(number: 1, text: "Make another automation: tap **+**, choose **Wi-Fi**, pick \(networkName) and select **Is Left** instead of **Is Joined**.")
+                    Step(number: 2, text: "Select **Run Immediately**, then tap **Next**.")
+                    Step(number: 3, text: "Tap **New Blank Automation**, search for **WiFi Connect**, add **Stop Online Timer** and tap **Done**.")
+                } header: {
+                    Text("When you leave")
+                } footer: {
+                    Text("Takes the online timer off the Lock Screen and Dynamic Island as soon as you leave the Wi-Fi, even when WiFi Connect is closed.")
+                }
+
+                Section {
                     Label {
                         Text("To stop the login page from popping up, open **Settings › Wi-Fi**, tap **ⓘ** next to \(networkName) and turn off **Auto-Login**.")
                     } icon: {
