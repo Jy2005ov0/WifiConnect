@@ -37,9 +37,22 @@ jobs:
           { brew tap wix/brew && brew install wix/brew/applesimutils; } > /tmp/applesimutils.log 2>&1 \
             || { echo "applesimutils install failed"; tail -30 /tmp/applesimutils.log; exit 1; }
 
+      - name: Build TapIn for the simulator
+        working-directory: ios
+        run: |
+          xcodebuild build \
+            -project WifiConnect.xcodeproj \
+            -target WifiConnect \
+            -configuration Debug \
+            -sdk iphonesimulator \
+            SYMROOT="$PWD/build-tapin" \
+            CODE_SIGNING_ALLOWED=NO \
+            APP_BUNDLE_ID=com.yourname.TapIn APP_DISPLAY_NAME=TapIn APP_ICON_NAME=AppIconTapIn APP_VARIANT=TAPIN
+
       - name: Take screenshots
         run: |
           bash scripts/ios-screenshots.sh ios/build/Debug-iphonesimulator/WifiConnect.app
+          bash scripts/tapin-screenshots.sh ios ios/build-tapin/Debug-iphonesimulator/WifiConnect.app
           echo "applesimutils: $(command -v applesimutils || echo missing)"
           tail -15 /tmp/applesimutils.log 2>/dev/null || true
 
@@ -62,7 +75,10 @@ jobs:
 
       - name: Build debug APK
         working-directory: android
-        run: ./gradlew --no-daemon assembleDebug
+        run: |
+          ./gradlew --no-daemon assembleDebug -PtapIn
+          cp app/build/outputs/apk/debug/app-debug.apk ../tapin-debug.apk
+          ./gradlew --no-daemon assembleDebug
 
       - name: Enable KVM
         run: |
@@ -78,7 +94,9 @@ jobs:
           arch: x86_64
           profile: pixel_7
           disable-animations: true
-          script: bash scripts/android-screenshots.sh android/app/build/outputs/apk/debug/app-debug.apk
+          script: |
+            bash scripts/android-screenshots.sh android/app/build/outputs/apk/debug/app-debug.apk
+            bash scripts/tapin-screenshots.sh android tapin-debug.apk
 
       - uses: actions/upload-artifact@v4
         with:
