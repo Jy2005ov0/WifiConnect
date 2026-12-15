@@ -95,8 +95,6 @@ final class ServiceCheck {
 
 struct ServiceCheckView: View {
     @State private var check = ServiceCheck()
-    /// False when pushed from TapIn's Tools page, which has a back button.
-    var showsDone = true
     @AppStorage(AccentChoice.storageKey) private var accent: AccentChoice = .blue
     @Environment(\.dismiss) private var dismiss
 
@@ -153,10 +151,8 @@ struct ServiceCheckView: View {
         .navigationTitle("Check Services")
         .navigationBarTitleDisplayMode(.inline)
         .toolbar {
-            if showsDone {
-                ToolbarItem(placement: .confirmationAction) {
-                    Button("Done") { dismiss() }.fontWeight(.semibold)
-                }
+            ToolbarItem(placement: .confirmationAction) {
+                Button("Done") { dismiss() }.fontWeight(.semibold)
             }
         }
         .sensoryFeedback(trigger: check.isRunning) { old, new in old && !new ? .success : nil }

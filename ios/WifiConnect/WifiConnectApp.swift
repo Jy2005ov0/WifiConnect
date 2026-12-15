@@ -15,14 +15,7 @@ struct WifiConnectApp: App {
 
     var body: some Scene {
         WindowGroup {
-            Group {
-                // TapIn (the Lecture 3 layout) or WiFi Connect, chosen when the app is built.
-                if AppVariant.isTapIn {
-                    TapInRootView()
-                } else {
-                    ContentView()
-                }
-            }
+            ContentView()
                 .tint(accent.color)
                 .onAppear { appearance.apply() }
                 .onChange(of: appearance) { appearance.apply(animated: true) }

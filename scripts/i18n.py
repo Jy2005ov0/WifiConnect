@@ -281,32 +281,6 @@ TABLE = [
     ("logged_out_body", "The campus Wi-Fi signed you out. Tap to sign in again.", "Wi-Fi kampus telah melog keluar anda. Ketik untuk log masuk semula.", "校园 Wi-Fi 已将你登出。点按以重新登录。"),
     ("reminder_title", "Time to change your password?", "Masa untuk menukar kata laluan?", "该更改密码了吗？"),
     ("timer_channel", "Online timer", "Pemasa dalam talian", "在线计时"),
-    ("tapin_best_spot", "{0} is fastest, {1} Mbps", "{0} paling laju, {1} Mbps", "{0} 最快，{1} Mbps"),
-    ("tapin_howto_detail", "6 short steps", "6 langkah ringkas", "6 个简单步骤"),
-    ("tab_activity", "Activity", "Aktiviti", "活动"),
-    ("step_finding_detail", "Asking the Wi-Fi where to sign in", "Bertanya Wi-Fi di mana untuk log masuk", "正在向 Wi-Fi 询问登录位置"),
-    ("tapin_best_spots", "Best Spots on Campus", "Tempat Terbaik di Kampus", "校园最佳地点"),
-    ("tapin_services_detail", "Check Google, Teams, the UTAR Portal…", "Semak Google, Teams, Portal UTAR…", "检查 Google、Teams、UTAR 门户…"),
-    ("tapin_check_wifi", "Check the Wi-Fi", "Semak Wi-Fi", "检查 Wi-Fi"),
-    ("step_checking", "Checking the internet", "Menyemak internet", "正在检查网络"),
-    ("step_finding", "Finding the login page", "Mencari halaman log masuk", "正在查找登录页面"),
-    ("step_found", "Found the login page", "Halaman log masuk ditemui", "已找到登录页面"),
-    ("tab_home", "Home", "Utama", "主页"),
-    ("tapin_ip", "IP {0} · tap to copy", "IP {0} · ketik untuk salin", "IP {0} · 点按复制"),
-    ("in_progress", "In Progress", "Sedang Berjalan", "进行中"),
-    ("tapin_ready_detail", "Join your school's Wi-Fi, then tap Connect.", "Sertai Wi-Fi universiti anda, kemudian ketik Sambung.", "连接学校的 Wi-Fi，然后点按“连接”。"),
-    ("tapin_last_speed", "Last Speed", "Kelajuan Terakhir", "上次速度"),
-    ("tapin_last", "Last: {0}", "Terakhir: {0}", "上次：{0}"),
-    ("tapin_spots_empty", "Name where you are after a speed test", "Namakan lokasi anda selepas ujian kelajuan", "测速后命名你所在的位置"),
-    ("tapin_speed_detail", "Ping, download and upload", "Ping, muat turun dan muat naik", "延迟、下载和上传"),
-    ("step_signing_detail", "Sending your student ID and password", "Menghantar ID pelajar dan kata laluan anda", "正在发送你的学号和密码"),
-    ("tapin_faster_detail", "Shortcut and Remember me", "Pintasan dan Ingat saya", "快捷指令和“记住我”"),
-    ("tapin_faster", "Sign In Faster", "Log Masuk Lebih Pantas", "更快登录"),
-    ("step_signing", "Signing in as {0}", "Log masuk sebagai {0}", "正在以 {0} 登录"),
-    ("step_of", "Step {0:d} of 3", "Langkah {0:d} daripada 3", "第 {0:d} 步，共 3 步"),
-    ("step_checking_detail", "Then the button turns green", "Kemudian butang bertukar hijau", "然后按钮会变成绿色"),
-    ("this_week", "This Week", "Minggu Ini", "本周"),
-    ("tab_tools", "Tools", "Alatan", "工具"),
     ("speed_title", "Speed", "Kelajuan", "速度"),
     ("speed_test", "Test", "Uji", "测试"),
     ("speed_testing", "Testing…", "Menguji…", "正在测试…"),
@@ -502,10 +476,9 @@ def write_android():
         for row in TABLE:
             if row[0] is None:
                 continue
-            # The app's name comes from the build (WiFi Connect, or TapIn with -PtapIn).
-            if row[0] == "app_name":
+            extra = ' translatable="false"' if row[0] == "app_name" and column == 1 else ""
+            if row[0] == "app_name" and column != 1:
                 continue
-            extra = ""
             lines.append(f'    <string name="{row[0]}"{extra}>{android_format(row[column])}</string>')
         lines.append("</resources>")
         path = res / folder / "strings.xml"

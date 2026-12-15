@@ -53,10 +53,8 @@ final class ConnectionModel {
     /// - Parameter automatic: When the app signs in on its own (e.g. on launch), stay quiet if there's no Wi-Fi.
     func connect(automatic: Bool = false, trigger: SignInTrigger? = nil) async {
         guard state != .working else { return }
-        SignInProgress.shared.reset()
         state = .working
         failedSigningOut = false
-        defer { SignInProgress.shared.reset() }
         do {
             let outcome = try await SignIn.run(trigger ?? (automatic ? .automatic : .app))
             signedInByApp = outcome == .loggedIn
@@ -67,9 +65,6 @@ final class ConnectionModel {
         } catch LoginError.notOnWiFi(_) where automatic {
             state = .idle
         } catch LoginError.notSchoolPortal {
-            state = .idle
-        } catch _ where Task.isCancelled {
-            // Cancelled from TapIn's Cancel button.
             state = .idle
         } catch {
             state = .failed(error.localizedDescription)

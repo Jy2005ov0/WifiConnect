@@ -50,22 +50,11 @@ class ConnectionViewModel(application: Application) : AndroidViewModel(applicati
         }
     }
 
-    private var job: kotlinx.coroutines.Job? = null
-
-    /** Stops a sign-in in progress (TapIn's Cancel button) and goes back to Ready. */
-    fun cancel() {
-        job?.cancel()
-        job = null
-        SignInProgress.reset()
-        state = ConnectionState.Idle
-    }
-
     /** @param automatic When the app signs in on its own (e.g. on launch), stay quiet if there's no Wi-Fi. */
     fun connect(automatic: Boolean = false) {
         if (state == ConnectionState.Working) return
-        SignInProgress.reset()
         state = ConnectionState.Working
-        job = viewModelScope.launch {
+        viewModelScope.launch {
             state = try {
                 when (PortalLogin.logIn(getApplication(), trigger = if (automatic) SignInTrigger.AUTOMATIC else SignInTrigger.APP)) {
                     LoginOutcome.ALREADY_ONLINE -> ConnectionState.Connected(getApplication<Application>().getString(R.string.result_already_online))
@@ -83,7 +72,6 @@ class ConnectionViewModel(application: Application) : AndroidViewModel(applicati
             } catch (e: LoginError) {
                 ConnectionState.Failed(e.describe(getApplication()))
             }
-            SignInProgress.reset()
             // The end-to-end test reads this from logcat.
             if (BuildConfig.DEBUG) android.util.Log.i("WifiConnect", "Result: $state")
         }

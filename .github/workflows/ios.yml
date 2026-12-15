@@ -1,6 +1,6 @@
 name: Build iPhone app
 
-# Builds unsigned WifiConnect.ipa and TapIn.ipa on a GitHub-hosted Mac, so no Mac is needed.
+# Builds an unsigned WifiConnect.ipa on a GitHub-hosted Mac, so no Mac is needed.
 # Sign and install it from Windows with Sideloadly (see README).
 on:
   push:
@@ -18,56 +18,41 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      # Two apps from the same code: WiFi Connect, and TapIn with the Lecture 3 design
-      # (its own name, icon and bundle ID, so both can be installed side by side).
-      - name: Build apps
+      - name: Build app
         working-directory: ios
         run: |
-          build() {
-            xcodebuild build \
-              -project WifiConnect.xcodeproj \
-              -target WifiConnect \
-              -configuration Release \
-              -sdk iphoneos \
-              SYMROOT="$PWD/$1" \
-              CODE_SIGNING_ALLOWED=NO \
-              CODE_SIGNING_REQUIRED=NO \
-              CODE_SIGN_IDENTITY="" \
-              "${@:2}"
-          }
-          build build
-          build build-tapin APP_BUNDLE_ID=com.yourname.TapIn APP_DISPLAY_NAME=TapIn \
-            APP_ICON_NAME=AppIconTapIn APP_VARIANT=TAPIN
+          xcodebuild build \
+            -project WifiConnect.xcodeproj \
+            -target WifiConnect \
+            -configuration Release \
+            -sdk iphoneos \
+            SYMROOT="$PWD/build" \
+            CODE_SIGNING_ALLOWED=NO \
+            CODE_SIGNING_REQUIRED=NO \
+            CODE_SIGN_IDENTITY=""
 
-      - name: Package IPAs
+      - name: Package IPA
         working-directory: ios
         run: |
-          package() {
-            local APP=$1/Release-iphoneos/WifiConnect.app name=$2
-            # Sign every part with a placeholder signature, the widget first, so the .ipa is complete
-            # and consistent. Sideloadly and AltStore replace it with your Apple ID's signature; a fully
-            # unsigned app with a widget inside made some installs fail ("integrity could not be verified").
-            for part in "$APP"/PlugIns/*.appex; do codesign --force --sign - --timestamp=none "$part"; done
-            codesign --force --sign - --timestamp=none "$APP"
-            codesign --verify --deep --strict --verbose=2 "$APP"
-            # Show what the iPad checks: device families (1 = iPhone, 2 = iPad) and the minimum version,
-            # and which app this is.
-            for plist in "$APP/Info.plist" "$APP"/PlugIns/*.appex/Info.plist; do
-              echo "$plist: $(plutil -extract CFBundleIdentifier raw "$plist"), devices $(plutil -extract UIDeviceFamily json -o - "$plist"), minimum $(plutil -extract MinimumOSVersion raw "$plist")"
-            done
-            rm -rf Payload && mkdir Payload
-            cp -R "$APP" Payload/
-            zip -qry "$name.ipa" Payload
-          }
-          package build WifiConnect
-          package build-tapin TapIn
+          APP=build/Release-iphoneos/WifiConnect.app
+          # Sign every part with a placeholder signature, the widget first, so the .ipa is complete
+          # and consistent. Sideloadly and AltStore replace it with your Apple ID's signature; a fully
+          # unsigned app with a widget inside made some installs fail ("integrity could not be verified").
+          for part in "$APP"/PlugIns/*.appex; do codesign --force --sign - --timestamp=none "$part"; done
+          codesign --force --sign - --timestamp=none "$APP"
+          codesign --verify --deep --strict --verbose=2 "$APP"
+          # Show what the iPad checks: device families (1 = iPhone, 2 = iPad) and the minimum version.
+          for plist in "$APP/Info.plist" "$APP"/PlugIns/*.appex/Info.plist; do
+            echo "$plist: devices $(plutil -extract UIDeviceFamily json -o - "$plist"), minimum $(plutil -extract MinimumOSVersion raw "$plist")"
+          done
+          mkdir Payload
+          cp -R "$APP" Payload/
+          zip -qry WifiConnect.ipa Payload
 
       - uses: actions/upload-artifact@v4
         with:
           name: WifiConnect-ipa
-          path: |
-            ios/WifiConnect.ipa
-            ios/TapIn.ipa
+          path: ios/WifiConnect.ipa
 
       # Also put it on the "Latest build" release, so anyone can download it without a GitHub
       # account, and it doesn't expire like the artifact above (90 days).
@@ -78,6 +63,6 @@ jobs:
           gh release view latest > /dev/null 2>&1 ||
             gh release create latest --title "Latest build" --notes "Download WifiConnect.ipa (iPhone, install with Sideloadly or AltStore from a Windows PC: no Mac needed) or WifiConnect.apk (Android). Step-by-step guide: docs/INSTALL.md" ||
             sleep 10 # The other platform's build may have just created it.
-          gh release upload latest ios/WifiConnect.ipa ios/TapIn.ipa --clobber
+          gh release upload latest ios/WifiConnect.ipa --clobber
           # Just one iPhone file: remove the copy without the widget that earlier builds also published.
           gh release delete-asset latest WifiConnect-NoWidget.ipa --yes 2>/dev/null || true

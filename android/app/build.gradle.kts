@@ -4,23 +4,16 @@ plugins {
     id("org.jetbrains.kotlin.plugin.compose")
 }
 
-// `-PtapIn` builds TapIn, the second app with the Lecture 3 design, from the same code. It installs
-// next to WiFi Connect (its own ID, name and icon), and keeps its own settings and password.
-val tapIn = project.hasProperty("tapIn")
-
 android {
     namespace = "com.wificonnect.app"
     compileSdk = 35
 
     defaultConfig {
-        applicationId = if (tapIn) "com.wificonnect.tapin" else "com.wificonnect.app"
+        applicationId = "com.wificonnect.app"
         minSdk = 28
         targetSdk = 35
         versionCode = 1
         versionName = "1.0"
-        buildConfigField("boolean", "TAPIN", tapIn.toString())
-        resValue("string", "app_name", if (tapIn) "TapIn" else "WiFi Connect")
-        manifestPlaceholders["appIcon"] = if (tapIn) "@mipmap/ic_launcher_tapin" else "@mipmap/ic_launcher"
     }
 
     // A fixed release key (from the repository's secrets, see docs/INSTALL.md) lets new versions

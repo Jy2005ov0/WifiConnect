@@ -75,7 +75,6 @@ class PortalLogin(private val network: Network) {
     ): LoginOutcome =
         withContext(Dispatchers.IO) {
             if (studentId.isEmpty() || password.isEmpty()) throw LoginError.MissingCredentials
-            SignInProgress.report(SignInProgress.Step.FINDING)
 
             // Sign-ins you didn't start yourself can begin as the Wi-Fi joins, before it carries
             // anything: keep trying for a few seconds before giving up.
@@ -89,11 +88,9 @@ class PortalLogin(private val network: Network) {
                 ?: return@withContext LoginOutcome.ALREADY_ONLINE
             trace.portalUrl = page.url
             if (allowPortal != null && !allowPortal(page.url)) throw LoginError.NotSchoolPortal
-            SignInProgress.report(SignInProgress.Step.SIGNING_IN, page.url.host)
 
             if (!settings.useCustomPortal && SangforPortal.isSangfor(page.url)) {
                 sangforLogIn(page.url, studentId, password)
-                SignInProgress.report(SignInProgress.Step.CHECKING)
                 repeat(4) { attempt ->
                     if (attempt > 0) delay(1_500)
                     if (runCatching { probe() }.getOrNull() == ProbeResult.Online) return@withContext LoginOutcome.LOGGED_IN
@@ -137,7 +134,6 @@ class PortalLogin(private val network: Network) {
             }
 
             // Give the network a moment to let us through, then confirm.
-            SignInProgress.report(SignInProgress.Step.CHECKING)
             repeat(4) { attempt ->
                 if (attempt > 0) delay(1_500)
                 if (runCatching { probe() }.getOrNull() == ProbeResult.Online) return@withContext LoginOutcome.LOGGED_IN

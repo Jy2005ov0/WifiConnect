@@ -3,8 +3,6 @@ import SwiftUI
 /// The speed test page: a live gauge, then ping, jitter, download and upload results.
 struct SpeedTestView: View {
     let test: SpeedTest
-    /// False when pushed from TapIn's Tools page, which has a back button.
-    var showsDone = true
     @Environment(\.dismiss) private var dismiss
     @AppStorage(AccentChoice.storageKey) private var accent: AccentChoice = .blue
 
@@ -84,14 +82,12 @@ struct SpeedTestView: View {
                 }
                 .accessibilityLabel("Speed History")
             }
-            if showsDone {
-                ToolbarItem(placement: .confirmationAction) {
-                    Button("Done") {
-                        test.stop()
-                        dismiss()
-                    }
-                    .fontWeight(.semibold)
+            ToolbarItem(placement: .confirmationAction) {
+                Button("Done") {
+                    test.stop()
+                    dismiss()
                 }
+                .fontWeight(.semibold)
             }
         }
         .sensoryFeedback(trigger: test.phase) { _, new in new == .done ? .success : nil }
