@@ -61,3 +61,5 @@ jobs:
             gh release create latest --title "Latest build" --notes "Download WifiConnect.ipa (iPhone, install with Sideloadly or AltStore from a Windows PC: no Mac needed) or WifiConnect.apk (Android). Step-by-step guide: docs/INSTALL.md" ||
             sleep 10 # The other platform's build may have just created it.
           gh release upload latest WifiConnect.apk --clobber
+          # TapIn, the second app, was removed: take its file off the release too.
+          gh release delete-asset latest TapIn.apk --yes 2>/dev/null || true
