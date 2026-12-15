@@ -476,9 +476,10 @@ def write_android():
         for row in TABLE:
             if row[0] is None:
                 continue
-            extra = ' translatable="false"' if row[0] == "app_name" and column == 1 else ""
-            if row[0] == "app_name" and column != 1:
+            # The app's name comes from the build (WiFi Connect, or TapIn with -PtapIn).
+            if row[0] == "app_name":
                 continue
+            extra = ""
             lines.append(f'    <string name="{row[0]}"{extra}>{android_format(row[column])}</string>')
         lines.append("</resources>")
         path = res / folder / "strings.xml"

@@ -42,15 +42,19 @@ jobs:
           SIGNING_STORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
           SIGNING_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
           SIGNING_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
-        run: ./gradlew --no-daemon assembleRelease
-
-      - name: Rename APK
-        run: cp app/build/outputs/apk/release/app-release.apk WifiConnect.apk
+        # WiFi Connect, then TapIn (the Lecture 3 design) from the same code.
+        run: |
+          ./gradlew --no-daemon assembleRelease
+          cp app/build/outputs/apk/release/app-release.apk WifiConnect.apk
+          ./gradlew --no-daemon assembleRelease -PtapIn
+          cp app/build/outputs/apk/release/app-release.apk TapIn.apk
 
       - uses: actions/upload-artifact@v4
         with:
           name: WifiConnect-apk
-          path: android/WifiConnect.apk
+          path: |
+            android/WifiConnect.apk
+            android/TapIn.apk
       # Also put it on the "Latest build" release, so anyone can download it without a GitHub
       # account, and it doesn't expire like the artifact above (90 days).
       - name: Publish to the Latest build release
@@ -60,4 +64,4 @@ jobs:
           gh release view latest > /dev/null 2>&1 ||
             gh release create latest --title "Latest build" --notes "Download WifiConnect.ipa (iPhone, install with Sideloadly or AltStore from a Windows PC: no Mac needed) or WifiConnect.apk (Android). Step-by-step guide: docs/INSTALL.md" ||
             sleep 10 # The other platform's build may have just created it.
-          gh release upload latest WifiConnect.apk --clobber
+          gh release upload latest WifiConnect.apk TapIn.apk --clobber
