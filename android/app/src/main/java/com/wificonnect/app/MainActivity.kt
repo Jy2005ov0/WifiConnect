@@ -123,6 +123,35 @@ class MainActivity : FragmentActivity() {
             WifiConnectTheme(dark = dark, accent = accent) {
                 val model: ConnectionViewModel = viewModel()
                 val speedTest: SpeedTestViewModel = viewModel()
+                if (BuildConfig.TAPIN) {
+                    // TapIn: the Lecture 3 layout (see TapIn.kt). WiFi Connect's layout is below.
+                    LaunchedEffect(Unit) {
+                        demo?.state?.let { model.state = it }
+                        if (demo != null) speedTest.showDemoResult()
+                        if (demo?.state == ConnectionState.Working) SignInProgress.showDemo()
+                    }
+                    LaunchedEffect(connectNow.value) {
+                        if (connectNow.value) {
+                            connectNow.value = false
+                            if (Credentials.isConfigured(context)) model.connect()
+                        }
+                    }
+                    TapInApp(
+                        model = model,
+                        speedTest = speedTest,
+                        appearance = appearance,
+                        onAppearanceChange = changeAppearance,
+                        accent = accent,
+                        onAccentChange = {
+                            accent = it
+                            it.save(context)
+                        },
+                        onLanguageChange = { AppLanguage.set(this@MainActivity, it) },
+                        onImport = { incomingSetup.value = it },
+                        demoScreen = demo?.screen,
+                        isDemo = demo != null,
+                    )
+                } else {
                 var hasCredentials by remember { mutableStateOf(Credentials.isConfigured(context)) }
                 var showSettings by rememberSaveable { mutableStateOf(demo?.showSettings ?: !hasCredentials) }
                 var showHistory by rememberSaveable { mutableStateOf(demo?.showHistory ?: false) }
@@ -343,6 +372,7 @@ class MainActivity : FragmentActivity() {
                     }
                 }
                 if (showWelcome) WelcomeScreen(onFinish = { showWelcome = false })
+                }
                 }
             }
         }

@@ -67,13 +67,13 @@ private class Stats(entries: List<HistoryEntry>, now: Long = System.currentTimeM
 
 /** Numbers and charts from your sign-in history. */
 @Composable
-fun StatsScreen(onBack: () -> Unit) {
+fun StatsScreen(onBack: () -> Unit, showBack: Boolean = true, title: String? = null) {
     val context = LocalContext.current
     val entries = remember { History.load(context) }
     val stats = remember(entries) { Stats(entries) }
     fun percent(value: Double?) = value?.let { "${(it * 100).roundToInt()}%" } ?: "–"
 
-    SimplePage(stringResource(R.string.stats_title), onBack) {
+    SimplePage(title ?: stringResource(R.string.stats_title), onBack, showBack = showBack) {
         Spacer(Modifier.height(8.dp))
         Row(Modifier.fillMaxWidth().height(IntrinsicSize.Min), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
             StatsTile(Icons.Rounded.CheckCircle, Green, stats.signIns.toString(), stringResource(R.string.stats_total), Modifier.weight(1f))
