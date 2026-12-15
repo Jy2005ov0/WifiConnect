@@ -103,13 +103,16 @@ struct PortalLogin {
     ) async throws -> LoginOutcome {
         guard !studentID.isEmpty, !password.isEmpty else { throw LoginError.missingCredentials }
 
+        SignInProgress.report(.finding)
         let result = try await probeWhenWiFiIsReady(waiting: waitForWiFi)
         guard case .portal(let page) = result else { return .alreadyOnline }
         trace?.portalURL = page.url
         if let allowPortal, !allowPortal(page.url) { throw LoginError.notSchoolPortal }
+        SignInProgress.report(.signingIn, portal: page.url.host)
 
         if !settings.useCustomPortal, SangforPortal.isSangfor(page.url) {
             try await sangforLogIn(portal: page.url, studentID: studentID, password: password, trace: trace)
+            SignInProgress.report(.checking, portal: page.url.host)
             for attempt in 0..<4 {
                 if attempt > 0 { try? await Task.sleep(nanoseconds: 1_500_000_000) }
                 if case .online? = try? await probe() { return .loggedIn }
@@ -159,6 +162,7 @@ struct PortalLogin {
             submitError = error
         }
         rememberSignOutLink(landing: landing, portal: page.url)
+        SignInProgress.report(.checking, portal: page.url.host)
 
         // Give the network a moment to let us through, then confirm.
         for attempt in 0..<4 {

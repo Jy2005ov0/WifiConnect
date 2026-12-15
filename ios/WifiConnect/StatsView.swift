@@ -6,6 +6,8 @@ struct StatsView: View {
     @State private var entries = History.load()
     @AppStorage(AccentChoice.storageKey) private var accent: AccentChoice = .blue
     @Environment(\.dismiss) private var dismiss
+    /// False inside TapIn's tabs, where there's nothing to close.
+    var showsDone = true
 
     var body: some View {
         let stats = Stats(entries: entries)
@@ -69,8 +71,10 @@ struct StatsView: View {
         .navigationTitle("Stats")
         .navigationBarTitleDisplayMode(.inline)
         .toolbar {
-            ToolbarItem(placement: .confirmationAction) {
-                Button("Done") { dismiss() }.fontWeight(.semibold)
+            if showsDone {
+                ToolbarItem(placement: .confirmationAction) {
+                    Button("Done") { dismiss() }.fontWeight(.semibold)
+                }
             }
         }
         .onAppear { entries = History.load() }

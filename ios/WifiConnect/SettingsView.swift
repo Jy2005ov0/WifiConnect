@@ -2,6 +2,8 @@ import SwiftUI
 
 struct SettingsView: View {
     @Environment(\.dismiss) private var dismiss
+    /// True as TapIn's Settings tab: no Done button, and changes are saved as you go.
+    var inTab = false
 
     @State private var studentID = Credentials.studentID
     @State private var password = Credentials.password
@@ -38,6 +40,8 @@ struct SettingsView: View {
                     // Named for VoiceOver, which otherwise only reads the placeholder until you type.
                     TextField("Student ID", text: $studentID)
                         .accessibilityLabel("Student ID")
+                        // TapIn: digits first, as UTAR student IDs are numbers (letters still one tap away).
+                        .keyboardType(AppVariant.isTapIn ? .numbersAndPunctuation : .default)
                         .textContentType(.username)
                         .textInputAutocapitalization(.never)
                         .autocorrectionDisabled()
@@ -260,9 +264,11 @@ struct SettingsView: View {
             .navigationTitle("Settings")
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
-                ToolbarItem(placement: .confirmationAction) {
-                    Button("Done") { saveAndClose() }
-                        .fontWeight(.semibold)
+                if !inTab {
+                    ToolbarItem(placement: .confirmationAction) {
+                        Button("Done") { saveAndClose() }
+                            .fontWeight(.semibold)
+                    }
                 }
             }
             .onChange(of: studentID) {
